@@ -6,8 +6,9 @@ DS4Windows BR: builds the portable release ZIP for GitHub Releases.
 PowerShell version of utils/post-build.py (no Python needed). Publishes a
 self-contained x64 build, checks the offline payloads, writes the VIIPER
 checksum, moves satellite resources under Lang\, writes the release marker and
-the managed-file manifest, then zips it as DS4Windows_<version>_x64.zip with
-the portable additions (viiper.exe alias, its checksum, DS4Windows.portable).
+the managed-file manifest, then zips it as DS4Windows-BR-x64.zip with the
+portable additions (viiper.exe alias, its checksum, DS4Windows.portable) and
+writes SHA256SUMS.txt next to it. Upload both to the GitHub release.
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File utils\make-release.ps1 -Version 5.1.0
@@ -26,8 +27,10 @@ if (-not $OutputRoot) { $OutputRoot = Join-Path $repoRoot "release" }
 $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
 $publishPath = Join-Path $OutputRoot "publish"
 $packageDir = Join-Path $OutputRoot "DS4Windows"
-$zipPath = Join-Path $OutputRoot "DS4Windows_${Version}_x64.zip"
-foreach ($old in @($publishPath, $packageDir, $zipPath)) {
+# Fixed name: the README links releases/latest/download/DS4Windows-BR-x64.zip.
+$zipPath = Join-Path $OutputRoot "DS4Windows-BR-x64.zip"
+$sumsPath = Join-Path $OutputRoot "SHA256SUMS.txt"
+foreach ($old in @($publishPath, $packageDir, $zipPath, $sumsPath)) {
     if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force }
 }
 
@@ -107,6 +110,9 @@ try {
     & $addText "DS4Windows.portable" "DS4Windows portable package v1`n"
 }
 finally { $zip.Dispose() }
+
+$zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+[IO.File]::WriteAllText($sumsPath, "$zipHash  DS4Windows-BR-x64.zip`n", [Text.Encoding]::ASCII)
 
 $size = [math]::Round((Get-Item -LiteralPath $zipPath).Length / 1MB, 1)
 Write-Host "Pronto: $zipPath ($size MB, $($files.Count) arquivos)"
