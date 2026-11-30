@@ -337,3 +337,6 @@ ASALocalRun/
 # Local validation runs and generated test artifacts
 /isolated_results/
 
+
+# DS4Windows BR: release packages (utils/make-release.ps1)
+release/

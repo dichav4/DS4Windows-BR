@@ -22,17 +22,19 @@
 		     a SustainedLowLatency lease in the process. -->
 		<ServerGarbageCollection>false</ServerGarbageCollection>
 		<ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
-		<AssemblyVersion>5.0.12.0</AssemblyVersion>
-		<FileVersion>5.0.12.0</FileVersion>
-		<Version>5.0.12.0-rc4.6.6</Version>
-		<InformationalVersion>VIIPERRC4.6.6</InformationalVersion>
+		<!-- DS4Windows BR 1.0 = 5.1.0 (numbers continue upstream's so updates and
+		     installers never see a downgrade). Release tag: v5.1.0. -->
+		<AssemblyVersion>5.1.0.0</AssemblyVersion>
+		<FileVersion>5.1.0.0</FileVersion>
+		<Version>5.1.0</Version>
+		<InformationalVersion>5.1.0</InformationalVersion>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 		<Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
 		<Platform Condition=" '$(Platform)' == '' ">x64</Platform>
 		<Copyright>Copyright © Scarlet.Crush Productions 2012, 2013; InhexSTER, HecticSeptic, electrobrains 2013, 2014; Jays2Kings 2013, 2014, 2015, 2016; Ryochan7 2017-2023, schmaldeo 2024</Copyright>
 		<Description>Sony DualShock 4 to Microsoft Xinput controller mapper</Description>
 		<Authors>dichav4 (DS4Windows BR), hbashton</Authors>
-		<Company>hbashton</Company>
+		<Company>DS4Windows BR</Company>
 		<PackageProjectUrl>https://github.com/dichav4/DS4Windows-BR</PackageProjectUrl>
 		<PackageLicenseUrl>https://www.gnu.org/licenses/gpl-3.0.txt</PackageLicenseUrl>
 		<RepositoryUrl>https://github.com/dichav4/DS4Windows-BR</RepositoryUrl>

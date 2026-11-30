@@ -31,15 +31,15 @@ emulando um controle de Xbox 360 ou de PS4 nos jogos.
 
 ## Como instalar
 
-1. Vá em [**Releases**](https://github.com/dichav4/DS4Windows-BR/releases/latest) e baixe o arquivo da versão mais nova.
-2. Extraia e abra o `DS4Windows.exe`.
+1. Vá em [**Releases**](https://github.com/dichav4/DS4Windows-BR/releases/latest) e baixe o `DS4Windows_..._x64.zip`.
+2. Extraia numa pasta fixa (por exemplo `Documentos\DS4Windows`) e abra o `DS4Windows.exe`.
 3. Na primeira vez, o app pede para configurar o **VIIPER** (o controle virtual).
    Clique em **Instalar / Reparar** e aceite a permissão de administrador.
    Se pedir para reiniciar o Windows, reinicie e abra o app de novo.
 4. Conecte o controle por cabo USB ou Bluetooth e clique em **Iniciar**.
 
-**Requisitos:** Windows 10 ou 11 (64 bits) e o
-[.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (o Windows avisa se faltar).
+**Requisitos:** Windows 10 ou 11 (64 bits). Não precisa instalar .NET nem mais nada:
+o zip já leva tudo, inclusive o VIIPER e o driver USB-IP.
 
 > Durante a instalação do VIIPER o Windows reinicia as portas USB por alguns segundos
 > (LEDs RGB da placa-mãe podem apagar até reiniciar). O Firewall também pode pedir
@@ -71,6 +71,6 @@ glow, battery history with low/full charge notices, redesigned interface with se
 **Install:** download the latest file from
 [Releases](https://github.com/dichav4/DS4Windows-BR/releases/latest), extract it, run
 `DS4Windows.exe`, and accept the **VIIPER** setup (virtual controller) when asked. Requires
-Windows 10/11 x64 and the .NET 8 Desktop Runtime.
+Windows 10/11 x64; everything else (.NET, VIIPER, USB-IP) is included in the zip.
 
 Based on **[hbashton/DS4Windows](https://github.com/hbashton/DS4Windows)**. Licensed under GPL-3.0.
