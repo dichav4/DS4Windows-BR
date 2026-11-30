@@ -1,0 +1,642 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActionExists" xml:space="preserve">
+    <value>Já existe uma ação com esse nome</value>
+  </data>
+  <data name="AddingToList" xml:space="preserve">
+    <value>Adicionando à lista...</value>
+  </data>
+  <data name="AddPrograms" xml:space="preserve">
+    <value>Adicionar programas</value>
+  </data>
+  <data name="ALocactionNeeded" xml:space="preserve">
+    <value>É preciso escolher um local para continuar</value>
+  </data>
+  <data name="AlwaysRainbow" xml:space="preserve">
+    <value>Modo arco-íris sempre ligado</value>
+  </data>
+  <data name="AssignProfile" xml:space="preserve">
+    <value>Atribuir ao Controle *number*</value>
+  </data>
+  <data name="Battery" xml:space="preserve">
+    <value>Bateria: *number*%</value>
+  </data>
+  <data name="BestUsedRightSide" xml:space="preserve">
+    <value>Melhor usado com o lado direito como função de mouse</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Procurar...</value>
+  </data>
+  <data name="BTPollRate" xml:space="preserve">
+    <value>Define a taxa de leitura usada no DS4 quando conectado por Bluetooth. (Aplicado ao salvar o perfil)</value>
+  </data>
+  <data name="CannotMoveFiles" xml:space="preserve">
+    <value>Não foi possível mover os arquivos para o novo local. Renomeie a pasta DS4Tool para "DS4Windows"</value>
+  </data>
+  <data name="CannotWriteHere" xml:space="preserve">
+    <value>Não é possível gravar no local atual. Copiar as configurações para o appdata?</value>
+  </data>
+  <data name="ChargeController" xml:space="preserve">
+    <value>Carregue a bateria</value>
+  </data>
+  <data name="Charged" xml:space="preserve">
+    <value>Carregado</value>
+  </data>
+  <data name="Charging" xml:space="preserve">
+    <value>Carregando: *number*%</value>
+  </data>
+  <data name="CheckBattery" xml:space="preserve">
+    <value>Verificar bateria</value>
+  </data>
+  <data name="CloseConfirm" xml:space="preserve">
+    <value>Isso vai desconectar todos os controles conectados. Continuar?</value>
+  </data>
+  <data name="CloseDS4W" xml:space="preserve">
+    <value>Fechar o DS4Windows?</value>
+  </data>
+  <data name="CloseMinimize" xml:space="preserve">
+    <value>Fechar a janela principal minimiza o app. Para sair do app, use o ícone de notificação</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="ColorByBattery" xml:space="preserve">
+    <value>Cor pela % da bateria</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirmar...</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Conectando...</value>
+  </data>
+  <data name="ContextEdit" xml:space="preserve">
+    <value>Editar perfil do Controle *number*</value>
+  </data>
+  <data name="ContextNew" xml:space="preserve">
+    <value>Criar perfil para o Controle *number*</value>
+  </data>
+  <data name="ControllerWasRemoved" xml:space="preserve">
+    <value>O controle *Mac address* foi removido ou perdeu a conexão</value>
+  </data>
+  <data name="CopyComplete" xml:space="preserve">
+    <value>Cópia concluída. Abra o DS4Windows de novo e remova as configurações da pasta do programa</value>
+  </data>
+  <data name="CopyFullColor" xml:space="preserve">
+    <value>Clique para copiar a cor completa</value>
+  </data>
+  <data name="CouldNotOpenDS4" xml:space="preserve">
+    <value>Aviso: não foi possível abrir o DS4 *Mac address* em modo exclusivo.</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>dia</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>dias</value>
+  </data>
+  <data name="DeleteProfile" xml:space="preserve">
+    <value>Excluir perfil?</value>
+  </data>
+  <data name="DimByBattery" xml:space="preserve">
+    <value>Escurecer pela % da bateria</value>
+  </data>
+  <data name="DisconnectBT" xml:space="preserve">
+    <value>Desconectar BT</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="Downloading" xml:space="preserve">
+    <value>Baixando *number*%</value>
+  </data>
+  <data name="DownloadVersion" xml:space="preserve">
+    <value>Baixar a versão *number* agora?</value>
+  </data>
+  <data name="DownText" xml:space="preserve">
+    <value>Baixo</value>
+  </data>
+  <data name="DS4Update" xml:space="preserve">
+    <value>Atualização do DS4Windows disponível!</value>
+  </data>
+  <data name="DS4WindowsCannotEditHere" xml:space="preserve">
+    <value>O DS4Windows não pode editar as configurações aqui. O programa será fechado</value>
+  </data>
+  <data name="EditProfile" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="FallBack" xml:space="preserve">
+    <value>Alternativa</value>
+  </data>
+  <data name="FallBackTo" xml:space="preserve">
+    <value>Alternativa: *button*</value>
+  </data>
+  <data name="FifthMouseDown" xml:space="preserve">
+    <value>5º botão do mouse pressionado</value>
+  </data>
+  <data name="FifthMouseUp" xml:space="preserve">
+    <value>5º botão do mouse solto</value>
+  </data>
+  <data name="FlashAtTip" xml:space="preserve">
+    <value>Clique para mudar a cor de piscar. Preto = cor padrão</value>
+  </data>
+  <data name="FlushHID" xml:space="preserve">
+    <value>Limpar HID</value>
+  </data>
+  <data name="FlushHIDTip" xml:space="preserve">
+    <value>Limpar a fila HID após cada leitura</value>
+  </data>
+  <data name="FoundController" xml:space="preserve">
+    <value>Controle encontrado:</value>
+  </data>
+  <data name="FourthMouseDown" xml:space="preserve">
+    <value>4º botão do mouse pressionado</value>
+  </data>
+  <data name="FourthMouseUp" xml:space="preserve">
+    <value>4º botão do mouse solto</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>Cheia</value>
+  </data>
+  <data name="GyroReadout" xml:space="preserve">
+    <value>Clique para ver a leitura do giroscópio Sixaxis</value>
+  </data>
+  <data name="GyroTriggerBehavior" xml:space="preserve">
+    <value>Marque para o giroscópio ficar ativo enquanto o gatilho estiver ativo. Desmarque para desativar o giroscópio enquanto o gatilho estiver ativo.</value>
+  </data>
+  <data name="GyroX" xml:space="preserve">
+    <value>GyroX, inclinação para esquerda e direita</value>
+  </data>
+  <data name="GyroY" xml:space="preserve">
+    <value>GyroY, inclinação para frente e para trás</value>
+  </data>
+  <data name="GyroZ" xml:space="preserve">
+    <value>GyroZ, inclinação para cima e para baixo</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>hora</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>horas</value>
+  </data>
+  <data name="HoverOverItems" xml:space="preserve">
+    <value>Passe o mouse sobre os itens para ver a descrição ou mais detalhes</value>
+  </data>
+  <data name="IfRemovingDS4Windows" xml:space="preserve">
+    <value>Se for remover o DS4Windows, você pode apagar as configurações pelo link da pasta de perfis</value>
+  </data>
+  <data name="InputDelay" xml:space="preserve">
+    <value>Intervalo de leitura física observado: {0:0.##} ms</value>
+  </data>
+  <data name="InstallComplete" xml:space="preserve">
+    <value>Instalação concluída</value>
+  </data>
+  <data name="InstallDriver" xml:space="preserve">
+    <value>Instale os drivers aqui</value>
+  </data>
+  <data name="InstallFailed" xml:space="preserve">
+    <value>Falha na instalação. Tente de novo</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>Instalando...</value>
+  </data>
+  <data name="Jitter" xml:space="preserve">
+    <value>Usar o Sixaxis para ajudar a calcular o movimento do touchpad</value>
+  </data>
+  <data name="KeepThisSize" xml:space="preserve">
+    <value>Manter este tamanho de janela depois de fechar</value>
+  </data>
+  <data name="LanguagePackApplyRestartRequired" xml:space="preserve">
+    <value>A troca de idioma vai valer depois que o DS4Windows for reiniciado.</value>
+  </data>
+  <data name="LatencyNotOverTen" xml:space="preserve">
+    <value>A latência do Controle *number* agora está abaixo de 10ms</value>
+  </data>
+  <data name="LatencyOverTen" xml:space="preserve">
+    <value>A latência do Controle {0} passou de 10ms ({1} ms)</value>
+  </data>
+  <data name="LaunchProgram" xml:space="preserve">
+    <value>Abrir *program*</value>
+  </data>
+  <data name="LightByBatteryTip" xml:space="preserve">
+    <value>Também escurece a luz pelo tempo de inatividade, se ativado, quando o DS4 estiver totalmente carregado</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Carregando...</value>
+  </data>
+  <data name="LoadProfile" xml:space="preserve">
+    <value>Carregar *profile*</value>
+  </data>
+  <data name="Macro" xml:space="preserve">
+    <value>Macro</value>
+  </data>
+  <data name="MacroRecorded" xml:space="preserve">
+    <value>Macro gravada</value>
+  </data>
+  <data name="MakeNewProfile" xml:space="preserve">
+    <value>Criar um novo perfil</value>
+  </data>
+  <data name="MultiAction" xml:space="preserve">
+    <value>Botão de várias ações</value>
+  </data>
+  <data name="NA" xml:space="preserve">
+    <value>N/D</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="NoMacroRecorded" xml:space="preserve">
+    <value>Nenhuma macro foi gravada</value>
+  </data>
+  <data name="noneProfile" xml:space="preserve">
+    <value>(nenhum)</value>
+  </data>
+  <data name="NoneText" xml:space="preserve">
+    <value>nenhum</value>
+  </data>
+  <data name="NoProfileLoaded" xml:space="preserve">
+    <value>Nenhum perfil carregado</value>
+  </data>
+  <data name="NotUsingProfile" xml:space="preserve">
+    <value>O Controle {0} não está usando um perfil. Nível da bateria: {1}%</value>
+  </data>
+  <data name="NotValid" xml:space="preserve">
+    <value>Inválido</value>
+  </data>
+  <data name="OpeningInstaller" xml:space="preserve">
+    <value>Abrindo o instalador</value>
+  </data>
+  <data name="OpenScpDriver" xml:space="preserve">
+    <value>Abra o ScpDriver.exe</value>
+  </data>
+  <data name="OtherFileLocation" xml:space="preserve">
+    <value>. Os arquivos do outro local serão apagados</value>
+  </data>
+  <data name="PleaseDownloadUpdater" xml:space="preserve">
+    <value>Baixe o atualizador agora, coloque na pasta do programa e renomeie para DS4Updater.exe se estiver no x86, depois verifique as atualizações de novo. O DS4Windows vai tentar abrir a página de versões do DS4Updater quando esta janela for fechada.</value>
+  </data>
+  <data name="PleaseImport" xml:space="preserve">
+    <value>Importe ou crie um perfil</value>
+  </data>
+  <data name="PlusNewProfile" xml:space="preserve">
+    <value>Novo perfil</value>
+  </data>
+  <data name="ProfileCannotRestore" xml:space="preserve">
+    <value>*Profile name* não pode ser restaurado.</value>
+  </data>
+  <data name="ProfileFolderMoved" xml:space="preserve">
+    <value>Pasta de perfis movida para a pasta do programa</value>
+  </data>
+  <data name="Programs" xml:space="preserve">
+    <value>Programas</value>
+  </data>
+  <data name="QuickCharge" xml:space="preserve">
+    <value>Desativar o BT automaticamente ao conectar por USB</value>
+  </data>
+  <data name="QuitOtherPrograms" xml:space="preserve">
+    <value>Feche os aplicativos que estão usando o controle físico antes de ativar 'Usar HidHide para evitar entrada dupla'.</value>
+  </data>
+  <data name="RecordText" xml:space="preserve">
+    <value>Gravar</value>
+  </data>
+  <data name="RightClickPresets" xml:space="preserve">
+    <value>Clique com o botão direito para aplicar predefinições a um conjunto de controles</value>
+  </data>
+  <data name="RunAtStartup" xml:space="preserve">
+    <value>Faz o Windows abrir o DS4Windows depois do login</value>
+  </data>
+  <data name="SaveRecordedMacro" xml:space="preserve">
+    <value>Salvar a macro gravada?</value>
+  </data>
+  <data name="ScanCode" xml:space="preserve">
+    <value>Scan Code</value>
+  </data>
+  <data name="SearchingController" xml:space="preserve">
+    <value>Procurando controles...</value>
+  </data>
+  <data name="SelectActionTitle" xml:space="preserve">
+    <value>Selecione uma ação para *action*</value>
+  </data>
+  <data name="SelectMacro" xml:space="preserve">
+    <value>Selecione uma macro</value>
+  </data>
+  <data name="SetRegularTrigger" xml:space="preserve">
+    <value>Definir gatilho normal</value>
+  </data>
+  <data name="SetUnloadTrigger" xml:space="preserve">
+    <value>Definir gatilho de descarregar</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>Atalhos</value>
+  </data>
+  <data name="SASteeringWheelEmulationCalibrate" xml:space="preserve">
+    <value>Calibração da emulação de volante sixaxis</value>
+  </data>
+  <data name="SASteeringWheelEmulationCalibrateInstruction1" xml:space="preserve">
+    <value>(1) Centralize o controle, segure firme e aperte "X"</value>
+  </data>
+  <data name="SASteeringWheelEmulationCalibrateInstruction2" xml:space="preserve">
+    <value>(2) Gire até 90° para a esquerda (ou direita) e aperte "X"</value>
+  </data>
+  <data name="SASteeringWheelEmulationCalibrateInstruction3" xml:space="preserve">
+    <value>(3) Gire até 90° para a direita (ou esquerda) e aperte "X"</value>
+  </data>
+  <data name="SASteeringWheelEmulationCalibrateInstruction" xml:space="preserve">
+    <value>Todos os pontos de calibração estão definidos quando a lightbar fica verde. Ao girar o controle, a lightbar pisca quando ele está em um ponto de calibração. Confirme a calibração com o botão OK</value>
+  </data>
+  <data name="SASteeringWheelEmulationCalibrateNoControllerError" xml:space="preserve">
+    <value>Não é possível calibrar a emulação de volante pelo giroscópio (sixaxis) sem um controle. Conecte um controle por Bluetooth ou USB</value>
+  </data>
+  <data name="SASteeringWheelEmulationCalibrateNoneAxisError" xml:space="preserve">
+    <value>A opção de eixo da emulação de volante pelo giroscópio está como NENHUM (emulação não usada). Selecione um eixo antes de calibrar a emulação de volante sixaxis</value>
+  </data>
+  <data name="SixAxisReading" xml:space="preserve">
+    <value>Clique para ver a leitura avançada do Sixaxis</value>
+  </data>
+  <data name="Starting" xml:space="preserve">
+    <value>Iniciando...</value>
+  </data>
+  <data name="StartText" xml:space="preserve">
+    <value>Iniciar</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>Passo 1: Instalar o backend VIIPER</value>
+  </data>
+  <data name="StopHText" xml:space="preserve">
+    <value>Parar forte</value>
+  </data>
+  <data name="StopLText" xml:space="preserve">
+    <value>Parar fraco</value>
+  </data>
+  <data name="StoppedDS4Windows" xml:space="preserve">
+    <value>DS4Windows parado</value>
+  </data>
+  <data name="StoppingDS4" xml:space="preserve">
+    <value>Parando os controles de entrada DS4</value>
+  </data>
+  <data name="StoppingX360" xml:space="preserve">
+    <value>Parando os controles virtuais de saída</value>
+  </data>
+  <data name="StopText" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="SwipeDown" xml:space="preserve">
+    <value>Deslizar para baixo</value>
+  </data>
+  <data name="SwipeLeft" xml:space="preserve">
+    <value>Deslizar para a esquerda</value>
+  </data>
+  <data name="SwipeRight" xml:space="preserve">
+    <value>Deslizar para a direita</value>
+  </data>
+  <data name="SwipeTouchpad" xml:space="preserve">
+    <value>Deslize no touchpad para trocar de perfil</value>
+  </data>
+  <data name="SwipeUp" xml:space="preserve">
+    <value>Deslizar para cima</value>
+  </data>
+  <data name="TapAndHold" xml:space="preserve">
+    <value>Toque e segure para arrastar; pequeno atraso em toques únicos</value>
+  </data>
+  <data name="TestHText" xml:space="preserve">
+    <value>Testar forte</value>
+  </data>
+  <data name="TestLText" xml:space="preserve">
+    <value>Testar fraco</value>
+  </data>
+  <data name="TestText" xml:space="preserve">
+    <value>Testar</value>
+  </data>
+  <data name="TextDocs" xml:space="preserve">
+    <value>Documento de texto (*.txt)</value>
+  </data>
+  <data name="TiltDown" xml:space="preserve">
+    <value>Inclinar para baixo</value>
+  </data>
+  <data name="TiltLeft" xml:space="preserve">
+    <value>Inclinar para a esquerda</value>
+  </data>
+  <data name="TiltRight" xml:space="preserve">
+    <value>Inclinar para a direita</value>
+  </data>
+  <data name="TiltUp" xml:space="preserve">
+    <value>Inclinar para cima</value>
+  </data>
+  <data name="TouchpadMovementOff" xml:space="preserve">
+    <value>Movimento do touchpad desligado</value>
+  </data>
+  <data name="TouchpadMovementOn" xml:space="preserve">
+    <value>Movimento do touchpad ligado</value>
+  </data>
+  <data name="TouchpadOffTip" xml:space="preserve">
+    <value>Reative apertando PS+Touchpad</value>
+  </data>
+  <data name="TwoFingerSwipe" xml:space="preserve">
+    <value>Deslize com 2 dedos no touchpad para a esquerda ou direita</value>
+  </data>
+  <data name="TypeNewName" xml:space="preserve">
+    <value>digite o novo nome aqui</value>
+  </data>
+  <data name="TypeProfileName" xml:space="preserve">
+    <value>digite o nome do perfil aqui</value>
+  </data>
+  <data name="UACTask" xml:space="preserve">
+    <value>Você precisa executar o DS4Windows como administrador para ativar este modo.</value>
+  </data>
+  <data name="Unassigned" xml:space="preserve">
+    <value>Sem atribuição</value>
+  </data>
+  <data name="UpText" xml:space="preserve">
+    <value>Cima</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>O DS4Windows está atualizado.</value>
+  </data>
+  <data name="UseControllerForMapping" xml:space="preserve">
+    <value>Você também pode usar o controle para mudar os comandos</value>
+  </data>
+  <data name="UsingExclusive" xml:space="preserve">
+    <value>Usando modo exclusivo</value>
+  </data>
+  <data name="UsingProfile" xml:space="preserve">
+    <value>O Controle {0} está usando o perfil "{1}". Nível da bateria: {2}%</value>
+  </data>
+  <data name="UsingShared" xml:space="preserve">
+    <value>Usando modo compartilhado</value>
+  </data>
+  <data name="UsingTPSwipes" xml:space="preserve">
+    <value>Isso desativa o touchpad como mouse</value>
+  </data>
+  <data name="ValidName" xml:space="preserve">
+    <value>Digite um nome válido</value>
+  </data>
+  <data name="WaitMS" xml:space="preserve">
+    <value>Esperar *number*ms</value>
+  </data>
+  <data name="WillKeep" xml:space="preserve">
+    <value>Vai manter</value>
+  </data>
+  <data name="XMLFiles" xml:space="preserve">
+    <value>Arquivos XML (*.xml)</value>
+  </data>
+  <data name="EnableTouchToggle" xml:space="preserve">
+    <value>Permite ligar/desligar a função de mouse do touchpad com PS + clique no touchpad.</value>
+  </data>
+  <data name="UdpServer" xml:space="preserve">
+    <value>Ativa o servidor UDP. Endereço e porta em que o servidor escuta. Opções de endereço: 127.0.0.1 só localhost | 0.0.0.0 todos os endereços | Nome de host ou IP específico.</value>
+  </data>
+  <data name="AutoProfilePathAndWindowTitleEditTip" xml:space="preserve">
+    <value>^ABC = Coincide no começo do texto (^) | ABC$ = Coincide no fim do texto ($) | *ABC = Contém o texto (*)</value>
+  </data>
+  <data name="ShowAutoProfileDebugLogTip" xml:space="preserve">
+    <value>Se ativado, a aba Log mostra mensagens detalhadas dos eventos de perfil automático.</value>
+  </data>
+  <data name="MacroScanCodeTip" xml:space="preserve">
+    <value>Usar o scan code das teclas do teclado na macro</value>
+  </data>
+  <data name="MacroRunOnReleaseTip" xml:space="preserve">
+    <value>Executar a macro ao soltar a tecla do gatilho</value>
+  </data>
+  <data name="MacroSynchronizedRunTip" xml:space="preserve">
+    <value>Executar várias macros em ordem sincronizada se o mesmo gatilho tiver várias macros (a macro de apertar termina antes da macro de soltar começar)</value>
+  </data>
+  <data name="MacroRepeatTip" xml:space="preserve">
+    <value>Repetir a macro enquanto a tecla do gatilho estiver pressionada</value>
+  </data>
+  <data name="MacroKeepKeyStateTip" xml:space="preserve">
+    <value>Manter o último estado da tecla quando a macro terminar (ou seja, se uma tecla ficar pressionada, ela não volta automaticamente ao estado padrão)</value>
+  </data>
+  <data name="SquareStickRoundness" xml:space="preserve">
+    <value>Arredondamento dos cantos do analógico quadrado</value>
+  </data>
+  <data name="XMLActionsCorrupt" xml:space="preserve">
+    <value>O arquivo Actions.xml estava corrompido. Começando do zero.</value>
+  </data>
+  <data name="OscServer" xml:space="preserve">
+    <value>Ativa o servidor OSC. Escuta a porta em todos os endereços.</value>
+  </data>
+  <data name="UsingAutoTempProfile" xml:space="preserve">
+    <value>O Controle {0} está usando o perfil temporário "{1}"</value>
+  </data>
+  <data name="TouchStarted" xml:space="preserve">
+    <value>Toque iniciado</value>
+  </data>
+  <data name="TouchEnded" xml:space="preserve">
+    <value>Toque encerrado</value>
+  </data>
+</root>

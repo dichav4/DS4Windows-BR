@@ -1,0 +1,920 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- DS4Windows BR: controller 3D view. Pose comes from the host (C#) as a
+     quaternion; three.js only draws. three.js is MIT (lib/LICENSE). -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent;
+               font-family: "Segoe UI", sans-serif; user-select: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  /* Soft glow of the light bar color behind the controller. */
+  body { background: radial-gradient(ellipse 55% 50% at 50% 50%, color-mix(in srgb, var(--hl) 16%, transparent), transparent 72%); }
+  /* Shoulder buttons: name appears on the side that was pressed. */
+  .shoulders { position: absolute; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .shoulders.left { left: 12px; align-items: flex-start; }
+  .shoulders.right { right: 12px; align-items: flex-end; }
+  .tag { position: relative; overflow: hidden; min-width: 60px; padding: 6px 16px; border-radius: 8px;
+         font-size: 24px; font-weight: 800; letter-spacing: .5px; text-align: center;
+         color: var(--hl); border: 2px solid var(--hl); background: rgba(0,0,0,.45);
+         opacity: 0; transition: opacity .08s; }
+  .tag.on { opacity: 1; box-shadow: 0 0 12px var(--hl); }
+  /* L2/R2: pressure gauge under the name — dark track, glowing fill, percent in white. */
+  .tag.trig { min-width: 150px; padding: 6px 12px 9px; text-align: left; }
+  .shoulders.right .tag.trig { text-align: right; }
+  .trig .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .shoulders.right .trig .head { flex-direction: row-reverse; }
+  .trig .pct { font-size: 15px; font-weight: 700; color: #fff; opacity: .9; font-variant-numeric: tabular-nums; }
+  .trig .track { position: relative; height: 10px; margin-top: 5px; border-radius: 5px; overflow: hidden;
+                 background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .trig .fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 5px;
+                background: linear-gradient(90deg, color-mix(in srgb, var(--hl) 35%, #000), var(--hl) 70%, color-mix(in srgb, var(--hl) 55%, #fff));
+                box-shadow: 0 0 10px var(--hl); transition: width .04s linear; }
+  /* R2 fills from the right edge, mirroring L2. */
+  .shoulders.right .trig .fill { left: auto; right: 0;
+                background: linear-gradient(270deg, color-mix(in srgb, var(--hl) 35%, #000), var(--hl) 70%, color-mix(in srgb, var(--hl) 55%, #fff)); }
+  /* Fully pressed: the gauge flashes white at the tip. */
+  .trig.full .fill { box-shadow: 0 0 16px var(--hl), 0 0 4px #fff; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "./lib/three.module.min.js" } }
+</script>
+</head>
+<body style="--hl:#39c5bb">
+<div class="shoulders left"><div class="tag" id="tag-l1">L1</div><div class="tag trig" id="tag-l2"><div class="head"><span>L2</span><span class="pct">0%</span></div><div class="track"><div class="fill"></div></div></div></div>
+<div class="shoulders right"><div class="tag" id="tag-r1">R1</div><div class="tag trig" id="tag-r2"><div class="head"><span>R2</span><span class="pct">0%</span></div><div class="track"><div class="fill"></div></div></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './lib/GLTFLoader.js';
+import { RoomEnvironment } from './lib/RoomEnvironment.js';
+
+const host = window.chrome && window.chrome.webview;
+const send = (msg) => { if (host) host.postMessage(msg); };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+// Render at 2x the screen pixels (at least) so edges and labels stay sharp.
+renderer.setPixelRatio(Math.min(3, Math.max(2, window.devicePixelRatio * 1.5)));
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const key = new THREE.DirectionalLight(0xffffff, 1.3);
+key.position.set(2, 4, 3);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x39c5bb, 1.1);
+rim.position.set(-3, 1, -3);
+scene.add(rim);
+// Light from straight above that casts the controller's shadow on an invisible floor.
+const sun = new THREE.DirectionalLight(0xffffff, 0.5);
+sun.position.set(0.4, 6, 0.8);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 1.6, bottom: -1.6, near: 0.5, far: 12 });
+sun.shadow.radius = 6;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// Floor: only the shadow shows. It follows the controller's lowest point so the
+// shadow always sits right under it, like on a table.
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.38 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+// Soft dark halo under the controller (contact shadow), wider than the real one.
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+  map: (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d'), grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0, 'rgba(0,0,0,0.55)'); grad.addColorStop(0.6, 'rgba(0,0,0,0.2)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  })(),
+  transparent: true, depthWrite: false,
+}));
+halo.rotation.x = -Math.PI / 2;
+scene.add(halo);
+const modelBox = new THREE.Box3();
+function placeFloor() {
+  if (!model) return;
+  modelBox.setFromObject(model);
+  const y = modelBox.min.y - 0.01;
+  floor.position.y = y;
+  halo.position.set((modelBox.min.x + modelBox.max.x) / 2, y + 0.002, (modelBox.min.z + modelBox.max.z) / 2);
+  halo.scale.set((modelBox.max.x - modelBox.min.x) * 1.25, (modelBox.max.z - modelBox.min.z) * 1.35, 1);
+}
+
+// Seen from behind and above, like the player holding it.
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+// Looking down at ~55°: a controller flat on the table and one held up in the hands both show their face.
+const VIEW_DIR = new THREE.Vector3(0, Math.sin(55 * Math.PI / 180), Math.cos(55 * Math.PI / 180));
+const FILL = 0.9;   // how much of the view the controller at rest may take (NDC)
+camera.position.copy(VIEW_DIR).multiplyScalar(4.5);
+camera.lookAt(0, 0, 0);
+
+// Move the camera as close as possible while the controller at rest still fits.
+function fitCamera() {
+  if (!model) return;
+  const box = inModelFrame(() => new THREE.Box3().setFromObject(model));
+  const center = box.getCenter(new THREE.Vector3());
+  const corners = [];
+  for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new THREE.Vector3(x, y, z));
+  const fits = (d) => {
+    camera.position.copy(VIEW_DIR).multiplyScalar(d).add(center);
+    camera.lookAt(center);
+    camera.updateMatrixWorld(true);
+    return corners.every((c) => { const p = c.clone().project(camera); return Math.abs(p.x) <= FILL && Math.abs(p.y) <= FILL; });
+  };
+  let lo = 1, hi = 20;
+  for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
+  fits(hi);
+}
+
+// pose (from the gyro) -> offset (fixes the model file's own orientation) -> model
+const pose = new THREE.Group();
+const offset = new THREE.Group();
+pose.add(offset);
+// The model file stands upright (face toward +z); the gyro frame has it lying
+// flat with the face up (+y). `face` lays it down; its own space is the model
+// frame used below: x right, y away from the player, z out of the face.
+const face = new THREE.Group();
+face.rotation.x = -Math.PI / 2;
+offset.add(face);
+const shake = new THREE.Group();   // game vibration jitter, around the gyro pose
+scene.add(shake);
+shake.add(pose);
+
+const target = new THREE.Quaternion();
+const highlight = new THREE.Color(0x39c5bb);   // follows the controller's light bar color
+let model = null;
+let buttonMeshes = {};   // button name -> [meshes]
+let buttonMap = {};      // button name -> [mesh names]
+let lightBarMesh = null;
+let lightBarGlow = null;
+let lightBarLamp = null;
+let dpadMesh = null;
+
+function fitModel(root) {
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const scale = 2.0 / Math.max(size.x, size.y, size.z);
+  root.position.sub(center).multiplyScalar(scale);
+  root.scale.setScalar(scale);
+}
+
+// Run fn with the gyro pose cleared, so world coordinates = the model's own frame.
+function inModelFrame(fn) {
+  const saved = pose.quaternion.clone(), savedShake = [shake.position.clone(), shake.quaternion.clone()];
+  shake.position.set(0, 0, 0); shake.quaternion.identity();
+  pose.quaternion.identity();
+  scene.updateMatrixWorld(true);
+  try { return fn(); } finally { pose.quaternion.copy(saved); shake.position.copy(savedShake[0]); shake.quaternion.copy(savedShake[1]); scene.updateMatrixWorld(true); }
+}
+
+function findMesh(name) {
+  let found = null;
+  model.traverse((o) => { if (o.isMesh && o.name === name) found = o; });
+  return found;
+}
+
+function ownMaterial(mesh) {
+  if (!mesh.userData.ownMaterial) {
+    mesh.material = mesh.material.clone();
+    mesh.userData.ownMaterial = true;
+    mesh.userData.baseEmissive = mesh.material.emissive ? mesh.material.emissive.clone() : null;
+    mesh.userData.baseIntensity = mesh.material.emissiveIntensity ?? 1;
+  }
+  return mesh.material;
+}
+
+const WHITE = new THREE.Color(0xffffff);
+
+function setGlow(mesh, amount) {
+  const mat = ownMaterial(mesh);
+  if (!mat.emissive) return;
+  if (amount > 0) { mat.emissive.copy(highlight); mat.emissiveIntensity = 1.4 * amount; }
+  else { mat.emissive.copy(mesh.userData.baseEmissive); mat.emissiveIntensity = mesh.userData.baseIntensity; }
+}
+
+function indexButtons() {
+  buttonMeshes = {};
+  if (!model) return;
+  for (const [button, names] of Object.entries(buttonMap)) {
+    buttonMeshes[button] = names.map(findMesh).filter(Boolean);
+  }
+}
+
+// --- Analog sticks: each stick mesh tilts around its base. ---
+const sticks = {};  // 'left' | 'right' -> pivot group
+function setupSticks(names) {
+  inModelFrame(() => {
+    const found = names.map(findMesh).filter(Boolean);
+    for (const mesh of found) {
+      const box = new THREE.Box3().setFromObject(mesh);
+      const base = new THREE.Vector3((box.min.x + box.max.x) / 2, box.min.y, (box.min.z + box.max.z) / 2);
+      const parent = mesh.parent;
+      const pivot = new THREE.Group();
+      parent.add(pivot);
+      pivot.position.copy(parent.worldToLocal(base.clone()));
+      pivot.attach(mesh);
+      pivot.userData.stickPivot = true;
+      sticks[base.x < 0 ? 'left' : 'right'] = pivot;
+    }
+  });
+}
+function setSticks(s) {
+  const tilt = 0.35; // radians at full deflection
+  const apply = (p, x, y) => { if (p) p.rotation.set(y * tilt, 0, -x * tilt); };
+  apply(sticks.left, s[0], s[1]);
+  apply(sticks.right, s[2], s[3]);
+}
+
+// --- Model frame: the offset group's own space. x = right, y = away from the
+// player (toward the light bar), z = out of the face (buttons side). ---
+function toModelFrame(mesh) {
+  scene.updateMatrixWorld(true);
+  return new THREE.Matrix4().copy(face.matrixWorld).invert().multiply(mesh.matrixWorld);
+}
+
+// Soft round dot texture (finger position on the touchpad).
+const glowTexture = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.45, 'rgba(255,255,255,0.55)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+// --- D-pad: one piece in the model. Each pixel picks its arm by where it is
+// relative to the pad's center (in the shader), so the split is exact. ---
+const ARMS = ['up', 'down', 'left', 'right'];
+const dpad = { matrix: new THREE.Matrix4(), inverse: new THREE.Matrix4(), center: new THREE.Vector3(), colors: ARMS.map(() => new THREE.Color(0, 0, 0)),
+               sink: new THREE.Vector4(), sinkTarget: new THREE.Vector4() };
+function setupDpad(meshName) {
+  const src = findMesh(meshName);
+  if (!src) return;
+  dpad.matrix.copy(toModelFrame(src));
+  const box = new THREE.Box3(), v = new THREE.Vector3(), pos = src.geometry.attributes.position;
+  for (let i = 0; i < pos.count; i++) box.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(dpad.matrix));
+  box.getCenter(dpad.center);
+  dpad.inverse.copy(dpad.matrix).invert();
+  const mat = src.material.clone();
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.dpM = { value: dpad.matrix };
+    shader.uniforms.dpI = { value: dpad.inverse };
+    shader.uniforms.dpC = { value: dpad.center };
+    shader.uniforms.dpCol = { value: dpad.colors };
+    shader.uniforms.dpS = { value: dpad.sink };
+    // Pressed arm sinks into the shell (vertices moved along the face normal).
+    shader.vertexShader = 'uniform mat4 dpM;\nuniform mat4 dpI;\nuniform vec3 dpC;\nuniform vec4 dpS;\nvarying vec3 vDp;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', `#include <begin_vertex>
+  vDp = (dpM * vec4(transformed, 1.0)).xyz;
+  {
+    vec2 d = vDp.xy - dpC.xy;
+    float s = abs(d.x) > abs(d.y) ? (d.x < 0.0 ? dpS.z : dpS.w) : (d.y > 0.0 ? dpS.x : dpS.y);
+    transformed += (dpI * vec4(0.0, 0.0, -0.014 * s, 0.0)).xyz;
+  }`);
+    shader.fragmentShader = 'uniform vec3 dpC;\nuniform vec3 dpCol[4];\nvarying vec3 vDp;\n' + shader.fragmentShader.replace(
+      '#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  vec2 dpD = vDp.xy - dpC.xy;
+  totalEmissiveRadiance += abs(dpD.x) > abs(dpD.y)
+    ? (dpD.x < 0.0 ? dpCol[2] : dpCol[3])
+    : (dpD.y > 0.0 ? dpCol[0] : dpCol[1]);`);
+  };
+  src.material = mat;
+  dpadMesh = src;
+}
+function setArm(arm, color, intensity) {
+  dpad.colors[ARMS.indexOf(arm)].copy(color).multiplyScalar(intensity);
+}
+
+// --- Touchpad: part of the body mesh. Its flat face (between Share and
+// Options) is copied into a see-through overlay that can glow. ---
+const TOUCH_Y0 = 0.16, TOUCH_Y1 = 0.545;   // pad's bottom/top edge (model frame, measured)
+let touchpad = null;  // { overlay, x0, x1, y0, y1, dots: [] }
+function setupTouchpad(nearNames, bodyNames) {
+  const near = nearNames.map(findMesh);
+  if (near.some((m) => !m)) return;
+  const boxOf = (m) => {
+    const M = toModelFrame(m), b = new THREE.Box3(), v = new THREE.Vector3(), pos = m.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) b.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(M));
+    return b;
+  };
+  const [b0, b1] = near.map(boxOf);
+  const left = Math.min(b0.max.x, b1.max.x), right = Math.max(b0.min.x, b1.min.x);  // inner edges
+  const top = Math.min(b0.min.z, b1.min.z);   // pad face is about level with the buttons' base
+  const rect = { x0: left + 0.01, x1: right - 0.01, y0: TOUCH_Y0, y1: TOUCH_Y1 };
+  const positions = [];
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), e = new THREE.Vector3();
+  for (const body of bodyNames.map(findMesh).filter(Boolean)) {
+    const M = toModelFrame(body);
+    const geo = body.geometry.index ? body.geometry.toNonIndexed() : body.geometry;
+    const pos = geo.attributes.position;
+    for (let i = 0; i + 2 < pos.count; i += 3) {
+      a.fromBufferAttribute(pos, i).applyMatrix4(M);
+      b.fromBufferAttribute(pos, i + 1).applyMatrix4(M);
+      c.fromBufferAttribute(pos, i + 2).applyMatrix4(M);
+      const cx = (a.x + b.x + c.x) / 3, cy = (a.y + b.y + c.y) / 3, cz = (a.z + b.z + c.z) / 3;
+      if (cx < rect.x0 || cx > rect.x1 || cy < rect.y0 || cy > rect.y1) continue;
+      if (cz < top - 0.03) continue;                       // the face, not the inside of the shell
+      n.subVectors(c, b).cross(e.subVectors(a, b)).normalize();
+      if (n.z < 0.5 && -n.z < 0.5) continue;            // facing out of the face (pad curves at the top)
+      positions.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  const overlay = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+    color: highlight, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
+    polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+  }));
+  overlay.renderOrder = 2;
+  face.add(overlay);
+  touchpad = { overlay, ...rect, dots: [] };
+}
+
+// Point on the face at (x, y) in the model frame: cast a ray into the face.
+// Only the pad's own surface (the small overlay) is tested, never the whole
+// controller: this runs for every touch update and must stay cheap.
+const faceRay = new THREE.Raycaster();
+function facePoint(x, y) {
+  const target = touchpad ? touchpad.overlay : model;
+  target.updateWorldMatrix(true, false);
+  const o = new THREE.Vector3(x, y, 5).applyMatrix4(face.matrixWorld);
+  const d = new THREE.Vector3(0, 0, -1).transformDirection(face.matrixWorld);
+  faceRay.set(o, d);
+  const hit = faceRay.intersectObject(target, true)[0];
+  return hit ? face.worldToLocal(hit.point.clone()).add(new THREE.Vector3(0, 0, 0.01)) : new THREE.Vector3(x, y, 0.4);
+}
+
+// Finger positions: [x 0..1 left to right, y 0..1 top (light bar side) to bottom].
+function setTouch(points) {
+  if (!touchpad) return;
+  while (touchpad.dots.length < points.length) {
+    const dot = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTexture, color: 0xffffff, transparent: true, depthTest: false,
+      blending: THREE.AdditiveBlending,
+    }));
+    dot.scale.setScalar((touchpad.x1 - touchpad.x0) * 0.2);
+    dot.renderOrder = 3;
+    face.add(dot);
+    touchpad.dots.push(dot);
+  }
+  touchpad.dots.forEach((dot, i) => {
+    const p = points[i];
+    dot.visible = !!p;
+    if (!p) return;
+    const x = touchpad.x0 + p[0] * (touchpad.x1 - touchpad.x0);
+    const y = touchpad.y1 - p[1] * (touchpad.y1 - touchpad.y0);
+    dot.position.copy(facePoint(x, y));
+    dot.position.z -= TOUCH_DEPTH * touchPress.value * touchFalloff(x, y);   // follows the dip
+  });
+  touchpad.touching = points.length > 0;
+}
+
+// --- Shoulders: L1, L2, R1 and R2 are separate islands inside one mesh.
+// Each vertex gets the number of its button (aPart: 1 L1, 2 L2, 3 R1, 4 R2);
+// in the shader the bumper is pushed in and the trigger swings on its hinge. ---
+const shoulder = { press: new THREE.Vector4(), target: new THREE.Vector4() };   // l1, l2, r1, r2
+const TRIGGER_HINGE = new THREE.Vector2(0.60, 0.10);   // (y, z) of the trigger's pivot (model frame)
+const TOUCH_DEPTH = 0.016;   // how far the touchpad top dips on a click
+const touchPress = { value: 0 };   // shared uniform, eased 0..1
+let touchTarget = 0;
+const TOUCH_RECT = { x: 0.31, y0: 0.15, y1: 0.555, z: 0.30 };   // rough pad area (model frame)
+let padBox = null;   // exact pad outline, found from the pad's own piece
+const padUniform = { value: new THREE.Vector3(0.297, 0.21, 0.556) };   // half width, y0, y1
+const TOUCH_EDGE = 0.07;   // the dip fades out over this much toward the pad's edges
+const PAD_RIM = 0.02;      // the rim overlaps the pad's sides this far: no dip there
+// How much of the dip a point of the pad gets: full in the middle, none at the
+// edges, so the pad never slides under the rim around it.
+function touchFalloff(x, y) {
+  const b = padUniform.value, e = Math.min(b.x - PAD_RIM - Math.abs(x), y - b.y - 0.01, b.z - y - 0.01);
+  const t = Math.min(1, Math.max(0, e / TOUCH_EDGE));
+  return t * t * (3 - 2 * t);
+}
+const SHOULDER_GLSL = `
+uniform float shT;
+uniform vec3 shB;
+const float TOUCH_DEPTH = ${TOUCH_DEPTH.toFixed(4)};
+vec3 shoulderMove(vec3 p, float part, vec4 press, vec2 hinge) {
+  int k = int(part + 0.5);
+  if (k == 2 || k == 4) {                 // trigger: swing as far as it is pulled
+    float a = -0.32 * (k == 2 ? press.y : press.w);
+    vec2 d = p.yz - hinge;
+    float c = cos(a), s = sin(a);
+    p.yz = hinge + vec2(d.x * c - d.y * s, d.x * s + d.y * c);
+  } else if (k == 1 || k == 3) {          // bumper: pushed in, toward the player
+    float b = k == 1 ? press.x : press.z;
+    p.y -= 0.02 * b;
+    p.z -= 0.006 * b;
+  } else if (k == 5) {                    // touchpad click: dips in the middle, edges stay
+    float e = min(shB.x - ${PAD_RIM.toFixed(3)} - abs(p.x), min(p.y - shB.y, shB.z - p.y) - 0.01);
+    p.z -= TOUCH_DEPTH * shT * smoothstep(0.0, ${TOUCH_EDGE.toFixed(3)}, e);
+  }
+  return p;
+}
+`;
+
+// Connected pieces of a mesh (vertices at the same spot count as joined).
+function islands(geo) {
+  const pos = geo.attributes.position, n = pos.count, parent = new Int32Array(n);
+  for (let i = 0; i < n; i++) parent[i] = i;
+  const find = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const join = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[a] = b; };
+  const seen = new Map();
+  for (let i = 0; i < n; i++) {
+    const k = `${pos.getX(i).toFixed(5)},${pos.getY(i).toFixed(5)},${pos.getZ(i).toFixed(5)}`;
+    if (seen.has(k)) join(i, seen.get(k)); else seen.set(k, i);
+  }
+  const index = geo.index, count = index ? index.count : n;
+  for (let t = 0; t + 2 < count; t += 3) {
+    const a = index ? index.getX(t) : t, b = index ? index.getX(t + 1) : t + 1, c = index ? index.getX(t + 2) : t + 2;
+    join(a, b); join(b, c);
+  }
+  const id = new Int32Array(n);
+  for (let i = 0; i < n; i++) id[i] = find(i);
+  return id;
+}
+
+function shoulderHook(mesh, mat) {
+  const M = toModelFrame(mesh), I = M.clone().invert();
+  const prev = mat.onBeforeCompile;
+  mat.onBeforeCompile = (shader, r) => {
+    if (prev) prev(shader, r);
+    shader.uniforms.shM = { value: M };
+    shader.uniforms.shI = { value: I };
+    shader.uniforms.shP = { value: shoulder.press };
+    shader.uniforms.shH = { value: TRIGGER_HINGE };
+    shader.uniforms.shT = touchPress;
+    shader.uniforms.shB = padUniform;
+    shader.vertexShader = 'uniform mat4 shM;\nuniform mat4 shI;\nuniform vec4 shP;\nuniform vec2 shH;\nattribute float aPart;\n' +
+      SHOULDER_GLSL + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+  if (aPart > 0.5) {
+    vec3 p = shoulderMove((shM * vec4(transformed, 1.0)).xyz, aPart, shP, shH);
+    transformed = (shI * vec4(p, 1.0)).xyz;
+  }`);
+  };
+  mat.customProgramCacheKey = () => 'sh' + mesh.name;
+}
+
+function setupShoulders(meshName, bodyNames) {
+  const src = findMesh(meshName);
+  if (!src || src.userData.shoulder) return;
+  src.userData.shoulder = true;
+  // 1) Shoulder mesh: classify each island by where it sits (bumpers are
+  //    above z 0.15 in the model frame, triggers below).
+  const M8 = toModelFrame(src), p8 = src.geometry.attributes.position, v = new THREE.Vector3();
+  const id8 = islands(src.geometry), stats = new Map();
+  for (let i = 0; i < p8.count; i++) {
+    v.fromBufferAttribute(p8, i).applyMatrix4(M8);
+    let s = stats.get(id8[i]);
+    if (!s) stats.set(id8[i], s = { n: 0, x: 0, z: 0 });
+    s.n++; s.x += v.x; s.z += v.z;
+  }
+  const partOfIsland = new Map();
+  for (const [k, s] of stats) {
+    const left = s.x / s.n < 0, bumper = s.z / s.n > 0.15;
+    partOfIsland.set(k, left ? (bumper ? 1 : 2) : (bumper ? 3 : 4));
+  }
+  const part8 = new Float32Array(p8.count);
+  const cell = 0.02, grid = new Map(), key = (x, y, z) => `${x},${y},${z}`;
+  for (let i = 0; i < p8.count; i++) {
+    part8[i] = partOfIsland.get(id8[i]);
+    v.fromBufferAttribute(p8, i).applyMatrix4(M8);
+    const k = key(Math.floor(v.x / cell), Math.floor(v.y / cell), Math.floor(v.z / cell));
+    if (!grid.has(k)) grid.set(k, []);
+    grid.get(k).push([v.clone(), part8[i]]);
+  }
+  src.geometry.setAttribute('aPart', new THREE.BufferAttribute(part8, 1));
+  src.material = src.material.clone();
+  shoulderHook(src, src.material);
+
+  // 2) Body meshes: the L1/L2 labels and small details are separate little
+  //    islands lying fully on a button. Those move with it (the button the
+  //    most of their vertices touch); the shell around stays put.
+  const nearest = (p) => {
+    let best = SHOULDER_STICK * SHOULDER_STICK, part = 0;
+    const cx = Math.floor(p.x / cell), cy = Math.floor(p.y / cell), cz = Math.floor(p.z / cell);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) {
+      const list = grid.get(key(cx + a, cy + b, cz + c));
+      if (list) for (const [q, qp] of list) { const d = q.distanceToSquared(p); if (d < best) { best = d; part = qp; } }
+    }
+    return part;
+  };
+  for (const body of (bodyNames || []).map(findMesh).filter(Boolean)) {
+    const M = toModelFrame(body), pos = body.geometry.attributes.position, id = islands(body.geometry);
+    const members = new Map();
+    for (let i = 0; i < pos.count; i++) {
+      let list = members.get(id[i]);
+      if (!list) members.set(id[i], list = []);
+      list.push(i);
+    }
+    const parts = new Float32Array(pos.count);
+    let moved = 0;
+    // Touchpad: its own piece (the one mostly inside the pad area) plus the
+    // little dots/lines lying on top of it. The rim around it stays put.
+    const inPad = (p, box, m) => Math.abs(p.x) < box.x + m && p.y > box.y0 - m && p.y < box.y1 + m;
+    for (const list of members.values()) {
+      if (list.length > 3000 || list.length < 600) continue;
+      let inside = 0;
+      for (const i of list) if (inPad(v.fromBufferAttribute(pos, i).applyMatrix4(M), TOUCH_RECT, 0) && v.z > TOUCH_RECT.z) inside++;
+      if (inside < list.length * 0.55) continue;
+      const box = { x: 0, y0: 9, y1: -9 };
+      for (const i of list) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(M);
+        parts[i] = 5;
+        box.x = Math.max(box.x, Math.abs(v.x)); box.y0 = Math.min(box.y0, v.y); box.y1 = Math.max(box.y1, v.y);
+      }
+      moved += list.length;
+      padBox = box;
+      padUniform.value.set(box.x, box.y0, box.y1);
+    }
+    for (const list of members.values()) {
+      if (list.length > 600) continue;            // the shell itself, never
+      if (padBox) {
+        let on = 0;
+        for (const i of list) if (inPad(v.fromBufferAttribute(pos, i).applyMatrix4(M), padBox, -0.004) && v.z > TOUCH_RECT.z) on++;
+        if (on >= list.length * 0.9) { for (const i of list) parts[i] = 5; moved += list.length; continue; }
+      }
+      const votes = [0, 0, 0, 0, 0];
+      for (const i of list) votes[nearest(v.fromBufferAttribute(pos, i).applyMatrix4(M))]++;
+      if (votes[0] > list.length * 0.1) continue;  // not fully on a button
+      const part = votes.indexOf(Math.max(...votes.slice(1)), 1);
+      for (const i of list) parts[i] = part;
+      moved += list.length;
+    }
+    if (!moved) continue;
+    body.geometry.setAttribute('aPart', new THREE.BufferAttribute(parts, 1));
+    shoulderHook(body, ownMaterial(body));
+  }
+  trimTouchOverlay();
+}
+
+// Keep the touch glow on the pad itself, not the rim around it.
+function trimTouchOverlay() {
+  if (!padBox || !touchpad) return;
+  const src = touchpad.overlay.geometry.attributes.position, kept = [];
+  // Stop just short of the edge: there the rim and the pad meet and fight.
+  // (the rim reaches ~0.02 into the pad at the sides)
+  const mx = PAD_RIM + 0.004, my = 0.012;
+  const ok = (i) => Math.abs(src.getX(i)) <= padBox.x - mx && src.getY(i) >= padBox.y0 + my && src.getY(i) <= padBox.y1 - my;
+  for (let i = 0; i + 2 < src.count; i += 3) {
+    if (!ok(i) || !ok(i + 1) || !ok(i + 2)) continue;
+    for (let j = 0; j < 3; j++) kept.push(src.getX(i + j), src.getY(i + j), src.getZ(i + j));
+  }
+  if (!kept.length) return;
+  touchpad.overlay.geometry.dispose();
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(kept, 3));
+  // The glow bends exactly like the pad under it (same shader move).
+  geo.setAttribute('aPart', new THREE.BufferAttribute(new Float32Array(kept.length / 3).fill(5), 1));
+  touchpad.overlay.geometry = geo;
+  shoulderHook(touchpad.overlay, touchpad.overlay.material);
+  touchpad.overlay.material.needsUpdate = true;
+  Object.assign(touchpad, { x0: -padBox.x, x1: padBox.x, y0: padBox.y0, y1: padBox.y1 });
+}
+const SHOULDER_STICK = 0.02;   // how close a label's vertices must be to its button
+
+// --- Buttons sink a little into the shell while pressed. ---
+const sinkers = [];   // { obj, base, dir, amount, target, button }
+const SINK_DEPTH = 0.016;
+const STICK_SINK = 0.038;
+const SHALLOW_SINK = { share: 0.3, options: 0.15, ps: 0.35 };   // fraction of SINK_DEPTH
+function setupSink() {
+  sinkers.length = 0;
+  inModelFrame(() => {
+    const down = new THREE.Vector3(0, 0, -SINK_DEPTH).transformDirection(face.matrixWorld).multiplyScalar(SINK_DEPTH);
+    for (const [button, meshes] of Object.entries(buttonMeshes)) {
+      for (const mesh of meshes) {
+        // Sticks hang from their pivot: push the pivot so the tilt still works.
+        const obj = mesh.parent && mesh.parent.userData.stickPivot ? mesh.parent : mesh;
+        if (sinkers.some((s) => s.obj === obj)) continue;
+        const parent = obj.parent;
+        const w = obj.getWorldPosition(new THREE.Vector3());
+        const a = parent.worldToLocal(w.clone());
+        const b = parent.worldToLocal(w.clone().add(down));
+        // L3/R3: the stick goes in a lot more than a face button, so it reads clearly.
+        // Share, Options and PS barely stick out: a full press would hide them.
+        const scale = obj.userData.stickPivot ? STICK_SINK / SINK_DEPTH : (SHALLOW_SINK[button] || 1);
+        const dir = b.sub(a).multiplyScalar(scale);
+        sinkers.push({ obj, button, base: obj.position.clone(), dir, amount: 0, target: 0 });
+      }
+    }
+  });
+}
+
+// --- Game vibration: the whole controller shakes; the heavy (left) motor
+// shakes slow and strong, the light (right) one fast and fine. ---
+const rumble = { heavy: 0, light: 0, heavyTarget: 0, lightTarget: 0 };
+
+// --- Motors: a see-through window on the grips shows the two rumble motors,
+// each a small can spinning a half-moon weight (that off-center weight is
+// what makes the controller shake). ---
+let xray = false;   // the app says (its own button sits over this view)
+const motors = [];   // { group, rotor, heavy, angle }
+const MOTOR_CENTERS = [new THREE.Vector3(-0.66, -0.37, -0.06), new THREE.Vector3(0.66, -0.37, -0.06)];
+const xrayUniforms = { on: { value: xray ? 1 : 0 }, centers: { value: MOTOR_CENTERS } };
+function buildMotor(heavy) {
+  const group = new THREE.Group();
+  const metal = new THREE.MeshStandardMaterial({ color: 0xc4c8cf, metalness: 1, roughness: 0.28 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x2a2d31, metalness: 0.6, roughness: 0.5 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xd1a54a, metalness: 1, roughness: 0.32 });
+  const can = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.2, 32), metal);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.02, 32), dark);
+  cap.position.y = 0.105;
+  const tabs = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.02), brass);
+  tabs.position.set(0, 0.12, 0.035);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.08, 12), metal);
+  shaft.position.y = -0.135;
+  // Half-moon weight: a half disc, extruded along the shaft.
+  const r = heavy ? 0.085 : 0.06;
+  const shape = new THREE.Shape();
+  shape.absarc(0, 0, r, 0, Math.PI, false);
+  shape.lineTo(r, 0);
+  const wGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.045, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 2, curveSegments: 32 });
+  wGeo.translate(0, 0, -0.0225).rotateX(Math.PI / 2);
+  const rotor = new THREE.Group();
+  rotor.position.y = -0.185;
+  rotor.add(new THREE.Mesh(wGeo, brass));
+  group.add(can, cap, tabs, shaft, rotor);
+  group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  return { group, rotor, heavy, angle: 0 };
+}
+function setupMotors() {
+  if (motors.length) return;
+  for (const [i, c] of MOTOR_CENTERS.entries()) {
+    const m = buildMotor(i === 0);
+    m.group.position.copy(c);
+    m.group.scale.setScalar(0.85);
+    m.group.rotation.z = (i === 0 ? -1 : 1) * 0.28;   // follow the grip's slant
+    face.add(m.group);
+    motors.push(m);
+  }
+  setXray(xray);
+}
+// On = the window may open; it only actually opens (fading) while the
+// controller vibrates — see animateParts.
+function setXray(on) {
+  xray = on;
+  for (const mat of xrayMaterials) { mat.transparent = on; mat.needsUpdate = true; }
+}
+let xrayFade = 0;
+function updateXray(h, l) {
+  const want = xray ? Math.min(1, Math.max(h, l) * 4) : 0;
+  xrayFade += (want - xrayFade) * (want > xrayFade ? 0.25 : 0.04);   // opens fast, closes gently
+  if (xrayFade < 0.003) xrayFade = 0;
+  xrayUniforms.on.value = xrayFade;
+  for (const m of motors) m.group.visible = xrayFade > 0;
+}
+// Grip plastic in the motors' window turns see-through (front side only).
+const xrayMaterials = [];
+function xrayMaterial(mesh, mat) {
+  const M = toModelFrame(mesh);
+  const prev = mat.onBeforeCompile;
+  mat.onBeforeCompile = (shader, r) => {
+    if (prev) prev(shader, r);
+    shader.uniforms.xrM = { value: M };
+    shader.uniforms.xrOn = xrayUniforms.on;
+    shader.uniforms.xrC = xrayUniforms.centers;
+    shader.vertexShader = 'uniform mat4 xrM;\nvarying vec3 vXr;\nvarying vec3 vXrN;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\n  vXr = (xrM * vec4(transformed, 1.0)).xyz;\n  vXrN = normalize(mat3(xrM) * objectNormal);');
+    shader.fragmentShader = 'uniform float xrOn;\nuniform vec3 xrC[2];\nvarying vec3 vXr;\nvarying vec3 vXrN;\n' + shader.fragmentShader.replace(
+      '#include <dithering_fragment>', `#include <dithering_fragment>
+  if (xrOn > 0.0) {
+    vec3 r = vec3(0.16, 0.2, 1.0);
+    float d = min(length((vXr - xrC[0]) / r * vec3(1.0, 1.0, 0.0)), length((vXr - xrC[1]) / r * vec3(1.0, 1.0, 0.0)));
+    float inWindow = 1.0 - smoothstep(0.8, 1.0, d);
+    // Only the skin facing out of the face clears up; the side walls and the
+    // back shell stay solid, so turning the controller never shows a hole.
+    float facing = smoothstep(0.25, 0.6, vXrN.z);
+    float see = inWindow * facing * xrOn;
+    float edge = (1.0 - smoothstep(0.0, 0.12, abs(d - 0.92))) * facing * xrOn;
+    gl_FragColor.rgb += edge * 0.08;
+    gl_FragColor.a *= mix(1.0, 0.2, see);   // almost clear, a light tint stays
+  }`);
+  };
+  mat.customProgramCacheKey = () => 'xray' + mesh.name;
+  xrayMaterials.push(mat);
+}
+
+function setLightBar() {
+  if (!lightBarMesh) return;
+  // Unlit and outside tone mapping, so it shows exactly the controller's color
+  // (a lit, tone-mapped material washes a bright color out to white).
+  if (!lightBarMesh.userData.lightMaterial) {
+    lightBarMesh.material = new THREE.MeshBasicMaterial({ toneMapped: false });
+    lightBarMesh.userData.lightMaterial = true;
+    // Glow that is part of the controller (turns with it, hidden behind it):
+    // 1) a slightly bigger see-through copy of the bar, drawn from the inside,
+    //    so a soft colored edge surrounds it;
+    const geo = lightBarMesh.geometry.clone();
+    geo.computeBoundingBox();
+    const c = geo.boundingBox.getCenter(new THREE.Vector3());
+    geo.translate(-c.x, -c.y, -c.z).scale(1.18, 1.18, 1.18).translate(c.x, c.y, c.z);
+    lightBarGlow = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+      color: highlight, transparent: true, opacity: 0.35, side: THREE.BackSide,
+      blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+    }));
+    lightBarGlow.renderOrder = 2;
+    lightBarMesh.add(lightBarGlow);
+    // 2) a small colored light at the bar that tints the plastic around it.
+    const M = toModelFrame(lightBarMesh), b = new THREE.Box3(), v = new THREE.Vector3(), pos = lightBarMesh.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) b.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(M));
+    lightBarLamp = new THREE.PointLight(highlight, 1.6, 1.1, 2);
+    lightBarLamp.position.copy(b.getCenter(new THREE.Vector3())).add(new THREE.Vector3(0, 0.06, 0.05));
+    face.add(lightBarLamp);
+  }
+  lightBarMesh.material.color.copy(highlight);
+  if (lightBarGlow) lightBarGlow.material.color.copy(highlight);
+  if (lightBarLamp) lightBarLamp.color.copy(highlight);
+}
+
+// Body shell: a light clear coat so it catches soft reflections like real plastic.
+function glossBody(names) {
+  for (const mesh of names.map(findMesh).filter(Boolean)) {
+    const std = mesh.material;
+    if (!std || !std.isMeshStandardMaterial || std.isMeshPhysicalMaterial) continue;
+    const mat = new THREE.MeshPhysicalMaterial();
+    THREE.MeshStandardMaterial.prototype.copy.call(mat, std);
+    mat.defines = { STANDARD: '', PHYSICAL: '' };
+    mat.clearcoat = 0.45;
+    mat.clearcoatRoughness = 0.3;
+    mat.envMapIntensity = 1.25;
+    mesh.material = mat;
+  }
+}
+
+// Shell pieces that get the motors' see-through window.
+function setupXray(names) {
+  for (const mesh of names.map(findMesh).filter(Boolean)) {
+    if (mesh.userData.xray) continue;
+    mesh.userData.xray = true;
+    xrayMaterial(mesh, ownMaterial(mesh));
+  }
+  setupMotors();
+}
+
+const tags = {
+  l1: document.getElementById('tag-l1'), l2: document.getElementById('tag-l2'),
+  r1: document.getElementById('tag-r1'), r2: document.getElementById('tag-r2'),
+};
+function setShoulders(b) {
+  for (const [name, el] of Object.entries(tags)) {
+    const v = b[name];
+    const amount = typeof v === 'number' ? v : (v ? 1 : 0);
+    el.classList.toggle('on', amount > 0.08);
+    const fill = el.querySelector('.fill');
+    if (fill) {
+      const pct = Math.round(amount * 100);
+      fill.style.width = pct + '%';
+      el.querySelector('.pct').textContent = pct + '%';
+      el.classList.toggle('full', pct >= 99);
+    }
+  }
+}
+
+function setButtons(pressed) {
+  setShoulders(pressed);
+  // D-pad: the whole cross lights in the light bar color, the pressed arm in white.
+  const anyArm = pressed.up || pressed.down || pressed.left || pressed.right;
+  if (dpadMesh) {
+    for (const arm of ARMS) {
+      if (pressed[arm]) setArm(arm, WHITE, 1.2);
+      else setArm(arm, highlight, anyArm ? 0.7 : 0);
+    }
+    dpad.sinkTarget.set(pressed.up ? 1 : 0, pressed.down ? 1 : 0, pressed.left ? 1 : 0, pressed.right ? 1 : 0);
+  }
+  const amount = (v) => (typeof v === 'number' ? v : (v ? 1 : 0));
+  shoulder.target.set(amount(pressed.l1), amount(pressed.l2), amount(pressed.r1), amount(pressed.r2));
+  for (const s of sinkers) s.target = pressed[s.button] ? 1 : 0;
+  touchTarget = pressed.touchpad ? 1 : 0;
+  if (touchpad) {
+    touchpad.overlay.material.opacity = pressed.touchpad ? 0.6 : (touchpad.touching ? 0.18 : 0);
+  }
+  for (const [button, meshes] of Object.entries(buttonMeshes)) {
+    for (const m of meshes) setGlow(m, pressed[button] ? 1 : 0);
+  }
+}
+
+function setHighlight(hex) {
+  if (!hex || highlight.getHexString() === hex.replace('#', '').toLowerCase()) return;
+  highlight.set(hex);
+  document.body.style.setProperty('--hl', hex);
+  rim.color.copy(highlight);   // the light bar's glow tints the controller's edges
+  setLightBar();
+}
+
+new GLTFLoader().load('controller.glb', (gltf) => {
+  model = gltf.scene;
+  // Showcase extras baked into the Sketchfab file: the blue floor plane and a text label.
+  const hidden = new Set(['Object_34', 'Object_36']);
+  const extras = [];
+  model.traverse((o) => { if (o.isMesh && hidden.has(o.name)) extras.push(o); });
+  extras.forEach((o) => o.parent.remove(o));
+  fitModel(model);
+  model.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  face.add(model);
+  fitCamera();
+  const names = [];
+  model.traverse((o) => { if (o.isMesh) names.push(o.name); });
+  send({ type: 'ready', meshes: names });
+}, undefined, (err) => send({ type: 'error', message: String(err) }));
+
+if (host) {
+  host.addEventListener('message', (e) => {
+    const m = e.data;
+    if (m.q) target.set(m.q[0], m.q[1], m.q[2], m.q[3]);
+    if (m.offset) { offset.quaternion.set(m.offset[0], m.offset[1], m.offset[2], m.offset[3]); fitCamera(); }
+    if (!model) return;
+    if (m.buttonMap) { buttonMap = m.buttonMap; indexButtons(); }
+    if (m.stickMeshes) setupSticks(m.stickMeshes);
+    if (m.dpadMesh) setupDpad(m.dpadMesh);
+    if (m.touchpadNear && m.bodyMeshes) setupTouchpad(m.touchpadNear, m.bodyMeshes);
+    if (m.bodyMeshes) glossBody(m.bodyMeshes);
+    if (m.shoulderMesh) setupShoulders(m.shoulderMesh, m.bodyMeshes);
+    if (m.buttonMap || m.stickMeshes) setupSink();
+    if (m.xrayMeshes) setupXray(m.xrayMeshes);
+    if (typeof m.xray === "boolean" && motors.length) setXray(m.xray);
+    if (m.rumble) { rumble.heavyTarget = m.rumble[0]; rumble.lightTarget = m.rumble[1]; }
+    if (m.touch) setTouch(m.touch);
+    if (m.lightBarMesh) { lightBarMesh = findMesh(m.lightBarMesh); setLightBar(); }
+    if (m.color) setHighlight(m.color);
+    if (m.buttons) setButtons(m.buttons);
+    if (m.sticks) setSticks(m.sticks);
+  });
+}
+
+
+let lastFrame = performance.now();
+function animateParts() {
+  const now = performance.now(), dt = Math.min(0.1, (now - lastFrame) / 1000);
+  lastFrame = now;
+  const ease = 1 - Math.pow(0.0005, dt);   // ~fast follow, frame-rate independent
+  const ease4 = (v, t) => v.set(v.x + (t.x - v.x) * ease, v.y + (t.y - v.y) * ease, v.z + (t.z - v.z) * ease, v.w + (t.w - v.w) * ease);
+  ease4(dpad.sink, dpad.sinkTarget);
+  ease4(shoulder.press, shoulder.target);
+  touchPress.value += (touchTarget - touchPress.value) * ease;
+  for (const s of sinkers) {
+    s.amount += (s.target - s.amount) * ease;
+    s.obj.position.copy(s.base).addScaledVector(s.dir, s.amount);
+  }
+  // Vibration: quick attack, slower fade.
+  const follow = (cur, tgt) => cur + (tgt - cur) * (tgt > cur ? 0.6 : 0.15);
+  rumble.heavy = follow(rumble.heavy, rumble.heavyTarget);
+  rumble.light = follow(rumble.light, rumble.lightTarget);
+  const t = now / 1000, h = rumble.heavy, l = rumble.light;
+  updateXray(h, l);
+  if (h > 0.01 || l > 0.01) {
+    const n = () => Math.random() * 2 - 1;
+    shake.position.set(
+      h * 0.018 * Math.sin(t * 2 * Math.PI * 23) + l * 0.006 * n(),
+      h * 0.012 * Math.sin(t * 2 * Math.PI * 19 + 1.3) + l * 0.006 * n(),
+      h * 0.008 * Math.sin(t * 2 * Math.PI * 27 + 2.1));
+    shake.rotation.set(
+      h * 0.02 * Math.sin(t * 2 * Math.PI * 17) + l * 0.007 * n(),
+      h * 0.015 * Math.sin(t * 2 * Math.PI * 21 + 0.7),
+      h * 0.025 * Math.sin(t * 2 * Math.PI * 15 + 2.4) + l * 0.007 * n());
+  } else {
+    shake.position.set(0, 0, 0);
+    shake.rotation.set(0, 0, 0);
+  }
+  // Motors: the heavy one turns slower but swings a bigger weight.
+  for (const m of motors) {
+    const p = m.heavy ? h : l;
+    m.angle += dt * 2 * Math.PI * (m.heavy ? 5 : 9) * p;
+    m.rotor.rotation.y = m.angle;
+  }
+}
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(1, h);
+  camera.updateProjectionMatrix();
+  fitCamera();
+}
+window.addEventListener('resize', resize);
+resize();
+
+renderer.setAnimationLoop(() => {
+  // Small smoothing so 60 Hz host updates look fluid at any refresh rate.
+  pose.quaternion.slerp(target, 0.5);
+  animateParts();
+  scene.updateMatrixWorld();
+  placeFloor();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

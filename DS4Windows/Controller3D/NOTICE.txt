@@ -1,0 +1,10 @@
+Controller 3D view assets
+
+controller.glb
+  "Dual Shock 4" by hacker90375
+  https://sketchfab.com/3d-models/dual-shock-4-785448cf3401478c9e4751d53d77a7e6
+  Licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+lib/ (three.js r160: three.module.min.js, GLTFLoader.js, BufferGeometryUtils.js, RoomEnvironment.js)
+  Copyright (c) 2010-2023 three.js authors, MIT License (see lib/LICENSE).
+  GLTFLoader.js: import path of BufferGeometryUtils.js changed to "./".

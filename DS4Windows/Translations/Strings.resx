@@ -1,0 +1,4545 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Accel" xml:space="preserve">
+    <value>Accel</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="AddDirectory" xml:space="preserve">
+    <value>Add Directory</value>
+  </data>
+  <data name="AddPrograms" xml:space="preserve">
+    <value>Add Programs</value>
+  </data>
+  <data name="AddWindowTitleRule" xml:space="preserve">
+    <value>Add Window Title Rule</value>
+  </data>
+  <data name="AddStartMenuPrograms" xml:space="preserve">
+    <value>Add Start Menu Programs</value>
+  </data>
+  <data name="AddSteamGames" xml:space="preserve">
+    <value>Add Steam Games</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="AutoProfiles" xml:space="preserve">
+    <value>Auto Profiles</value>
+  </data>
+  <data name="Battery" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="BrowseOtherPrograms" xml:space="preserve">
+    <value>Browse for Other Programs</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CheckUpdateNow" xml:space="preserve">
+    <value>Check For Update Now</value>
+  </data>
+  <data name="CheckUpdateStartup" xml:space="preserve">
+    <value>Check for updates at DS4Windows startup</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="CloseMinimizes" xml:space="preserve">
+    <value>Close Minimizes</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Controller1Text" xml:space="preserve">
+    <value>Controller 1</value>
+  </data>
+  <data name="Controller2Text" xml:space="preserve">
+    <value>Controller 2</value>
+  </data>
+  <data name="Controller3Text" xml:space="preserve">
+    <value>Controller 3</value>
+  </data>
+  <data name="Controller4Text" xml:space="preserve">
+    <value>Controller 4</value>
+  </data>
+  <data name="Controllers" xml:space="preserve">
+    <value>Controllers</value>
+  </data>
+  <data name="ControlPanel" xml:space="preserve">
+    <value>Control Panel</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="DriverSetup" xml:space="preserve">
+    <value>Controller/Driver Setup</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="EditAction" xml:space="preserve">
+    <value>Edit Action</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="Gyro" xml:space="preserve">
+    <value>Gyro</value>
+  </data>
+  <data name="HideUnchecked" xml:space="preserve">
+    <value>Hide Unchecked</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="LeftStick" xml:space="preserve">
+    <value>Left Stick</value>
+  </data>
+  <data name="Log" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="NewAction" xml:space="preserve">
+    <value>New Action</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>New Profile</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="ProfileFolder" xml:space="preserve">
+    <value>Profile Folder</value>
+  </data>
+  <data name="QuickCharge" xml:space="preserve">
+    <value>Quick Charge</value>
+  </data>
+  <data name="RecordText" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RemoveAction" xml:space="preserve">
+    <value>Remove Action</value>
+  </data>
+  <data name="RightStick" xml:space="preserve">
+    <value>Right Stick</value>
+  </data>
+  <data name="Rumble" xml:space="preserve">
+    <value>Rumble</value>
+  </data>
+  <data name="RunAtStartup" xml:space="preserve">
+    <value>Run At Startup</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SaveProfile" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="ShowNotifications" xml:space="preserve">
+    <value>Show Notifications</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Start Minimized</value>
+  </data>
+  <data name="StartText" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StopText" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="TouchScroll" xml:space="preserve">
+    <value>Scroll</value>
+  </data>
+  <data name="TouchSlide" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="TouchTap" xml:space="preserve">
+    <value>Tap</value>
+  </data>
+  <data name="Trigger" xml:space="preserve">
+    <value>Trigger</value>
+  </data>
+  <data name="WarningsOnly" xml:space="preserve">
+    <value>Warnings only</value>
+  </data>
+  <data name="RumbleMaxSecs" xml:space="preserve">
+    <value>sec</value>
+  </data>
+  <data name="RumbleMaxSecsTip" xml:space="preserve">
+    <value>Auto stop rumble in secs (0=auto stop disabled)</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Window Title</value>
+  </data>
+  <data name="WindowTitleRule" xml:space="preserve">
+    <value>Window title rule</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Move Up</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Move Down</value>
+  </data>
+  <data name="AutoProfPathTip" xml:space="preserve">
+    <value>Process path. ^ABC = Match at the beginning of string (^) | ABC$ = Match at the end of string ($) | *ABC =Contains a string (*)</value>
+  </data>
+  <data name="AutoProfTitleTip" xml:space="preserve">
+    <value>Window title. ^ABC = Match at the beginning of string (^) | ABC$ = Match at the end of string ($) | *ABC =Contains a string (*)</value>
+  </data>
+  <data name="GamepadTest" xml:space="preserve">
+    <value>Gamepad Test</value>
+  </data>
+  <data name="EnableOutputDataToDS4" xml:space="preserve">
+    <value>Enable Output data to DS4</value>
+  </data>
+  <data name="EnableOutputDataToDS4Tip" xml:space="preserve">
+    <value>Output lightbar and rumble data periodically to DS4 gamepad. Untick if the gamepad doesn't support data receiving.
+Changes to this option takes effect at the gamepad connection time.</value>
+    <comment>To enter a line break into a string resource value in VisualStudio resource editor press Shift+Enter.</comment>
+  </data>
+  <data name="SendGameFeedbackToPhysicalController" xml:space="preserve">
+    <value>Send game feedback to physical controller</value>
+  </data>
+  <data name="SendGameFeedbackToPhysicalControllerTip" xml:space="preserve">
+    <value>Recommended. Sends rumble, converted DualSense haptics, compatible adaptive-trigger effects, and controller lighting from games to the connected physical controller. Turn this off only when a controller cannot receive output; disabling it removes those game-feedback effects. Reconnect the controller after changing this setting.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="HidNinja" xml:space="preserve">
+    <value>HidNinja</value>
+  </data>
+  <data name="CustomExeName" xml:space="preserve">
+    <value>Custom Exe Name</value>
+  </data>
+  <data name="CustomExeNameInfo" xml:space="preserve">
+    <value>Some games implement a block that causes DS4 input to be ignored if a game detects either DS4Windows.exe or InputMapper.exe running at the time. A workaround to the block is to rename DS4Windows.exe so the check in the game fails. Specifying a custom exe name here allows DS4Updater to automatically update a custom copy of DS4Windows to the desired file name. Make sure to omit the extension.
+
+Example: whyme_DS4Windows</value>
+  </data>
+  <data name="XInputChecker" xml:space="preserve">
+    <value>XInputChecker</value>
+  </data>
+  <data name="Controller5Text" xml:space="preserve">
+    <value>Controller 5</value>
+  </data>
+  <data name="Controller6Text" xml:space="preserve">
+    <value>Controller 6</value>
+  </data>
+  <data name="Controller7Text" xml:space="preserve">
+    <value>Controller 7</value>
+  </data>
+  <data name="Controller8Text" xml:space="preserve">
+    <value>Controller 8</value>
+  </data>
+  <data name="GamepadGyroCameraDescription" xml:space="preserve">
+    <value>Maps the controller output to a standard XInput gamepad or DS4 pad. Gyro is mapped to a Mouse-like Joystick.</value>
+  </data>
+  <data name="GamepadGyroCameraName" xml:space="preserve">
+    <value>Gamepad with Mouse-like Joystick</value>
+  </data>
+  <data name="GamepadPresetDescription" xml:space="preserve">
+    <value>Maps the controller output to a standard gamepad</value>
+  </data>
+  <data name="GamepadPresetName" xml:space="preserve">
+    <value>Gamepad</value>
+  </data>
+  <data name="KBMGyroMouseDescription" xml:space="preserve">
+    <value>Maps the controller output to virtual KB+M controls. Useful for playing FPS games with no gamepad support. Gyro is mapped to a virtual Mouse.</value>
+  </data>
+  <data name="KBMGyroMouseName" xml:space="preserve">
+    <value>KB+M Controls with Gyro Mouse</value>
+  </data>
+  <data name="KBMPresetDescription" xml:space="preserve">
+    <value>Maps the controller output to virtual KB+M controls. Useful for playing FPS games with no gamepad support.</value>
+  </data>
+  <data name="KBMPresetName" xml:space="preserve">
+    <value>KB+M Controls</value>
+  </data>
+  <data name="MixedGyroMousePresetDescription" xml:space="preserve">
+    <value>Maps the buttons and axes to a standard gamepad. Maps the Gyro to a virtual mouse</value>
+  </data>
+  <data name="MixedGyroMousePresetName" xml:space="preserve">
+    <value>Gamepad with Gyro Mouse</value>
+  </data>
+  <data name="MixedPresetDescription" xml:space="preserve">
+    <value>Maps the controller output to mixed XInput gamepad + RS mouse.</value>
+  </data>
+  <data name="MixedPresetName" xml:space="preserve">
+    <value>Gamepad with High Precision Camera</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="PresetIntroText" xml:space="preserve">
+    <value>Do you want to use a preset option? Choosing No will cause the Profile Editor to use an empty Gamepad profile.</value>
+  </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Presets</value>
+  </data>
+  <data name="Changelog" xml:space="preserve">
+    <value>Changelog</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="NoControllersConnected" xml:space="preserve">
+    <value>No Controllers Connected (Max {0})</value>
+  </data>
+  <data name="FlickThreshold" xml:space="preserve">
+    <value>Flick Threshold</value>
+  </data>
+  <data name="FlickTime" xml:space="preserve">
+    <value>Flick Time</value>
+  </data>
+  <data name="MinAngleThreshold" xml:space="preserve">
+    <value>Min Angle Threshold</value>
+  </data>
+  <data name="RealWorldCalibration" xml:space="preserve">
+    <value>Real World Calibration</value>
+  </data>
+  <data name="ViGEmPluginFailure" xml:space="preserve">
+    <value>ViGEm Device Plugin Failed. Error Code {0}. Likely an internal ViGEmBus problem. Closing connection. If the issue persists, please close DS4Windows and then reboot Windows.</value>
+  </data>
+  <data name="CRC32Fail" xml:space="preserve">
+    <value>Data integrity checks failed for wireless device. Closing device.</value>
+  </data>
+  <data name="FutureNetNotInstalled" xml:space="preserve">
+    <value>.NET 5 Runtime was not detected on your system. Please download and install .NET 5 Runtime to ensure compatibility with future DS4Windows builds. You will be redirected to the .NET 5 Runtime download page upon closing this window.</value>
+  </data>
+  <data name="UpgradeNetCaption" xml:space="preserve">
+    <value>Please update .NET Runtime</value>
+  </data>
+  <data name="HidHide" xml:space="preserve">
+    <value>HidHide</value>
+  </data>
+  <data name="HidHideConfigClient" xml:space="preserve">
+    <value>HidHide Configuration Client</value>
+  </data>
+  <data name="ExclusiveAccess" xml:space="preserve">
+    <value>Exclusive Access</value>
+  </data>
+  <data name="HidGuardianAccess" xml:space="preserve">
+    <value>HidGuardian Access</value>
+  </data>
+  <data name="HidHideAccess" xml:space="preserve">
+    <value>HidHide Access</value>
+  </data>
+  <data name="SharedAccess" xml:space="preserve">
+    <value>Shared Access</value>
+  </data>
+  <data name="RenameProfile" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="DisableVirtualController" xml:space="preserve">
+    <value>Disable virtual controller</value>
+  </data>
+  <data name="DisableVirtualControllerTip" xml:space="preserve">
+    <value>Do not spawn/associate virtual controllers for connected controllers using this profile (Applies on profile save)</value>
+  </data>
+  <data name="EmulatedController" xml:space="preserve">
+    <value>Emulated Controller</value>
+  </data>
+  <data name="OutContNotice" xml:space="preserve">
+    <value>Choose the type of output virtual controller (Applies on profile save)</value>
+  </data>
+  <data name="VirtualControllerSettings" xml:space="preserve">
+    <value>Virtual Controller Settings</value>
+  </data>
+  <data name="ChangeOnNewDeviceConn" xml:space="preserve">
+    <value>Changes take effect on new device connection</value>
+  </data>
+  <data name="StickFuzzTooltip" xml:space="preserve">
+    <value>Fuzz specifies the minimum number of units the analog stick moves, in active zone, before the output is registered as changed in the mapper. This setting can be useful for worn sticks that cannot maintain a constant position. The value is expressed in raw stick units.</value>
+  </data>
+  <data name="StickMaxOutputForceTooltip" xml:space="preserve">
+    <value>Always enforce max output setting. Useful for 100% Max Output and confining value to a circular output value</value>
+  </data>
+  <data name="StickMaxOutputTooltip" xml:space="preserve">
+    <value>In some situations, it might be useful to limit the maximum value that is output by the output analog stick. Max Output allows throttling the final output value of the analog stick.</value>
+  </data>
+  <data name="AntiDeadzoneTooltip" xml:space="preserve">
+    <value>An anti-deadzone acts as an offset for use with an axis to denote the minimum output value generated after an axis has left its assigned deadzone. This is mainly meant to help with mapping an axis to the assigned deadzone value used for an axis in a video game. For example, the typical assigned deadzone for XInput LS in a video game is around 8000 (25%). With no anti-deadzone assigned, an axis would have to move past the assigned deadzone in DS4Windows along with the game's assigned axis deadzone.</value>
+  </data>
+  <data name="StickInputCurveTooltip" xml:space="preserve">
+    <value>OLD OBSOLETE SETTING. Attempt to apply a curve based on raw input coordinates before any dead zone info is applied. Wonky</value>
+  </data>
+  <data name="TouchpadMinThresholdTooltip" xml:space="preserve">
+    <value>Minimum calculated output travel before a Mouse event is sent to the system</value>
+  </data>
+  <data name="TouchpadRotationTooltip" xml:space="preserve">
+    <value>Adjusts a touchpad swipe by a given rotation angle. Useful when a normal touchpad swipe is not a straight line across. Values allows range from -180 to 180. Default is 0.</value>
+  </data>
+  <data name="TouchpadSlideTooltip" xml:space="preserve">
+    <value>Sensitivity used to engage a multi-touch Mouse Wheel Scroll action</value>
+  </data>
+  <data name="TouchpadTapTooltip" xml:space="preserve">
+    <value>Activate Mouse Left click with a Touchpad Tap. Max time interval is set at (value * 2) ms.</value>
+  </data>
+  <data name="TouchpadTrackballEnableTooltip" xml:space="preserve">
+    <value>Adds momentum to a Touchpad swipe once a finger is lifted. Adds extra Mouse cursor travel than would be possible with the confined space on the Touchpad</value>
+  </data>
+  <data name="TouchpadTrackballFrictionTooltip" xml:space="preserve">
+    <value>Add friction to virtual Trackball. Decreased friction will increase final mouse cursor travel time</value>
+  </data>
+  <data name="StickOuterBindDeadTooltip" xml:space="preserve">
+    <value>Threshold for when an action will fire</value>
+  </data>
+  <data name="StickOuterBindInvertTooltip" xml:space="preserve">
+    <value>Have outer bind fire before reaching a threshold. Action releases once the threshold has been exceeded</value>
+  </data>
+  <data name="StickOuterBindTooltip" xml:space="preserve">
+    <value>Action to execute when stick travel reaches past a treshold. Useful for mapping keys for Walk or Sprint actions. Invert casues the action to fire up until the threshold</value>
+  </data>
+  <data name="SASteeringWheelFuzzTooltip" xml:space="preserve">
+    <value>Fuzz specifies the minimum number of device units, in active zone, that the Accel has to be rotated before the output is registered as changed in the mapper. The value is expressed in raw Accel units.</value>
+  </data>
+  <data name="StickRotationTooltip" xml:space="preserve">
+    <value>+ = Clockwise. - = Counter-clockwise.
+
+The rotation setting is meant to help correct the orientation of an analog stick if your thumb is slightly shifted when moving an analog stick. For example, your thumb might be slightly shifted from center when the analog stick is moved fully north. My thumbs shift slightly to the right when moving an analog stick fully north due to the way my hands grip the DS4. The value used denotes the number of degrees used to adjust the final axis output value. Values allows range from -180 to 180. Default is 0.</value>
+  </data>
+  <data name="TouchpadJitterCompTooltip" xml:space="preserve">
+    <value>Throttle low end of Touchpad movement. Reduces accidental mouse cursor movement when holding a mostly fixed position on the Touchpad</value>
+  </data>
+  <data name="DS4BTPollRate" xml:space="preserve">
+    <value>DS4 BT Poll Rate</value>
+  </data>
+  <data name="DS4LightbarPassthruDisabled" xml:space="preserve">
+    <value>Feature currently disabled in app due to driver issues. Hopefully issues get fixed in a future update.</value>
+  </data>
+  <data name="DualSRumbleForceGenericRescale" xml:space="preserve">
+    <value>Force usage of both % strength levels (General and DualSense specifc)</value>
+  </data>
+  <data name="DualSRumbleModeDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="DualSRumbleModeAccurate" xml:space="preserve">
+    <value>Accurate</value>
+  </data>
+  <data name="DualSRumbleModeLegacy" xml:space="preserve">
+    <value>Legacy</value>
+  </data>
+  <data name="DualSRumbleModeNPowerLevelTxt" xml:space="preserve">
+    <value>Rumble mode and strength level:</value>
+  </data>
+  <data name="DualSRumbleModePassthru" xml:space="preserve">
+    <value>Passthru</value>
+  </data>
+  <data name="DualSRumbleSpecificSettings" xml:space="preserve">
+    <value>DualSense specific rumble settings</value>
+  </data>
+  <data name="DualSRumbleForceGenericRescale_Tip" xml:space="preserve">
+    <value>Recommended to be left DISABLED.
+
+- Disabled: rumble will be rescaled natively by the controller accordingly to the defined power level (better quality)
+
+- Enabled: both DS4Windows generic rumble rescale and DualSense's native control will be active</value>
+  </data>
+  <data name="DualSRumbleModes_Tip" xml:space="preserve">
+    <value>Accurate Mode (recommended):
+- Better replicates the DualShock 4/Xbox 360 controller rumble feeling
+- More accurately executes game's intended rumble effects
+- Rumble has more depth. Within the same power level there is a greater difference between min and max in-game rumble activation,
+varying from real low up to the max strength of the defined power level
+
+Legacy Mode:
+- Overral stronger, but lacks depth
+- Has a "sharper" feeling
+- The min and max activation in-game will be, respectively, only slightly below and slight above the chosen power level strength
+
+Disabled:
+- Fully disables rumble</value>
+  </data>
+  <data name="DualSRumblePowerLevel_Tip" xml:space="preserve">
+    <value>DualSense's native rumble Power Level rescaler.
+
+- When in Accurate Mode, rumble's [ min // max ] will be [ 1% /// Chosen Power Level ]
+    - Example (62%): [ min = 1% /// max = 62% ]
+
+- When in Legacy Mode, rumble's [min /// max ] will be roughly [ Power Level - 12% /// Power Level + 12% ]
+    - Example (62%): [ min = 50% /// max = 74% ]</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="Colored" xml:space="preserve">
+    <value>Colored</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="DeviceType" xml:space="preserve">
+    <value>Device type</value>
+  </data>
+  <data name="DisconnectFromBtWhenStopping" xml:space="preserve">
+    <value>Disconnect from BT when Stopping</value>
+  </data>
+  <data name="Dynamic" xml:space="preserve">
+    <value>Dynamic</value>
+  </data>
+  <data name="FlashLightbarAtHighLatency" xml:space="preserve">
+    <value>Flash Lightbar at High Latency</value>
+  </data>
+  <data name="HideDS4Controller" xml:space="preserve">
+    <value>Use HidHide to Prevent Double Input</value>
+  </data>
+  <data name="HotkeysAbout" xml:space="preserve">
+    <value>Hotkeys/About</value>
+  </data>
+  <data name="IconChoice" xml:space="preserve">
+    <value>Icon Choice</value>
+  </data>
+  <data name="MinimizeToTaskbar" xml:space="preserve">
+    <value>Minimize to Taskbar</value>
+  </data>
+  <data name="MinimizeToTaskbarTip" xml:space="preserve">
+    <value>Minimize to Taskbar instead of System Tray</value>
+  </data>
+  <data name="OutputSlots" xml:space="preserve">
+    <value>Output Slots</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>Permanent</value>
+  </data>
+  <data name="Plug" xml:space="preserve">
+    <value>Plug</value>
+  </data>
+  <data name="RevertToDefaultProfileOnUnknown" xml:space="preserve">
+    <value>Revert to default profile on unknown</value>
+  </data>
+  <data name="ShowAutoProfileDebugMessages" xml:space="preserve">
+    <value>Show auto-profile debug messages</value>
+  </data>
+  <data name="SwipeTouchpadToSwitchProfiles" xml:space="preserve">
+    <value>Swipe Touchpad To Switch Profiles</value>
+  </data>
+  <data name="TurnOffDS4WindowsTemporarily" xml:space="preserve">
+    <value>Turn Off DS4Windows Temporarily</value>
+  </data>
+  <data name="Unplug" xml:space="preserve">
+    <value>Unplug</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>White</value>
+  </data>
+  <data name="AppTheme" xml:space="preserve">
+    <value>App Theme</value>
+  </data>
+  <data name="CheckEvery" xml:space="preserve">
+    <value>Check every</value>
+  </data>
+  <data name="OscServerHeading" xml:space="preserve">
+    <value>External OSC Control &amp; Monitoring</value>
+  </data>
+  <data name="EnableOscServer" xml:space="preserve">
+    <value>Enable Control Server</value>
+  </data>
+  <data name="EnableInterpretingOscMonitoring" xml:space="preserve">
+    <value>Interpret Monitoring Messages</value>
+  </data>
+  <data name="EnableOscSender" xml:space="preserve">
+    <value>Enable Monitoring Service</value>
+  </data>
+  <data name="ControllerSupportDS4" xml:space="preserve">
+    <value>DS4 Controller Support</value>
+  </data>
+  <data name="ControllerSupportDualSense" xml:space="preserve">
+    <value>DualSense Controller Support</value>
+  </data>
+  <data name="ControllerSupportJoyCon" xml:space="preserve">
+    <value>JoyCon Controller Support</value>
+  </data>
+  <data name="ControllerSupportSwitchPro" xml:space="preserve">
+    <value>Switch Pro Controller Support</value>
+  </data>
+  <data name="Copycat" xml:space="preserve">
+    <value>Copycat</value>
+  </data>
+  <data name="CopycatTip" xml:space="preserve">
+    <value>Change some flags used for a non-Sony DS4 controller. It might fix rumble and lightbar support for some third party DS4 clones</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="DetectedControllers" xml:space="preserve">
+    <value>Detected Controllers</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Device Options</value>
+  </data>
+  <data name="EnableVerboseLog" xml:space="preserve">
+    <value>Enable verbose log</value>
+  </data>
+  <data name="EnableVerboseLogTip" xml:space="preserve">
+    <value>Show additional log messages when a gamepad is connected</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>Hours</value>
+  </data>
+  <data name="UseCustomSteamFolder" xml:space="preserve">
+    <value>Use custom Steam Folder</value>
+  </data>
+  <data name="Utils" xml:space="preserve">
+    <value>Utils</value>
+  </data>
+  <data name="Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="RunAs" xml:space="preserve">
+    <value>Run As</value>
+  </data>
+  <data name="Task" xml:space="preserve">
+    <value>Task</value>
+  </data>
+  <data name="GyroTriggerJitterCompensationTooltip" xml:space="preserve">
+    <value>Add additional throttling at low end of curve to account for device shaking</value>
+  </data>
+  <data name="WakeupFromSuspend" xml:space="preserve">
+    <value>Waking Up From Suspend</value>
+  </data>
+  <data name="ControllerSupportDS3" xml:space="preserve">
+    <value>DS3 Controller Support</value>
+  </data>
+  <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
+    <value>Due to other mappers enabling support for multiple device types by default (Steam Input), DS4Windows only enables support for reading from DS4 controllers by default. You can specify mapper support for other supported device types here. Be careful when using DS4Windows with other possible mappers running at the same time.</value>
+  </data>
+  <data name="FirstLaunch.DS3EnableCkbLabel" xml:space="preserve">
+    <value>DS3 Device Support</value>
+  </data>
+  <data name="FirstLaunch.DS3EnableText" xml:space="preserve">
+    <value>Support for DualShock 3 (PS3) controllers. Requires the use of the DsHidMini driver from the ViGEm project (nefarius).</value>
+  </data>
+  <data name="FirstLaunch.DS4EnableCkbLabel" xml:space="preserve">
+    <value>DS4 Device Support</value>
+  </data>
+  <data name="FirstLaunch.DS4EnableText" xml:space="preserve">
+    <value>Support for known DualShock 4 controllers</value>
+  </data>
+  <data name="FirstLaunch.DSEnableCkbLabel" xml:space="preserve">
+    <value>DualSense Device Support</value>
+  </data>
+  <data name="FirstLaunch.DSEnableText" xml:space="preserve">
+    <value>Support for DualSense (PS5) controllers. Base model and DS Edge</value>
+  </data>
+  <data name="FirstLaunch.Header" xml:space="preserve">
+    <value>Enabled Devices Mapper Support</value>
+  </data>
+  <data name="FirstLaunch.JoyConEnableCkbLabel" xml:space="preserve">
+    <value>JoyCon Device Support</value>
+  </data>
+  <data name="FirstLaunch.JoyConEnableText" xml:space="preserve">
+    <value>Support for JoyCon (Nintendo Switch) controllers</value>
+  </data>
+  <data name="FirstLaunch.SwitchProEnableCkbLabel" xml:space="preserve">
+    <value>Switch Pro Device Support</value>
+  </data>
+  <data name="FirstLaunch.SwitchProEnableText" xml:space="preserve">
+    <value>Support for Switch Pro (Nintendo Switch) controllers</value>
+  </data>
+  <data name="FirstLaunch.WinTitle" xml:space="preserve">
+    <value>First Launch</value>
+  </data>
+  <data name="AutoProfiles.DisplaySwitchVia" xml:space="preserve">
+    <value>Display Profile Switch via</value>
+  </data>
+  <data name="AutoProfiles.LogAndNotification" xml:space="preserve">
+    <value>Log + Notification</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Notification</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ProfileEditor.VirtualDS4TrigOutput" xml:space="preserve">
+    <value>DS4 Trigger Output Mode</value>
+  </data>
+  <data name="Analog" xml:space="preserve">
+    <value>Analog</value>
+  </data>
+  <data name="Buttons" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="DS4OutputTriggersDefault" xml:space="preserve">
+    <value>Default (Analog + Buttons)</value>
+  </data>
+  <data name="DeadZone" xml:space="preserve">
+    <value>Dead Zone</value>
+  </data>
+  <data name="MaxZone" xml:space="preserve">
+    <value>Max Zone</value>
+  </data>
+  <data name="AntiDeadZone" xml:space="preserve">
+    <value>Anti-dead Zone</value>
+  </data>
+  <data name="Axial" xml:space="preserve">
+    <value>Axial</value>
+  </data>
+  <data name="AxisConfig" xml:space="preserve">
+    <value>Axis Config</value>
+  </data>
+  <data name="Controls" xml:space="preserve">
+    <value>Controls</value>
+  </data>
+  <data name="Cubic" xml:space="preserve">
+    <value>Cubic</value>
+  </data>
+  <data name="DeadZone X" xml:space="preserve">
+    <value>DeadZone X</value>
+  </data>
+  <data name="DeadZone Y" xml:space="preserve">
+    <value>DeadZone Y</value>
+  </data>
+  <data name="DeadZoneType" xml:space="preserve">
+    <value>Dead Zone Type</value>
+  </data>
+  <data name="EaseoutCubic" xml:space="preserve">
+    <value>Easeout Cubic</value>
+  </data>
+  <data name="EaseoutQuad" xml:space="preserve">
+    <value>Easeout Quad</value>
+  </data>
+  <data name="EnhancedPrecision" xml:space="preserve">
+    <value>Enhanced Precision</value>
+  </data>
+  <data name="FlickStick" xml:space="preserve">
+    <value>Flick Stick</value>
+  </data>
+  <data name="Linear" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="MaxOutput" xml:space="preserve">
+    <value>Max Output</value>
+  </data>
+  <data name="MouseOffset" xml:space="preserve">
+    <value>Mouse Offset</value>
+  </data>
+  <data name="MouseVerticalScale" xml:space="preserve">
+    <value>Mouse Vertical Scale</value>
+  </data>
+  <data name="OutputCurve" xml:space="preserve">
+    <value>Output Curve</value>
+  </data>
+  <data name="OutputMode" xml:space="preserve">
+    <value>Output Mode</value>
+  </data>
+  <data name="Quadratic" xml:space="preserve">
+    <value>Quadratic</value>
+  </data>
+  <data name="Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="Sensitivity" xml:space="preserve">
+    <value>Sensitivity</value>
+  </data>
+  <data name="SixAxisAccel" xml:space="preserve">
+    <value>Six Axis (Accel)</value>
+  </data>
+  <data name="SquareStick" xml:space="preserve">
+    <value>Square Stick</value>
+  </data>
+  <data name="VerticalScale" xml:space="preserve">
+    <value>Vertical Scale</value>
+  </data>
+  <data name="AntiSnapback" xml:space="preserve">
+    <value>Anti Snapback</value>
+  </data>
+  <data name="AntiSnapbackTiming" xml:space="preserve">
+    <value>Anti Snapback timing</value>
+  </data>
+  <data name="Touchpad" xml:space="preserve">
+    <value>Touchpad</value>
+  </data>
+  <data name="ViGEm117MinNeeded" xml:space="preserve">
+    <value>Only works with ViGEmBus 1.17.333.0 and newer</value>
+  </data>
+  <data name="AbsoluteMouse" xml:space="preserve">
+    <value>Absolute Mouse</value>
+  </data>
+  <data name="AbsoluteMouseOptions" xml:space="preserve">
+    <value>Absolute Mouse Options</value>
+  </data>
+  <data name="AntiRadius" xml:space="preserve">
+    <value>Anti Radius</value>
+  </data>
+  <data name="BindingWin.AbsMouse" xml:space="preserve">
+    <value>Abs Mouse</value>
+  </data>
+  <data name="BindingWin.AbsMouseDown" xml:space="preserve">
+    <value>Abs Mouse Down</value>
+  </data>
+  <data name="BindingWin.AbsMouseLeft" xml:space="preserve">
+    <value>Abs Mouse Left</value>
+  </data>
+  <data name="BindingWin.AbsMouseRight" xml:space="preserve">
+    <value>Abs Mouse Right</value>
+  </data>
+  <data name="BindingWin.AbsMouseUp" xml:space="preserve">
+    <value>Abs Mouse Up</value>
+  </data>
+  <data name="BindingWin.ChangeLight" xml:space="preserve">
+    <value>Change Light</value>
+  </data>
+  <data name="BindingWin.ChangeMouseSensitivity" xml:space="preserve">
+    <value>Change Mouse Sensitivity</value>
+  </data>
+  <data name="BindingWin.KeyAndRelMouse" xml:space="preserve">
+    <value>KB &amp; Rel Mouse</value>
+  </data>
+  <data name="BindingWin.KeyboardAndMouse" xml:space="preserve">
+    <value>Keyboard &amp; Mouse</value>
+  </data>
+  <data name="BindingWin.MacroOn" xml:space="preserve">
+    <value>Macro On, Choose a key to disable, else close this window to save</value>
+  </data>
+  <data name="BindingWin.RecordAMacro" xml:space="preserve">
+    <value>Record A Macro</value>
+  </data>
+  <data name="BindingWin.SelectShiftTrigger" xml:space="preserve">
+    <value>Select Shift Trigger</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="ControllerRegOptWin.EnableHomeLED" xml:space="preserve">
+    <value>Enable Home LED</value>
+  </data>
+  <data name="ControllerRegOptWin.JoinedGyroProvider" xml:space="preserve">
+    <value>Joined Gyro Provider</value>
+  </data>
+  <data name="ControllerRegOptWin.LinkMode" xml:space="preserve">
+    <value>Link Mode</value>
+  </data>
+  <data name="ControllerRegOptWin.MuteLEDMode" xml:space="preserve">
+    <value>Mute LED Mode</value>
+  </data>
+  <data name="ControllerRegOptWin.PlayerLEDMode" xml:space="preserve">
+    <value>Player LED Mode</value>
+  </data>
+  <data name="ControllerRegOptWin.WinTitle" xml:space="preserve">
+    <value>Controller Type Options</value>
+  </data>
+  <data name="DeltaAcceleration" xml:space="preserve">
+    <value>Delta Acceleration</value>
+  </data>
+  <data name="DirectionalSwipe" xml:space="preserve">
+    <value>Directional Swipe</value>
+  </data>
+  <data name="EasingDuration" xml:space="preserve">
+    <value>Easing Duration</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="EnableTouchpadToggle" xml:space="preserve">
+    <value>Enable Touchpad Toggle</value>
+  </data>
+  <data name="Extra" xml:space="preserve">
+    <value>Extra</value>
+  </data>
+  <data name="FirstLaunch.DeviceSupport" xml:space="preserve">
+    <value>Device Support</value>
+  </data>
+  <data name="FlashRate" xml:space="preserve">
+    <value>Flash Rate</value>
+  </data>
+  <data name="FullBtnPull" xml:space="preserve">
+    <value>Full Btn Pull</value>
+  </data>
+  <data name="Fuzz" xml:space="preserve">
+    <value>Fuzz</value>
+  </data>
+  <data name="GyroControlsAccel" xml:space="preserve">
+    <value>Controls (Accel)</value>
+  </data>
+  <data name="Heavy" xml:space="preserve">
+    <value>Heavy</value>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="HipFireDelay" xml:space="preserve">
+    <value>Hip Fire Delay</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="IdleDisconnect" xml:space="preserve">
+    <value>Idle Disconnect</value>
+  </data>
+  <data name="LangPackControl.UseLangPack" xml:space="preserve">
+    <value>Use language pack</value>
+  </data>
+  <data name="LaunchProgramWithProfile" xml:space="preserve">
+    <value>Launch program with profile</value>
+  </data>
+  <data name="Lightbar" xml:space="preserve">
+    <value>Lightbar</value>
+  </data>
+  <data name="LinkProfileId" xml:space="preserve">
+    <value>Link Profile/ID</value>
+  </data>
+  <data name="MainWin.AbsDisplayMonitor" xml:space="preserve">
+    <value>Abs Display Monitor</value>
+  </data>
+  <data name="MainWin.EnableServer" xml:space="preserve">
+    <value>Enable Server</value>
+  </data>
+  <data name="MainWin.OneEuroBeta" xml:space="preserve">
+    <value>1€ Beta</value>
+  </data>
+  <data name="MainWin.OneEuroMinCutoff" xml:space="preserve">
+    <value>1€ MinCutoff</value>
+  </data>
+  <data name="MaxTravel" xml:space="preserve">
+    <value>Max Travel</value>
+  </data>
+  <data name="MinFactor" xml:space="preserve">
+    <value>Min Factor</value>
+  </data>
+  <data name="MinTravel" xml:space="preserve">
+    <value>Min Travel</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="Mouse" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="MouseAcceleration" xml:space="preserve">
+    <value>Mouse Acceleration</value>
+  </data>
+  <data name="MouseJoystick" xml:space="preserve">
+    <value>Mouse Joystick</value>
+  </data>
+  <data name="MouseSensitivity" xml:space="preserve">
+    <value>Mouse Sensitivity</value>
+  </data>
+  <data name="Multiplier" xml:space="preserve">
+    <value>Multiplier</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="OuterBind" xml:space="preserve">
+    <value>Outer Bind</value>
+  </data>
+  <data name="OuterBtn" xml:space="preserve">
+    <value>Outer Btn</value>
+  </data>
+  <data name="OuterBtnDead" xml:space="preserve">
+    <value>Outer Btn Dead</value>
+  </data>
+  <data name="Passthru" xml:space="preserve">
+    <value>Passthru</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="RecordBox.AddRumble" xml:space="preserve">
+    <value>Add Rumble</value>
+  </data>
+  <data name="RecordBox.ChangeLightbarColor" xml:space="preserve">
+    <value>Change Lightbar Color</value>
+  </data>
+  <data name="RecordBox.DoubleClickWaitEdit" xml:space="preserve">
+    <value>Double click on a wait to edit the time</value>
+  </data>
+  <data name="RecordBox.FifthMB" xml:space="preserve">
+    <value>5th Mouse Button</value>
+  </data>
+  <data name="RecordBox.FourthMB" xml:space="preserve">
+    <value>4th Mouse Button</value>
+  </data>
+  <data name="RecordBox.InsertWait" xml:space="preserve">
+    <value>Insert Wait</value>
+  </data>
+  <data name="RecordBox.LoadPreset" xml:space="preserve">
+    <value>Load Preset</value>
+  </data>
+  <data name="RecordBox.MacroOrder" xml:space="preserve">
+    <value>Macro Order</value>
+  </data>
+  <data name="RecordBox.PlayOnce" xml:space="preserve">
+    <value>Play Once</value>
+  </data>
+  <data name="RecordBox.RecordDelays" xml:space="preserve">
+    <value>Record Delays</value>
+  </data>
+  <data name="RecordBox.RepeatWhileHeld" xml:space="preserve">
+    <value>Repeat While Held</value>
+  </data>
+  <data name="RecordBox.SavePreset" xml:space="preserve">
+    <value>Save Preset</value>
+  </data>
+  <data name="RecordBox.UseActionToRecord" xml:space="preserve">
+    <value>Use Keyboard/Mouse + Controller 1 to record</value>
+  </data>
+  <data name="RecordBoxWin.WinTitle" xml:space="preserve">
+    <value>Edit Macro</value>
+  </data>
+  <data name="Regular" xml:space="preserve">
+    <value>Regular</value>
+  </data>
+  <data name="RenameProfileWin.TypeNewProfileName" xml:space="preserve">
+    <value>Please type the new name to use for the selected profile XML file.</value>
+  </data>
+  <data name="RenameProfileWin.WinTitle" xml:space="preserve">
+    <value>Rename Profile</value>
+  </data>
+  <data name="Rotation" xml:space="preserve">
+    <value>Rotation</value>
+  </data>
+  <data name="ScanCode" xml:space="preserve">
+    <value>Scan Code</value>
+  </data>
+  <data name="SelectedProfile" xml:space="preserve">
+    <value>Selected Profile</value>
+  </data>
+  <data name="ShiftModifier" xml:space="preserve">
+    <value>Shift Modifier</value>
+  </data>
+  <data name="SkipVersion" xml:space="preserve">
+    <value>Skip Version</value>
+  </data>
+  <data name="SnapToCenter" xml:space="preserve">
+    <value>Snap To Center</value>
+  </data>
+  <data name="Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="TestHeavy" xml:space="preserve">
+    <value>Test Heavy</value>
+  </data>
+  <data name="TestLight" xml:space="preserve">
+    <value>Test Light</value>
+  </data>
+  <data name="Toggle" xml:space="preserve">
+    <value>Toggle</value>
+  </data>
+  <data name="TriggerEffect" xml:space="preserve">
+    <value>Trigger Effect</value>
+  </data>
+  <data name="TwoStageMode" xml:space="preserve">
+    <value>Two Stage Mode</value>
+  </data>
+  <data name="UDPServer" xml:space="preserve">
+    <value>UDP Server</value>
+  </data>
+  <data name="Unbound" xml:space="preserve">
+    <value>Unbound</value>
+  </data>
+  <data name="UpdaterWin.WinTitle" xml:space="preserve">
+    <value>Update Window</value>
+  </data>
+  <data name="UseController" xml:space="preserve">
+    <value>Use Controller</value>
+  </data>
+  <data name="UseSmoothing" xml:space="preserve">
+    <value>Use Smoothing</value>
+  </data>
+  <data name="Width" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="XCenter" xml:space="preserve">
+    <value>X Center</value>
+  </data>
+  <data name="YCenter" xml:space="preserve">
+    <value>Y Center</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Intro</value>
+  </data>
+  <data name="OutputSlotMan.InputNum" xml:space="preserve">
+    <value>Input #</value>
+  </data>
+  <data name="OutputSlotMan.XInputNum" xml:space="preserve">
+    <value>XInput #</value>
+  </data>
+  <data name="Pitch" xml:space="preserve">
+    <value>Pitch</value>
+  </data>
+  <data name="PresetOptWin.OutputController" xml:space="preserve">
+    <value>Output Controller</value>
+  </data>
+  <data name="PresetOptWin.PresetMenu" xml:space="preserve">
+    <value>Preset Menu</value>
+  </data>
+  <data name="ReadingsControl.BatteryZero" xml:space="preserve">
+    <value>Battery: 0%</value>
+  </data>
+  <data name="ReadingsControl.InputDelayNA" xml:space="preserve">
+    <value>Input Delay: N/A</value>
+  </data>
+  <data name="ReadingsControl.SixAxisXText" xml:space="preserve">
+    <value>SixAxis: X Axis is flipped so it is easier to read</value>
+  </data>
+  <data name="Requested" xml:space="preserve">
+    <value>Requested</value>
+  </data>
+  <data name="Roll" xml:space="preserve">
+    <value>Roll</value>
+  </data>
+  <data name="Yaw" xml:space="preserve">
+    <value>Yaw</value>
+  </data>
+  <data name="Appdata" xml:space="preserve">
+    <value>Appdata</value>
+  </data>
+  <data name="ProgramFolder" xml:space="preserve">
+    <value>Program Folder</value>
+  </data>
+  <data name="SaveWhere.AppDataDescText" xml:space="preserve">
+    <value>For those who prefer a regular install. Settings saved at %appdata%\DS4Windows</value>
+  </data>
+  <data name="SaveWhere.DontDelete" xml:space="preserve">
+    <value>Don't Delete the other settings yet</value>
+  </data>
+  <data name="SaveWhere.MultipleSaves" xml:space="preserve">
+    <value>Multiple save locations detected</value>
+  </data>
+  <data name="SaveWhere.PickWhere" xml:space="preserve">
+    <value>Pick where you want profiles and settings to be saved</value>
+  </data>
+  <data name="SaveWhere.ProgramFolderDescText" xml:space="preserve">
+    <value>For those who prefer a portable program.
+Note: this option does not work if in an admin folder w/o UAC</value>
+  </data>
+  <data name="SaveWhere.WinTitle" xml:space="preserve">
+    <value>Save Where</value>
+  </data>
+  <data name="Welcome.BluetoothSettings" xml:space="preserve">
+    <value>Bluetooth Settings</value>
+  </data>
+  <data name="Welcome.Step1HelpText" xml:space="preserve">
+    <value>If this window reappears after installing, you may need to reboot your PC.</value>
+  </data>
+  <data name="Welcome.Step1Text" xml:space="preserve">
+    <value>Step 1: Install ViGEmBus Driver</value>
+  </data>
+  <data name="Welcome.Step2HelpText" xml:space="preserve">
+    <value>If you've used a 360 controller on this PC, you can skip this step.</value>
+  </data>
+  <data name="Welcome.Step2Text" xml:space="preserve">
+    <value>Step 2: If on Windows 7, Install 360 Driver</value>
+  </data>
+  <data name="Welcome.Step3BluetoothHelpText" xml:space="preserve">
+    <value>Once flashing go to your Bluetooth Settings and connect to "Wireless Controller". If asked, enter pair code 0000. Once paired, you're ready. Have fun!</value>
+  </data>
+  <data name="Welcome.Step3HelpText" xml:space="preserve">
+    <value>Step 3: Connecting the DualShock 4 controller.
+To setup wired/USB:
+Simply plug a micro-USB into your PC and DualShock 4.
+
+To setup Bluetooth (optional): Hold the PS Button and Share for 3 seconds. The lightbar will begin to double flash.</value>
+    <comment>To enter a line break into a string resource value in VisualStudio resource editor press Shift+Enter.</comment>
+  </data>
+  <data name="Welcome.Step4HelpText" xml:space="preserve">
+    <value>Use HidHide to configure and hide any input controllers from other apps running on your system. Some games require only one controller to be present or double input will cause problems in game.</value>
+  </data>
+  <data name="Welcome.Step4Text" xml:space="preserve">
+    <value>(Optional) Step 4: Install HidHide Driver</value>
+  </data>
+  <data name="Welcome.Step5HelpText" xml:space="preserve">
+    <value>Use FakerInput driver to expose system-wide virtual keyboard, relative mouse, and absolute mouse. Allows virtual KB+M events to be usable in some situations when SendInput fails. Such situations are elevated process and games, UAC prompts, and anti-cheat systems that block SendInput events. Use of FakerInput is necessary to allow DS4Windows to work with some games with anti-cheat protection like Valorant.</value>
+  </data>
+  <data name="Welcome.Step5Text" xml:space="preserve">
+    <value>(Optional) Step 5: Install FakerInput Driver</value>
+  </data>
+  <data name="Welcome.WinTitle" xml:space="preserve">
+    <value>Welcome to DS4Windows</value>
+  </data>
+  <data name="SpecialActionEdit.CheckBattery" xml:space="preserve">
+    <value>Check Battery Life</value>
+  </data>
+  <data name="SpecialActionEdit.DisconnectBT" xml:space="preserve">
+    <value>Disconnect from Bluetooth</value>
+  </data>
+  <data name="SpecialActionEdit.DoubleTapTrigger" xml:space="preserve">
+    <value>Double Tap Trigger</value>
+  </data>
+  <data name="SpecialActionEdit.HoldFor" xml:space="preserve">
+    <value>Hold for</value>
+  </data>
+  <data name="SpecialActionEdit.HoldTrigger" xml:space="preserve">
+    <value>Hold Trigger</value>
+  </data>
+  <data name="SpecialActionEdit.KeepKeyState" xml:space="preserve">
+    <value>Keep key state</value>
+  </data>
+  <data name="SpecialActionEdit.LaunchProgram" xml:space="preserve">
+    <value>Launch a program</value>
+  </data>
+  <data name="SpecialActionEdit.LoadProfile" xml:space="preserve">
+    <value>Load a profile</value>
+  </data>
+  <data name="SpecialActionEdit.MacroRecorded" xml:space="preserve">
+    <value>Macro Recorded</value>
+  </data>
+  <data name="SpecialActionEdit.MultiAction" xml:space="preserve">
+    <value>Multi-action Button</value>
+  </data>
+  <data name="SpecialActionEdit.PressingUnloadTrigger" xml:space="preserve">
+    <value>pressing unload trigger</value>
+  </data>
+  <data name="SpecialActionEdit.PressKey" xml:space="preserve">
+    <value>Press/Toggle key</value>
+  </data>
+  <data name="SpecialActionEdit.RecordMacro" xml:space="preserve">
+    <value>Record a macro</value>
+  </data>
+  <data name="SpecialActionEdit.ReleasingUnloadTrigger" xml:space="preserve">
+    <value>releasing unload trigger</value>
+  </data>
+  <data name="SpecialActionEdit.RepeatWhileHeld" xml:space="preserve">
+    <value>Repeat while held</value>
+  </data>
+  <data name="SpecialActionEdit.RunTriggerRelease" xml:space="preserve">
+    <value>Run on Trigger Release</value>
+  </data>
+  <data name="SpecialActionEdit.SelectAction" xml:space="preserve">
+    <value>-Select an Action-</value>
+  </data>
+  <data name="SpecialActionEdit.SelectKey" xml:space="preserve">
+    <value>Select a Key</value>
+  </data>
+  <data name="SpecialActionEdit.SelectMacro" xml:space="preserve">
+    <value>Select a macro</value>
+  </data>
+  <data name="SpecialActionEdit.SetUnloadTrigger" xml:space="preserve">
+    <value>Set Unload Trigger</value>
+  </data>
+  <data name="SpecialActionEdit.SixAxisWheelCalib" xml:space="preserve">
+    <value>Calibration of sixaxis wheel calibration</value>
+  </data>
+  <data name="SpecialActionEdit.SyncRun" xml:space="preserve">
+    <value>Synchronized Run</value>
+  </data>
+  <data name="SpecialActionEdit.TapTrigger" xml:space="preserve">
+    <value>Tap Trigger</value>
+  </data>
+  <data name="SpecialActionEdit.UnloadTriggerRelease" xml:space="preserve">
+    <value>Unload on trigger release</value>
+  </data>
+  <data name="SpecialActionEdit.UntoggleKeyBy" xml:space="preserve">
+    <value>Untoggle key by</value>
+  </data>
+  <data name="SpecialActionEdit.ViaLightbar" xml:space="preserve">
+    <value>via lightbar</value>
+  </data>
+  <data name="SpecialActionEdit.ViaNotification" xml:space="preserve">
+    <value>via notification</value>
+  </data>
+  <data name="UnloadTrigger" xml:space="preserve">
+    <value>Unload Trigger</value>
+  </data>
+  <data name="Net8NoticeWin.WinTitle" xml:space="preserve">
+    <value>.NET 8 Not Found</value>
+  </data>
+  <data name="Net8NotInstalledWinNotice" xml:space="preserve">
+    <value>DS4Windows version 3.3 will require the installation of the .NET 8 Desktop Runtime on your system  
+[https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-8.0.0-windows-{0}-installer](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-8.0.0-windows-{0}-installer)  
+
+Please click OK to confirm that you have read the message. Press Cancel to be reminded again on the next application launch.</value>
+    <comment>Can use Markdown syntax</comment>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="ControllerSupportMoonlight" xml:space="preserve">
+    <value>Virtual Controller Support</value>
+  </data>
+  <data name="AdvancedSupport" xml:space="preserve">
+    <value>Advanced Support</value>
+  </data>
+  <data name="UseDs3PitchRollSim" xml:space="preserve">
+    <value>[EXPERIMENTAL] Use DS3 gyro simulation</value>
+  </data>
+  <data name="StickCalibration" xml:space="preserve">
+    <value>Stick Calibration</value>
+  </data>
+  <data name="XAxisOffset" xml:space="preserve">
+    <value>X Axis Offset</value>
+  </data>
+  <data name="YAxisOffset" xml:space="preserve">
+    <value>Y Axis Offset</value>
+  </data>
+  <data name="AutomaticallyRecalibrateStick" xml:space="preserve">
+    <value>Automatically recalibrate stick</value>
+  </data>
+  <data name="ProcessPriority" xml:space="preserve">
+    <value>Process priority</value>
+  </data>
+  <data name="RealTimeNoAdmin" xml:space="preserve">
+    <value>Selecting real-time priority requires running the application in admin mode.</value>
+  </data>
+  <data name="ProfileSwitchNotification" xml:space="preserve">
+    <value>Display profile switch notification</value>
+  </data>
+  <data name="CreateLightbarMacro" xml:space="preserve">
+    <value>Create lightbar macro</value>
+  </data>
+  <data name="LightbarMode" xml:space="preserve">
+    <value>Lightbar Mode</value>
+  </data>
+  <data name="SolidColor" xml:space="preserve">
+    <value>Solid Colour</value>
+  </data>
+  <data name="Macro" xml:space="preserve">
+    <value>Macro</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="ColorAndLength" xml:space="preserve">
+    <value>Colour and length</value>
+  </data>
+  <data name="SpecialActionEdit.CalibrateGyro" xml:space="preserve">
+    <value>Calibrate gyro</value>
+  </data>
+  <data name="HoldFor" xml:space="preserve">
+    <value>Hold for</value>
+  </data>
+  <data name="FailedToRetrieveLatestVersion" xml:space="preserve">
+    <value>Failed to retrieve latest version</value>
+  </data>
+  <data name="CancelCurrentMacro" xml:space="preserve">
+    <value>Cancel current macro</value>
+  </data>
+  <data name="CancelCurrentMacroTooltip" xml:space="preserve">
+    <value>Indicates whether running this macro should stop a currently running one</value>
+  </data>
+  <data name="ExportSpecialActions" xml:space="preserve">
+    <value>Export actions</value>
+  </data>
+  <data name="InverseMotors" xml:space="preserve">
+    <value>Inverse motors</value>
+  </data>
+  <data name="Viiper.PausedForSafety" xml:space="preserve">
+    <value>VIIPER paused for system safety</value>
+  </data>
+  <data name="Viiper.CitrixActive" xml:space="preserve">
+    <value>A conflicting Citrix USB monitor is active.</value>
+  </data>
+  <data name="Viiper.CitrixSteps" xml:space="preserve">
+    <value>• Disable Citrix generic USB redirection only
+• Restart Windows before VIIPER starts again</value>
+  </data>
+  <data name="Viiper.DisableUsbMonitor" xml:space="preserve">
+    <value>Disable conflicting USB monitor</value>
+  </data>
+  <data name="Viiper.ContinueWithout" xml:space="preserve">
+    <value>Continue without virtual output</value>
+  </data>
+  <data name="Viiper.UsbipMustReplace" xml:space="preserve">
+    <value>USB-IP version must be replaced</value>
+  </data>
+  <data name="Viiper.VerificationFailed" xml:space="preserve">
+    <value>VIIPER verification failed</value>
+  </data>
+  <data name="Viiper.Mismatch" xml:space="preserve">
+    <value>The installed VIIPER does not match this DS4Windows package.</value>
+  </data>
+  <data name="Viiper.VerifiedUpdateRequired" xml:space="preserve">
+    <value>Verified update required</value>
+  </data>
+  <data name="Viiper.UsbipReplaceSteps" xml:space="preserve">
+    <value>• Install and verify bundled VIIPER 0.1.9-rc4.6.6
+• Safely remove the unsupported USB-IP package
+• Restart, then finish installing USB-IP 0.9.7.7</value>
+  </data>
+  <data name="Viiper.UpdateSteps" xml:space="preserve">
+    <value>• Install the exact bundled VIIPER build
+• Keep your existing installation location
+• The unverified backend will not be started</value>
+  </data>
+  <data name="Viiper.RepairBoth" xml:space="preserve">
+    <value>Repair VIIPER + USB-IP</value>
+  </data>
+  <data name="Viiper.InstallRepair" xml:space="preserve">
+    <value>Install / Repair</value>
+  </data>
+  <data name="Viiper.KeepPortable" xml:space="preserve">
+    <value>Keep DS4Windows portable</value>
+  </data>
+  <data name="Viiper.SetupRequired" xml:space="preserve">
+    <value>VIIPER setup required</value>
+  </data>
+  <data name="Viiper.RequiredBeforeRun" xml:space="preserve">
+    <value>Required before DS4Windows can run</value>
+  </data>
+  <data name="Viiper.RequiredSteps" xml:space="preserve">
+    <value>• Install the bundled VIIPER 0.1.9-rc4.6.6 build
+• Install and verify USB-IP 0.9.7.7
+• Start DS4Windows only after the runtime probe passes</value>
+  </data>
+  <data name="Viiper.VerifyingPackage" xml:space="preserve">
+    <value>Verifying the DS4Windows package...</value>
+  </data>
+  <data name="Viiper.IsReady" xml:space="preserve">
+    <value>VIIPER is ready</value>
+  </data>
+  <data name="Viiper.NeedsAttention" xml:space="preserve">
+    <value>VIIPER setup needs attention</value>
+  </data>
+  <data name="Viiper.SetupDone" xml:space="preserve">
+    <value>Setup completed successfully.</value>
+  </data>
+  <data name="Viiper.SetupStopped" xml:space="preserve">
+    <value>Setup stopped safely before verification completed.</value>
+  </data>
+  <data name="Viiper.WillContinue" xml:space="preserve">
+    <value>DS4Windows will continue automatically.</value>
+  </data>
+  <data name="Viiper.ErrorNext" xml:space="preserve">
+    <value>A detailed error and the diagnostic log will appear next.</value>
+  </data>
+  <data name="Viiper.Status.ReadyStartupUnknown" xml:space="preserve">
+    <value>VIIPER is ready to use. Automatic startup could not be checked; restart DS4Windows to try again</value>
+  </data>
+  <data name="Viiper.Status.ReadyTaskRepair" xml:space="preserve">
+    <value>VIIPER ready; startup task needs repair</value>
+  </data>
+  <data name="Viiper.Status.Citrix" xml:space="preserve">
+    <value>Citrix USB Monitor must be disabled before VIIPER can start safely</value>
+  </data>
+  <data name="Viiper.Status.OtherViiper" xml:space="preserve">
+    <value>VIIPER startup blocked by another viiper.exe</value>
+  </data>
+  <data name="Viiper.Status.BothNeedSetup" xml:space="preserve">
+    <value>VIIPER and usbip-win2 need setup</value>
+  </data>
+  <data name="Viiper.Status.UsbipMissing" xml:space="preserve">
+    <value>usbip-win2 0.9.7.7 is missing</value>
+  </data>
+  <data name="Viiper.Status.UsbipExeFailed" xml:space="preserve">
+    <value>usbip-win2 executable verification failed</value>
+  </data>
+  <data name="Viiper.Status.UsbipDriverRepair" xml:space="preserve">
+    <value>usbip-win2 driver repair required</value>
+  </data>
+  <data name="Viiper.Status.UsbipReboot" xml:space="preserve">
+    <value>usbip-win2 reboot or repair required</value>
+  </data>
+  <data name="Viiper.Status.HelperMissing" xml:space="preserve">
+    <value>VIIPER helper missing</value>
+  </data>
+  <data name="Viiper.Status.UpdateRequired" xml:space="preserve">
+    <value>packaged VIIPER update required</value>
+  </data>
+  <data name="Viiper.Status.TaskRepair" xml:space="preserve">
+    <value>VIIPER elevated startup task needs repair</value>
+  </data>
+  <data name="Viiper.Status.Unknown" xml:space="preserve">
+    <value>VIIPER status unknown</value>
+  </data>
+  <data name="Viiper.Status.NotRunning" xml:space="preserve">
+    <value>VIIPER server not running</value>
+  </data>
+  <data name="Viiper.Status.UsbipReplace" xml:space="preserve">
+    <value>usbip-win2 {0} must be replaced with supported 0.9.7.7</value>
+  </data>
+  <data name="Viiper.WinTitle" xml:space="preserve">
+    <value>VIIPER virtual controller setup</value>
+  </data>
+  <data name="Viiper.NeedsAttentionShort" xml:space="preserve">
+    <value>VIIPER needs attention</value>
+  </data>
+  <data name="Viiper.ProfileUsesViiper" xml:space="preserve">
+    <value>This profile uses a VIIPER virtual controller output.</value>
+  </data>
+  <data name="Viiper.WhatNeeded" xml:space="preserve">
+    <value>What DS4Windows needs</value>
+  </data>
+  <data name="Viiper.NeededList" xml:space="preserve">
+    <value>• VIIPER helper/server
+• usbip-win2 Windows USB/IP driver</value>
+  </data>
+  <data name="Viiper.CurrentStatus" xml:space="preserve">
+    <value>Current status</value>
+  </data>
+  <data name="Viiper.CompetingDetected" xml:space="preserve">
+    <value>Competing VIIPER detected</value>
+  </data>
+  <data name="Viiper.CompetingInfo" xml:space="preserve">
+    <value>This executable will not be elevated or selected. Install or Repair uses the verified Program Files backend and removes only recognized legacy VIIPER files:</value>
+  </data>
+  <data name="Viiper.DontShowAgain" xml:space="preserve">
+    <value>Don't show this setup prompt again</value>
+  </data>
+  <data name="Viiper.DontShowTip" xml:space="preserve">
+    <value>You can turn setup prompts back on from Settings → VIIPER Virtual Controller Support.</value>
+  </data>
+  <data name="Viiper.RepairKeeps" xml:space="preserve">
+    <value>Repair updates your existing installation. Your profiles and settings are kept.</value>
+  </data>
+  <data name="Viiper.NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Viiper.SetupTitle" xml:space="preserve">
+    <value>VIIPER setup</value>
+  </data>
+  <data name="Viiper.SettingUp" xml:space="preserve">
+    <value>Setting up VIIPER</value>
+  </data>
+  <data name="Viiper.VerifyingBackend" xml:space="preserve">
+    <value>DS4Windows is verifying the complete controller backend.</value>
+  </data>
+  <data name="Viiper.PreparingPackage" xml:space="preserve">
+    <value>Preparing verified package...</value>
+  </data>
+  <data name="Viiper.StepVerifyFiles" xml:space="preserve">
+    <value>• Verify packaged files</value>
+  </data>
+  <data name="Viiper.StepInstallViiper" xml:space="preserve">
+    <value>• Install VIIPER 0.1.9-rc4.6.6</value>
+  </data>
+  <data name="Viiper.StepVerifyUsbip" xml:space="preserve">
+    <value>• Verify USB-IP 0.9.7.7</value>
+  </data>
+  <data name="Viiper.StepVerifyApi" xml:space="preserve">
+    <value>• Verify startup and API</value>
+  </data>
+  <data name="Viiper.KeepOpen" xml:space="preserve">
+    <value>Keep this window open. Setup will finish automatically.</value>
+  </data>
+  <data name="UI.Open_c3bf" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="UI.Exit_fef4" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="UI.Overview_3b87" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="UI.RightClickToDisconnectWireless_6385" xml:space="preserve">
+    <value>Right click to disconnect wireless</value>
+  </data>
+  <data name="UI.Battery_75b2" xml:space="preserve">
+    <value>Battery </value>
+  </data>
+  <data name="UI.ActiveProfile_4ad1" xml:space="preserve">
+    <value>ACTIVE PROFILE</value>
+  </data>
+  <data name="UI.UseTheSameProfileWheneverThisPhysicalCon_0dc6" xml:space="preserve">
+    <value>Use the same profile whenever this physical controller reconnects.</value>
+  </data>
+  <data name="UI.JoyConHold_20e6" xml:space="preserve">
+    <value>JOY-CON HOLD</value>
+  </data>
+  <data name="UI.Identify_24ed" xml:space="preserve">
+    <value>IDENTIFY</value>
+  </data>
+  <data name="UI.VibrateThisControllerSoYouCanTellWhichOn_967c" xml:space="preserve">
+    <value>Vibrate this controller so you can tell which one it is.</value>
+  </data>
+  <data name="UI.Lightbar_2b3d" xml:space="preserve">
+    <value>LIGHTBAR</value>
+  </data>
+  <data name="UI.ChooseATemporaryLightbarColor_c7d1" xml:space="preserve">
+    <value>Choose a temporary lightbar color</value>
+  </data>
+  <data name="UI.UnmatchedJoyCon2_ac70" xml:space="preserve">
+    <value>UNMATCHED JOY-CON 2</value>
+  </data>
+  <data name="UI.ClickLinkOnOneJoyConThenLinkOnTheOtherTh_cfba" xml:space="preserve">
+    <value>Click Link on one Joy-Con, then Link on the other. The first controller keeps its profile and virtual pad.</value>
+  </data>
+  <data name="UI.AudioHaptics_9da6" xml:space="preserve">
+    <value>Audio Haptics</value>
+  </data>
+  <data name="UI.TriggerLab_095a" xml:space="preserve">
+    <value>Trigger Lab</value>
+  </data>
+  <data name="UI.NewProfile_9975" xml:space="preserve">
+    <value>New profile</value>
+  </data>
+  <data name="UI.YourProfiles_7a94" xml:space="preserve">
+    <value>Your profiles</value>
+  </data>
+  <data name="UI.SelectAProfileForActionsOrDoubleClickACa_2f19" xml:space="preserve">
+    <value>Select a profile for actions, or double-click a card to edit it.</value>
+  </data>
+  <data name="UI.SearchProfilesByName_0c1e" xml:space="preserve">
+    <value>Search profiles by name</value>
+  </data>
+  <data name="UI.ClearSearch_9983" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="UI.ControllerProfile_0731" xml:space="preserve">
+    <value>Controller profile</value>
+  </data>
+  <data name="UI.NoProfilesYet_9c2a" xml:space="preserve">
+    <value>No profiles yet</value>
+  </data>
+  <data name="UI.CreateOrImportAProfileToGetStarted_03a8" xml:space="preserve">
+    <value>Create or import a profile to get started.</value>
+  </data>
+  <data name="UI.LoadingProfileEditor_609d" xml:space="preserve">
+    <value>Loading profile editor</value>
+  </data>
+  <data name="UI.ApplyingTheProfileAndPreparingItsControl_1486" xml:space="preserve">
+    <value>Applying the profile and preparing its controls...</value>
+  </data>
+  <data name="UI.General_0db3" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="UI.StartupNotificationsChargingAppearanceAn_1cdf" xml:space="preserve">
+    <value>Startup, notifications, charging, appearance, and update behavior used by most players.</value>
+  </data>
+  <data name="UI.PreventsGamesFromSeeingBothThePhysicalCo_8bd9" xml:space="preserve">
+    <value>Prevents games from seeing both the physical controller and its virtual output. HidHide is recommended on current Windows versions.</value>
+  </data>
+  <data name="UI.ReclaimControllerFromSteamInputAutomatic_cbaa" xml:space="preserve">
+    <value>Reclaim controller from Steam Input automatically</value>
+  </data>
+  <data name="UI.CloaksThePhysicalControllerWithHidhideTh_3b00" xml:space="preserve">
+    <value>Cloaks the physical controller with HidHide, then safely restarts only its HID collection so Steam releases any handle it opened first. The virtual controller remains available to games.</value>
+  </data>
+  <data name="UI.ConfigSwipeProfiles_be6c" xml:space="preserve">
+    <value>Config Swipe Profiles</value>
+  </data>
+  <data name="UI.ChooseWhichProfilesTheTwoFingerSwipeIsAl_c350" xml:space="preserve">
+    <value>Choose which profiles the two-finger swipe is allowed to switch between</value>
+  </data>
+  <data name="UI.ChooseWhetherDs4WindowsShouldOpenWhenYou_8d10" xml:space="preserve">
+    <value>Choose whether DS4Windows should open when you sign in to Windows. If setup is pending, your choice is saved and the message below explains the next step.</value>
+  </data>
+  <data name="UI.DisconnectBluetoothControllersWhenTheDs4_7233" xml:space="preserve">
+    <value>Disconnect Bluetooth controllers when the DS4Windows service is stopped.</value>
+  </data>
+  <data name="UI.OpenDs4WindowsQuietlyWithoutShowingTheMa_cc16" xml:space="preserve">
+    <value>Open DS4Windows quietly without showing the main window.</value>
+  </data>
+  <data name="UI.VerboseLogging_52cc" xml:space="preserve">
+    <value>Verbose logging</value>
+  </data>
+  <data name="UI.WritesDetailedDiagnosticMarkersToTheLogD_4ab9" xml:space="preserve">
+    <value>Writes detailed diagnostic markers to the log. Disable after testing.</value>
+  </data>
+  <data name="UI.PeriodicallyCheckGithubForANewerDs4Windo_687e" xml:space="preserve">
+    <value>Periodically check GitHub for a newer DS4Windows release.</value>
+  </data>
+  <data name="UI.ViiperVirtualControllerSupport_a48c" xml:space="preserve">
+    <value>VIIPER Virtual Controller Support</value>
+  </data>
+  <data name="UI.ViiperStatusUnknown_a7e4" xml:space="preserve">
+    <value>VIIPER status unknown</value>
+  </data>
+  <data name="UI.InstallRepairViiper_9f7b" xml:space="preserve">
+    <value>Install / Repair VIIPER</value>
+  </data>
+  <data name="UI.Refresh_63a6" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="UI.RequiredForViiperOutputsDualsenseDualsen_b018" xml:space="preserve">
+    <value>Required for VIIPER outputs: DualSense, DualSense Edge, Switch 2 Pro, DS4, Xbox 360, and Xbox One / Series over USB/IP.</value>
+  </data>
+  <data name="UI.PromptMeWhenViiperNeedsSetup_9639" xml:space="preserve">
+    <value>Prompt me when VIIPER needs setup</value>
+  </data>
+  <data name="UI.TurnThisOffToSuppressAutomaticViiperSetu_5b64" xml:space="preserve">
+    <value>Turn this off to suppress automatic VIIPER setup prompts. Install / Repair and Refresh remain available here.</value>
+  </data>
+  <data name="UI.Switch2WirelessControllers_c8d9" xml:space="preserve">
+    <value>Switch 2 wireless controllers</value>
+  </data>
+  <data name="UI.HoldTheControllerSSyncButtonUntilItsLigh_0910" xml:space="preserve">
+    <value>Hold the controller’s sync button until its lights flash, then select it below. Controllers you have already added reconnect when you wake them.</value>
+  </data>
+  <data name="UI.JoyConsAreAutomaticallyPaired_453d" xml:space="preserve">
+    <value>Joy-Cons are automatically paired</value>
+  </data>
+  <data name="UI.JoinAvailableLeftAndRightJoyConsIntoOneC_9452" xml:space="preserve">
+    <value>Join available left and right Joy-Cons into one controller. A Joy-Con on its own still works separately.</value>
+  </data>
+  <data name="UI.RefreshToCheckBluetoothDiscoveryStatus_5dbc" xml:space="preserve">
+    <value>Refresh to check Bluetooth discovery status.</value>
+  </data>
+  <data name="UI.AddController_9df8" xml:space="preserve">
+    <value>Add controller</value>
+  </data>
+  <data name="UI.JoinJoyCons_c372" xml:space="preserve">
+    <value>Join Joy-Cons</value>
+  </data>
+  <data name="UI.EachJoyConWorksOnItsOwnToJoinTwoSelectTh_6697" xml:space="preserve">
+    <value>Each Joy-Con works on its own. To join two, select them here or use their link buttons on the Controllers tab.</value>
+  </data>
+  <data name="UI.NoUnmatchedJoyCon2ConnectionsHaveBeenObs_5336" xml:space="preserve">
+    <value>No unmatched Joy-Con 2 connections have been observed yet.</value>
+  </data>
+  <data name="UI.LeftJoyCon2_2173" xml:space="preserve">
+    <value>Left Joy-Con 2</value>
+  </data>
+  <data name="UI.RightJoyCon2_6d86" xml:space="preserve">
+    <value>Right Joy-Con 2</value>
+  </data>
+  <data name="UI.JoinSelectedJoyCon2Pair_fd43" xml:space="preserve">
+    <value>Join selected Joy-Con 2 pair</value>
+  </data>
+  <data name="UI.UseSelectedLeftSeparately_ede3" xml:space="preserve">
+    <value>Use selected left separately</value>
+  </data>
+  <data name="UI.UseSelectedRightSeparately_6060" xml:space="preserve">
+    <value>Use selected right separately</value>
+  </data>
+  <data name="UI.AdvancedSettings_fe4c" xml:space="preserve">
+    <value>Advanced settings</value>
+  </data>
+  <data name="UI.Advanced_9b65" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="UI.NetworkServersCompatibilityOverridesDevi_2421" xml:space="preserve">
+    <value>Network servers, compatibility overrides, device registration, diagnostics, and maintenance tools. Defaults are best for most users.</value>
+  </data>
+  <data name="UI.Port_60aa" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="UI.GameModSupportDsx_490c" xml:space="preserve">
+    <value>Game mod support (DSX)</value>
+  </data>
+  <data name="UI.LetGameModsControlTriggersAndLights_3b03" xml:space="preserve">
+    <value>Let game mods control triggers and lights</value>
+  </data>
+  <data name="UI.ForCompatibleDsxGameModsOnThisPcAndADual_f475" xml:space="preserve">
+    <value>For compatible DSX game mods on this PC and a DualSense or DualSense Edge. Trigger Lab takes priority on each trigger you enable. This does not stream audio haptics.</value>
+  </data>
+  <data name="UI.ConnectionDetails_1a1c" xml:space="preserve">
+    <value>Connection details</value>
+  </data>
+  <data name="UI.UseTheSameAddressAndPortInYourModMostMod_aaf2" xml:space="preserve">
+    <value>Use the same address and port in your mod. Most mods use 127.0.0.1 and port 6969. Close DSX or another listener using that port first.</value>
+  </data>
+  <data name="UI.ThisPcAddress_a6b5" xml:space="preserve">
+    <value>This PC address</value>
+  </data>
+  <data name="UI.ApplyRetry_1470" xml:space="preserve">
+    <value>Apply / Retry</value>
+  </data>
+  <data name="UI.UseLanguagePack_0b1c" xml:space="preserve">
+    <value>Use language pack</value>
+  </data>
+  <data name="UI.SupportDs4Windows_e85d" xml:space="preserve">
+    <value>Support DS4Windows</value>
+  </data>
+  <data name="UI.HelpFundControllerHardwareTestingAndDeve_0687" xml:space="preserve">
+    <value>Help fund controller hardware, testing, and development.</value>
+  </data>
+  <data name="UI.Paypal_275f" xml:space="preserve">
+    <value>❤  PayPal</value>
+  </data>
+  <data name="UI.Latest1000Entries_fd57" xml:space="preserve">
+    <value>Latest 1,000 entries</value>
+  </data>
+  <data name="UI.OlderSavedEntriesAreAvailableInTheLogsFo_ae8d" xml:space="preserve">
+    <value>Older saved entries are available in the Logs folder.</value>
+  </data>
+  <data name="UI.Time_a76d" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="UI.Data_f606" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="UI.ControllerCompanion_a75f" xml:space="preserve">
+    <value>Controller companion</value>
+  </data>
+  <data name="UI.ConnectAControllerToBegin_af0c" xml:space="preserve">
+    <value>Connect a controller to begin</value>
+  </data>
+  <data name="UI.Navigation_5995" xml:space="preserve">
+    <value>NAVIGATION</value>
+  </data>
+  <data name="UI.ProfileEditor_3714" xml:space="preserve">
+    <value>Profile Editor</value>
+  </data>
+  <data name="UI.FocusedWorkspace_fd7c" xml:space="preserve">
+    <value>Focused workspace</value>
+  </data>
+  <data name="UI.EditingProfile_b252" xml:space="preserve">
+    <value>EDITING PROFILE</value>
+  </data>
+  <data name="UI.ProfileWorkspace_738a" xml:space="preserve">
+    <value>PROFILE WORKSPACE</value>
+  </data>
+  <data name="UI.BackToProfiles_2df8" xml:space="preserve">
+    <value>Back to Profiles</value>
+  </data>
+  <data name="UI.CancelEditingAndReturnToTheProfileList_5c8a" xml:space="preserve">
+    <value>Cancel editing and return to the profile list</value>
+  </data>
+  <data name="UI.ButtonMapping_b42c" xml:space="preserve">
+    <value>Button Mapping</value>
+  </data>
+  <data name="UI.ButtonsSticksTouchGesturesAndShortcuts_9481" xml:space="preserve">
+    <value>Buttons, sticks, touch gestures, and shortcuts</value>
+  </data>
+  <data name="UI.SpecialActions_6aa2" xml:space="preserve">
+    <value>Special Actions</value>
+  </data>
+  <data name="UI.MacrosLaunchesShiftsAndMultiActions_d475" xml:space="preserve">
+    <value>Macros, launches, shifts, and multi-actions</value>
+  </data>
+  <data name="UI.ControllerReadings_8644" xml:space="preserve">
+    <value>Controller Readings</value>
+  </data>
+  <data name="UI.LiveInputsAndCalibration_dc8b" xml:space="preserve">
+    <value>Live inputs and calibration</value>
+  </data>
+  <data name="UI.AxisConfig_3656" xml:space="preserve">
+    <value>Axis Config</value>
+  </data>
+  <data name="UI.SticksTriggersDeadZonesAndCurves_d929" xml:space="preserve">
+    <value>Sticks, triggers, dead zones, and curves</value>
+  </data>
+  <data name="UI.ColorBatteryFlashAndCharging_0a28" xml:space="preserve">
+    <value>Color, battery, flash, and charging</value>
+  </data>
+  <data name="UI.Touchpad_8229" xml:space="preserve">
+    <value>Touchpad</value>
+  </data>
+  <data name="UI.MouseGesturesPassthroughAndPositioning_d6f0" xml:space="preserve">
+    <value>Mouse, gestures, passthrough, and positioning</value>
+  </data>
+  <data name="UI.Gyro_f613" xml:space="preserve">
+    <value>Gyro</value>
+  </data>
+  <data name="UI.MotionAimingSteeringAndSwipes_5cb7" xml:space="preserve">
+    <value>Motion aiming, steering, and swipes</value>
+  </data>
+  <data name="UI.TurnSystemOrAppAudioIntoAdvancedHaptics_abb6" xml:space="preserve">
+    <value>Turn system or app audio into advanced haptics</value>
+  </data>
+  <data name="UI.BuildPersistentAdaptiveTriggerEffects_b747" xml:space="preserve">
+    <value>Build persistent adaptive-trigger effects</value>
+  </data>
+  <data name="UI.NintendoOptions_b052" xml:space="preserve">
+    <value>Nintendo Options</value>
+  </data>
+  <data name="UI.HdRumbleMotionOpticalMouseAndCalibration_a20f" xml:space="preserve">
+    <value>HD rumble, motion, optical mouse, and calibration</value>
+  </data>
+  <data name="UI.OutputRumbleLatencyAndCompatibility_a48a" xml:space="preserve">
+    <value>Output, rumble, latency, and compatibility</value>
+  </data>
+  <data name="UI.Log_ce0b" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="UI.ServiceEventsWithoutLeavingTheEditor_3257" xml:space="preserve">
+    <value>Service events without leaving the editor</value>
+  </data>
+  <data name="UI.NoControllerSelected_e318" xml:space="preserve">
+    <value>No controller selected</value>
+  </data>
+  <data name="UI.ConnectAControllerThenChooseItFromTheDev_c239" xml:space="preserve">
+    <value>Connect a controller, then choose it from the device cards in the upper-left corner.</value>
+  </data>
+  <data name="UI.SelectedController_60ff" xml:space="preserve">
+    <value>SELECTED CONTROLLER</value>
+  </data>
+  <data name="UI.Profile_66f6" xml:space="preserve">
+    <value>Profile  </value>
+  </data>
+  <data name="UI.Battery_7e64" xml:space="preserve">
+    <value>BATTERY</value>
+  </data>
+  <data name="UI.Connection_f877" xml:space="preserve">
+    <value>CONNECTION</value>
+  </data>
+  <data name="UI.ObservedInputReportIntervalRate_f885" xml:space="preserve">
+    <value>Observed input report interval · rate</value>
+  </data>
+  <data name="UI.ObservedInputDeliveryIntervalAndRateJoin_2f83" xml:space="preserve">
+    <value>Observed input delivery interval and rate. Joined controllers use their composite report cadence. This is not kernel completion time or end-to-end game latency.</value>
+  </data>
+  <data name="UI.SettingsBelowSaveToThisProfile_0665" xml:space="preserve">
+    <value>Settings below save to this profile</value>
+  </data>
+  <data name="UI.EmulatedDevice_4f9d" xml:space="preserve">
+    <value>EMULATED DEVICE</value>
+  </data>
+  <data name="UI.AppliedThroughTheActiveProfile_e8a1" xml:space="preserve">
+    <value>Applied through the active profile</value>
+  </data>
+  <data name="UI.ControllerStatus_0efe" xml:space="preserve">
+    <value>CONTROLLER STATUS</value>
+  </data>
+  <data name="UI.QuickProfileControls_a99c" xml:space="preserve">
+    <value>Quick profile controls</value>
+  </data>
+  <data name="UI.EveryChangeIsSavedToTheSelectedControlle_14fd" xml:space="preserve">
+    <value>Every change is saved to the selected controller's active profile and applied automatically.</value>
+  </data>
+  <data name="UI.EmulatedController_6aba" xml:space="preserve">
+    <value>Emulated controller</value>
+  </data>
+  <data name="UI.TheVirtualControllerPresentedToGames_d207" xml:space="preserve">
+    <value>The virtual controller presented to games.</value>
+  </data>
+  <data name="UI.ChangingThisSettingSavesTheProfileThenPe_0edc" xml:space="preserve">
+    <value>Changing this setting saves the profile, then performs one controlled output reload.</value>
+  </data>
+  <data name="UI.StreamAudioToController_0b6a" xml:space="preserve">
+    <value>Stream audio to controller</value>
+  </data>
+  <data name="UI.StreamsTheSelectedAudioToTheControllerUs_2b25" xml:space="preserve">
+    <value>Streams the selected audio to the controller. Uses its built-in speaker unless Headset only routes it exclusively to the AUX port.</value>
+  </data>
+  <data name="UI.HeadsetOnlyMuteControllerSpeaker_21b3" xml:space="preserve">
+    <value>Headset only (mute controller speaker)</value>
+  </data>
+  <data name="UI.MutesTheBuiltInSpeakerWhileContinuingThe_3b21" xml:space="preserve">
+    <value>Mutes the built-in speaker while continuing the stream through a headset connected to the controller's AUX port.</value>
+  </data>
+  <data name="UI.AudioSource_9276" xml:space="preserve">
+    <value>Audio source</value>
+  </data>
+  <data name="UI.DefaultCapturesTheNormalEndpointMixChoos_2791" xml:space="preserve">
+    <value>Default captures the normal endpoint mix. Choose an app to stream only that app.</value>
+  </data>
+  <data name="UI.RefreshRunningAudioSources_4db5" xml:space="preserve">
+    <value>Refresh running audio sources</value>
+  </data>
+  <data name="UI.AudioHapticsIsSupplyingThisStreamTurnOff_5008" xml:space="preserve">
+    <value>Audio Haptics is supplying this stream. Turn off Play this app through controller to choose another source.</value>
+  </data>
+  <data name="UI.UseAHeadsetOverUsb_602b" xml:space="preserve">
+    <value>Use a headset over USB</value>
+  </data>
+  <data name="UI.ConnectYourSwitch2ProByUsbAndPlugInHeadp_6e39" xml:space="preserve">
+    <value>Connect your Switch 2 Pro by USB and plug in headphones or a headset. Choose Headphones (Switch 2 Pro Controller) in your game or Windows Sound settings. Adjust the volume there.</value>
+  </data>
+  <data name="UI.ForVoiceChatChooseMicrophoneSwitch2ProCo_aa87" xml:space="preserve">
+    <value>For voice chat, choose Microphone (Switch 2 Pro Controller) and use a headset with a microphone.</value>
+  </data>
+  <data name="UI.WorksIndependentlyOfYourVirtualControlle_4619" xml:space="preserve">
+    <value>Works independently of your virtual controller. Bluetooth headset audio is not supported yet.</value>
+  </data>
+  <data name="UI.OpenWindowsSoundSettings_3e03" xml:space="preserve">
+    <value>Open Windows Sound settings</value>
+  </data>
+  <data name="UI.ChooseWhereYourGameSoundAndVoiceChatGo_95b7" xml:space="preserve">
+    <value>Choose where your game sound and voice chat go.</value>
+  </data>
+  <data name="UI.OutputLevels_bce3" xml:space="preserve">
+    <value>Output levels</value>
+  </data>
+  <data name="UI.ControllerSpeaker_ad7c" xml:space="preserve">
+    <value>Controller speaker</value>
+  </data>
+  <data name="UI.HeadsetAux_26f2" xml:space="preserve">
+    <value>Headset / AUX</value>
+  </data>
+  <data name="UI.ControlsTheControllerHeadsetJackIndepend_a5b2" xml:space="preserve">
+    <value>Controls the controller headset jack independently from its built-in speaker.</value>
+  </data>
+  <data name="UI.SpeakerProcessing_19bb" xml:space="preserve">
+    <value>Speaker processing</value>
+  </data>
+  <data name="UI.DynamicRange_f6d5" xml:space="preserve">
+    <value>Dynamic range</value>
+  </data>
+  <data name="UI.RaisesQuietDetailAndSafelyRestrainsLoudE_2c4b" xml:space="preserve">
+    <value>Raises quiet detail and safely restrains loud effects without look-ahead latency.</value>
+  </data>
+  <data name="UI.Off_d153" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="UI.Balanced_c658" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="UI.Strong_c43e" xml:space="preserve">
+    <value>Strong</value>
+  </data>
+  <data name="UI.BassBody_8aa2" xml:space="preserve">
+    <value>Bass / body</value>
+  </data>
+  <data name="UI.AddsBodyAround200HzWhileFilteringUnusabl_1a47" xml:space="preserve">
+    <value>Adds body around 200 Hz while filtering unusable sub-bass.</value>
+  </data>
+  <data name="UI.Microphone_2cc9" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="UI.MicrophoneLevel_5370" xml:space="preserve">
+    <value>Microphone level</value>
+  </data>
+  <data name="UI.NoiseSuppression_2df0" xml:space="preserve">
+    <value>Noise suppression</value>
+  </data>
+  <data name="UI.NvidiaAi_9a3d" xml:space="preserve">
+    <value>NVIDIA AI</value>
+  </data>
+  <data name="UI.QuickActions_dab2" xml:space="preserve">
+    <value>Quick actions</value>
+  </data>
+  <data name="UI.JumpIntoTheFullEditorOrManageTheSelected_2051" xml:space="preserve">
+    <value>Jump into the full editor or manage the selected physical controller.</value>
+  </data>
+  <data name="UI.EditActiveProfile_d0aa" xml:space="preserve">
+    <value>Edit active profile</value>
+  </data>
+  <data name="UI.ControllerDetails_013f" xml:space="preserve">
+    <value>Controller details</value>
+  </data>
+  <data name="UI.LightbarControls_8aac" xml:space="preserve">
+    <value>Lightbar controls</value>
+  </data>
+  <data name="UI.UseProfileLightbarControlsOrChooseATempo_3f2b" xml:space="preserve">
+    <value>Use profile lightbar controls or choose a temporary custom color</value>
+  </data>
+  <data name="UI.Disconnect_42ae" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="UI.AssignControllerButtonsSticksTouchGestur_dbcd" xml:space="preserve">
+    <value>Assign controller buttons, sticks, touch gestures, and shortcuts.</value>
+  </data>
+  <data name="UI.CreateMacrosProfileShiftsProgramLaunches_f9d9" xml:space="preserve">
+    <value>Create macros, profile shifts, program launches, and multi-action shortcuts.</value>
+  </data>
+  <data name="UI.InspectLiveSticksTriggersMotionSensorsAn_faf5" xml:space="preserve">
+    <value>Inspect live sticks, triggers, motion sensors, and input calibration.</value>
+  </data>
+  <data name="UI.TuneSticksTriggersDeadZonesCurvesAndMoti_534d" xml:space="preserve">
+    <value>Tune sticks, triggers, dead zones, curves, and motion axes.</value>
+  </data>
+  <data name="UI.Lightbar_da86" xml:space="preserve">
+    <value>Lightbar</value>
+  </data>
+  <data name="UI.SetProfileColorsBatteryFeedbackFlashingA_2d2c" xml:space="preserve">
+    <value>Set profile colors, battery feedback, flashing, and charging behavior.</value>
+  </data>
+  <data name="UI.ConfigureMouseControlGesturesPassthrough_044b" xml:space="preserve">
+    <value>Configure mouse control, gestures, passthrough, and absolute positioning.</value>
+  </data>
+  <data name="UI.ConfigureMotionAimingSteeringMouseContro_e06e" xml:space="preserve">
+    <value>Configure motion aiming, steering, mouse control, and directional swipes.</value>
+  </data>
+  <data name="UI.TurnSystemAudioOrOneAppSessionIntoAdvanc_3712" xml:space="preserve">
+    <value>Turn system audio or one app session into advanced haptic feedback for this profile.</value>
+  </data>
+  <data name="UI.BuildPersistentL2AndR2AdaptiveTriggerEff_12bf" xml:space="preserve">
+    <value>Build persistent L2 and R2 adaptive-trigger effects saved directly in this profile.</value>
+  </data>
+  <data name="UI.TuneHdRumbleMotionJoyConMouseModesCalibr_fd28" xml:space="preserve">
+    <value>Tune HD rumble, motion, Joy-Con mouse modes, calibration, and controller behavior.</value>
+  </data>
+  <data name="UI.ManageOutputDevicesRumbleAudioLatencyCom_d1b0" xml:space="preserve">
+    <value>Manage output devices, rumble, audio, latency, compatibility, and custom hooks.</value>
+  </data>
+  <data name="UI.ViewLiveServiceEventsWithoutLeavingThePr_165c" xml:space="preserve">
+    <value>View live service events without leaving the profile editing workspace.</value>
+  </data>
+  <data name="UI.NavGroupControllerTools_6393" xml:space="preserve">
+    <value>CONTROLLER TOOLS</value>
+  </data>
+  <data name="UI.NavGroupProfilesAutomation_6f68" xml:space="preserve">
+    <value>PROFILES AND AUTOMATION</value>
+  </data>
+  <data name="UI.NavGroupApplication_0ec0" xml:space="preserve">
+    <value>APPLICATION</value>
+  </data>
+  <data name="UI.PageOverviewDesc_7b13" xml:space="preserve">
+    <value>Status, profile and quick settings for the selected controller.</value>
+  </data>
+  <data name="UI.PageControllersDesc_eace" xml:space="preserve">
+    <value>Every connected controller with its profile and lightbar.</value>
+  </data>
+  <data name="UI.PageHapticsDesc_c925" xml:space="preserve">
+    <value>Turn system or app audio into controller haptics.</value>
+  </data>
+  <data name="UI.PageTriggerLabDesc_522e" xml:space="preserve">
+    <value>Build adaptive trigger effects for DualSense.</value>
+  </data>
+  <data name="UI.PageProfilesDesc_0f0b" xml:space="preserve">
+    <value>Create, edit, import and export controller profiles.</value>
+  </data>
+  <data name="UI.PageAutoProfilesDesc_3a90" xml:space="preserve">
+    <value>Switch profiles automatically when a program opens.</value>
+  </data>
+  <data name="UI.PageOutputSlotsDesc_daa8" xml:space="preserve">
+    <value>Manage the virtual controllers that games see.</value>
+  </data>
+  <data name="UI.PageSettingsDesc_5684" xml:space="preserve">
+    <value>App behavior, startup, notifications and advanced options.</value>
+  </data>
+  <data name="UI.PageLogDesc_af89" xml:space="preserve">
+    <value>Service events and diagnostic messages.</value>
+  </data>
+  <data name="UI.EmptyConnectTitle_aaa4" xml:space="preserve">
+    <value>Connect a controller</value>
+  </data>
+  <data name="UI.EmptyConnectUsb_c2b3" xml:space="preserve">
+    <value>Plug it in with a cable that carries data. Some cables only charge.</value>
+  </data>
+  <data name="UI.EmptyConnectBluetooth_72ad" xml:space="preserve">
+    <value>Hold PS + Share until the light blinks fast, then pair it in the Windows Bluetooth settings.</value>
+  </data>
+  <data name="UI.OpenBluetoothSettings_e0ab" xml:space="preserve">
+    <value>Open Bluetooth settings</value>
+  </data>
+  <data name="UI.TroubleshootConnection_0e54" xml:space="preserve">
+    <value>Troubleshoot connection</value>
+  </data>
+  <data name="UI.TroubleTipService_ac3a" xml:space="preserve">
+    <value>Make sure the service is running (Start button at the bottom).</value>
+  </data>
+  <data name="UI.TroubleTipOtherApps_4701" xml:space="preserve">
+    <value>Close Steam, DS4Windows Nexus or other controller apps that may hold the controller.</value>
+  </data>
+  <data name="UI.TroubleTipRepair_ca92" xml:space="preserve">
+    <value>Bluetooth: remove the controller in Windows settings and pair it again.</value>
+  </data>
+  <data name="UI.TroubleTipLog_acd3" xml:space="preserve">
+    <value>Check the Log page for connection errors.</value>
+  </data>
+  <data name="UI.ServiceStoppedWarning_a33a" xml:space="preserve">
+    <value>The service is stopped. Click Start to connect controllers.</value>
+  </data>
+  <data name="UI.StatusServiceStopped_61c3" xml:space="preserve">
+    <value>Service: stopped</value>
+  </data>
+  <data name="UI.StatusServiceRunning_951f" xml:space="preserve">
+    <value>Service: running</value>
+  </data>
+  <data name="UI.StatusClickStart_24e7" xml:space="preserve">
+    <value>Click Start to connect</value>
+  </data>
+  <data name="UI.SearchSettingsButton_95f1" xml:space="preserve">
+    <value>Search settings · Ctrl+K</value>
+  </data>
+  <data name="UI.SearchSettingsPlaceholder_7e9b" xml:space="preserve">
+    <value>Type to search settings…</value>
+  </data>
+  <data name="UI.SearchSettingsNoResults_b126" xml:space="preserve">
+    <value>No settings found.</value>
+  </data>
+  <data name="UI.YourControllers_077a" xml:space="preserve">
+    <value>YOUR CONTROLLERS</value>
+  </data>
+  <data name="UI.SearchSettingsShort_56b8" xml:space="preserve">
+    <value>Search settings</value>
+  </data>
+  <data name="UI.ConnectYourController_84d4" xml:space="preserve">
+    <value>Connect your controller</value>
+  </data>
+  <data name="UI.ConnectIntro_6367" xml:space="preserve">
+    <value>Connect a supported controller by USB or Bluetooth, then select it in the sidebar to get started.</value>
+  </data>
+  <data name="UI.UsbMain_8815" xml:space="preserve">
+    <value>Connect with a USB cable that carries data.</value>
+  </data>
+  <data name="UI.UsbDetail_bb85" xml:space="preserve">
+    <value>Some cables only charge and won't be detected.</value>
+  </data>
+  <data name="UI.BluetoothMain_2cb8" xml:space="preserve">
+    <value>Pair it in the Windows Bluetooth settings, then come back here.</value>
+  </data>
+  <data name="UI.BluetoothDetail_0d94" xml:space="preserve">
+    <value>Hold PS + Share until the light blinks fast to enter pairing mode.</value>
+  </data>
+  <data name="UI.MicOfflineConfig_0b48" xml:space="preserve">
+    <value>These settings will activate when the profile is used with a compatible PlayStation controller.</value>
+  </data>
+  <data name="UI.MicNeedsGenuine_f466" xml:space="preserve">
+    <value>Controller microphone routing requires a genuine Sony DualShock 4 or DualSense.</value>
+  </data>
+  <data name="UI.MicUsbDualSense_d997" xml:space="preserve">
+    <value>USB DualSense microphone routing uses the capture and virtual-output endpoints in Advanced audio.</value>
+  </data>
+  <data name="UI.MicNeedsBluetooth_eb62" xml:space="preserve">
+    <value>Direct controller microphone input requires a Bluetooth DualShock 4 or DualSense.</value>
+  </data>
+  <data name="UI.MicNeedsViiper_4c70" xml:space="preserve">
+    <value>A VIIPER PlayStation audio interface is required to expose the controller microphone.</value>
+  </data>
+  <data name="UI.MicViiperStarting_31f7" xml:space="preserve">
+    <value>The VIIPER microphone interface is starting. This control will become available automatically.</value>
+  </data>
+  <data name="UI.RumbleStrength_0e7d" xml:space="preserve">
+    <value>Rumble strength</value>
+  </data>
+  <data name="UI.Ds4Audio_13bc" xml:space="preserve">
+    <value>DualShock 4 audio</value>
+  </data>
+  <data name="UI.Ds4AudioDesc_8611" xml:space="preserve">
+    <value>Bluetooth speaker output and headset-mic input through the controller's 3.5 mm jack.</value>
+  </data>
+  <data name="UI.EnableHeadsetMic_ec8b" xml:space="preserve">
+    <value>Enable headset microphone input</value>
+  </data>
+  <data name="UI.Ds4MicDesc_7d94" xml:space="preserve">
+    <value>DualShock 4 microphone input comes from a headset connected to the controller's 3.5 mm jack.</value>
+  </data>
+  <data name="UI.HapticStrength_bed9" xml:space="preserve">
+    <value>Haptic feedback strength</value>
+  </data>
+  <data name="UI.DualSenseAudio_3479" xml:space="preserve">
+    <value>DualSense audio</value>
+  </data>
+  <data name="UI.DualSenseAudioDesc_9d14" xml:space="preserve">
+    <value>Speaker and microphone routing for the selected physical DualSense.</value>
+  </data>
+  <data name="UI.EnableControllerMic_79ca" xml:space="preserve">
+    <value>Enable controller microphone input</value>
+  </data>
+  <data name="UI.DualSenseMicDesc_16d6" xml:space="preserve">
+    <value>Uses the DualSense built-in microphone or a headset connected to the controller.</value>
+  </data>
+  <data name="UI.ControllerAudio_1358" xml:space="preserve">
+    <value>Controller audio</value>
+  </data>
+  <data name="UI.AudioNotAvailable_928f" xml:space="preserve">
+    <value>Controller audio is not available on this device.</value>
+  </data>
+  <data name="UI.MicNotAvailable_bbb2" xml:space="preserve">
+    <value>Controller microphone input is not available on this device.</value>
+  </data>
+  <data name="UI.AudioNotOnDs3_62db" xml:space="preserve">
+    <value>Controller audio is not available on DualShock 3.</value>
+  </data>
+  <data name="UI.MicNotOnDs3_78a2" xml:space="preserve">
+    <value>Controller microphone input is not available on DualShock 3.</value>
+  </data>
+  <data name="UI.FeedbackStrength_5388" xml:space="preserve">
+    <value>Feedback strength</value>
+  </data>
+  <data name="UI.PsControllerAudio_b04a" xml:space="preserve">
+    <value>PlayStation controller audio</value>
+  </data>
+  <data name="UI.PsAudioGenericDesc_fe71" xml:space="preserve">
+    <value>Speaker and microphone settings for compatible PlayStation controllers.</value>
+  </data>
+  <data name="UI.PsMicGenericDesc_f850" xml:space="preserve">
+    <value>These settings become active when the profile is used with a compatible PlayStation controller.</value>
+  </data>
+  <data name="UI.SelectPsForAudio_0885" xml:space="preserve">
+    <value>Select a compatible PlayStation controller to use controller audio.</value>
+  </data>
+  <data name="UI.PsAudioAvailable_b082" xml:space="preserve">
+    <value>Controller audio is available on compatible PlayStation controllers.</value>
+  </data>
+  <data name="UI.RtDisconnected_ef70" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="UI.RtNoController_3fc9" xml:space="preserve">
+    <value>No physical controller is assigned to this slot.</value>
+  </data>
+  <data name="UI.RtNeedsAttention_d6f5" xml:space="preserve">
+    <value>Needs attention</value>
+  </data>
+  <data name="UI.RtCleanupIncomplete_b9ee" xml:space="preserve">
+    <value>This controller session ended, but its cleanup is incomplete. Check the log before retrying; the slot remains reserved for safe cleanup.</value>
+  </data>
+  <data name="UI.RtConnecting_e321" xml:space="preserve">
+    <value>Connecting</value>
+  </data>
+  <data name="UI.RtWaitingInput_f496" xml:space="preserve">
+    <value>Waiting for stable input from the physical controller.</value>
+  </data>
+  <data name="UI.RtConnected_2ec0" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="UI.RtArmingHaptics_1573" xml:space="preserve">
+    <value>Arming haptics</value>
+  </data>
+  <data name="UI.RtHapticsLane_5517" xml:space="preserve">
+    <value>advanced haptics lane</value>
+  </data>
+  <data name="UI.RtStartingSpeaker_9a21" xml:space="preserve">
+    <value>Starting speaker</value>
+  </data>
+  <data name="UI.RtSpeakerLane_415c" xml:space="preserve">
+    <value>controller speaker and headset audio</value>
+  </data>
+  <data name="UI.RtStartingMic_a11a" xml:space="preserve">
+    <value>Starting microphone</value>
+  </data>
+  <data name="UI.RtMicLane_bce7" xml:space="preserve">
+    <value>controller microphone</value>
+  </data>
+  <data name="UI.RtStartingAudioHaptics_394f" xml:space="preserve">
+    <value>Starting Audio Haptics</value>
+  </data>
+  <data name="UI.RtAudioHapticsLane_fb52" xml:space="preserve">
+    <value>Audio Haptics capture</value>
+  </data>
+  <data name="UI.RtAllStableVirtual_6227" xml:space="preserve">
+    <value>Physical input, virtual pad, and enabled media lanes are stable.</value>
+  </data>
+  <data name="UI.RtAllStable_c6d9" xml:space="preserve">
+    <value>Physical input and every enabled media lane are stable.</value>
+  </data>
+  <data name="UI.RtReady_e7d3" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="UI.RtVirtualFailed_dd01" xml:space="preserve">
+    <value>The virtual {0} pad failed to start or its connection ended. Check the log, then retry the output connection.</value>
+  </data>
+  <data name="UI.RtCreatingVirtual_e047" xml:space="preserve">
+    <value>Creating the virtual {0} pad.</value>
+  </data>
+  <data name="UI.RtSwitchingVirtual_6131" xml:space="preserve">
+    <value>Switching to the virtual {0} pad.</value>
+  </data>
+  <data name="UI.RtWaitingLane_c890" xml:space="preserve">
+    <value>Waiting for the {0} to become stable.</value>
+  </data>
+  <data name="UI.RtLaneFailed_5c92" xml:space="preserve">
+    <value>The enabled {0} could not be armed.</value>
+  </data>
+  <data name="UI.ProfileLabel_cce9" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="UI.UpdatesDisabled_7874" xml:space="preserve">
+    <value>Automatic updates are turned off in this version.</value>
+  </data>
+  <data name="UI.ByDichava_d56b" xml:space="preserve">
+    <value>by Dichava</value>
+  </data>
+  <data name="UI.TiltFullscreenHint_4e1a" xml:space="preserve">
+    <value>Move the controller to see it here. Double-click for full screen.</value>
+  </data>
+  <data name="UI.Tilt3DCloseHint_2b91" xml:space="preserve">
+    <value>Double-click or press Esc to close</value>
+  </data>
+  <data name="UI.TestRumbleQuick_7c31" xml:space="preserve">
+    <value>Test rumble</value>
+  </data>
+  <data name="UI.TestRumbleQuickTip_7c32" xml:space="preserve">
+    <value>Vibrates the weak motor, then the strong one, then both.</value>
+  </data>
+  <data name="UI.TestLightQuick_7c33" xml:space="preserve">
+    <value>Test light</value>
+  </data>
+  <data name="UI.TestLightQuickTip_7c34" xml:space="preserve">
+    <value>Cycles the light bar through a few colors, then returns to the profile color.</value>
+  </data>
+  <data name="UI.BatteryLowWarning_5a10" xml:space="preserve">
+    <value>{0}: battery at {1}%. Charge it soon.</value>
+  </data>
+  <data name="UI.BatteryChartTip_5a11" xml:space="preserve">
+    <value>Battery over the last 24 hours. Recorded every minute while DS4Windows is running.</value>
+  </data>
+  <data name="UI.BatteryCollecting_5a12" xml:space="preserve">
+    <value>Collecting battery history...</value>
+  </data>
+  <data name="UI.BatteryCharging_5a13" xml:space="preserve">
+    <value>Charging</value>
+  </data>
+  <data name="UI.BatteryTimeLeft_5a14" xml:space="preserve">
+    <value>About {0} left</value>
+  </data>
+  <data name="UI.BatteryLast24h_5a15" xml:space="preserve">
+    <value>Last 24 hours</value>
+  </data>
+  <data name="UI.DS4WindowsHbashtonBuildVersion_d6b1" xml:space="preserve">
+    <value>DS4Windows - hbashton Build (Version </value>
+  </data>
+  <data name="UI.Hotkeys_fcc6" xml:space="preserve">
+    <value>Hotkeys</value>
+  </data>
+  <data name="UI.License_3229" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="UI.Credits_bfac" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="UI.Translators_4cc9" xml:space="preserve">
+    <value>Translators:</value>
+  </data>
+  <data name="UI.Extras_3b77" xml:space="preserve">
+    <value>Extras</value>
+  </data>
+  <data name="UI.ProjectURL_1927" xml:space="preserve">
+    <value>Project URL:</value>
+  </data>
+  <data name="UI.Description_55f8" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="UI.1Filter_29fb" xml:space="preserve">
+    <value>1&#x20ac; Filter</value>
+  </data>
+  <data name="UI.Enabled_df17" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="UI.AudioDrivenControllerFeedback_c2d1" xml:space="preserve">
+    <value>Audio-driven controller feedback</value>
+  </data>
+  <data name="UI.Low_a124" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="UI.Medium_d404" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="UI.High_b1a5" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="UI.RefreshRunningAudioSessions_b5df" xml:space="preserve">
+    <value>Refresh running audio sessions</value>
+  </data>
+  <data name="UI.SystemAudioUsesOnlyWindowsDefaultOutput_fe45" xml:space="preserve">
+    <value>System audio uses only Windows' default output, not every Sonar output. Choose an app to follow its audio on any output.</value>
+  </data>
+  <data name="UI.AutomaticallyFollowGames_5f39" xml:space="preserve">
+    <value>Automatically follow games</value>
+  </data>
+  <data name="UI.SwitchToTheActiveGameSAudioUsingWindows_18b3" xml:space="preserve">
+    <value>Switch to the active game's audio using Windows game records and installed launcher manifests.</value>
+  </data>
+  <data name="UI.FollowsGamesRecognizedByWindowsSteamEpic_a7f4" xml:space="preserve">
+    <value>Follows games recognized by Windows, Steam, Epic, or GOG. The selected app remains the fallback.</value>
+  </data>
+  <data name="UI.PlayAppThroughController_890d" xml:space="preserve">
+    <value>Play app through controller</value>
+  </data>
+  <data name="UI.AlsoStreamThisSelectedAppToTheController_3d2c" xml:space="preserve">
+    <value>Also stream this selected app to the controller speaker and AUX headset.</value>
+  </data>
+  <data name="UI.OverridesAdvancedControllerAudioSource_81f3" xml:space="preserve">
+    <value>Overrides Advanced > Controller audio source while enabled. Choosing another source there releases this override.</value>
+  </data>
+  <data name="UI.HeadsetOnly_389a" xml:space="preserve">
+    <value>Headset only</value>
+  </data>
+  <data name="UI.SendTheCapturedAppOnlyThroughThe_2023" xml:space="preserve">
+    <value>Send the captured app only through the controller AUX port.</value>
+  </data>
+  <data name="UI.RoutesCapturedAppAudioToHeadphones_e327" xml:space="preserve">
+    <value>Routes captured app audio to headphones connected to the controller and mutes the controller speaker.</value>
+  </data>
+  <data name="UI.Mix_fd73" xml:space="preserve">
+    <value>Mix</value>
+  </data>
+  <data name="UI.AddAudioDerivedFeedbackToGameHapticsAnd_2aab" xml:space="preserve">
+    <value>Add audio-derived feedback to game haptics and rumble.</value>
+  </data>
+  <data name="UI.Replace_a7cf" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="UI.UseOnlyAudioDerivedFeedback_0474" xml:space="preserve">
+    <value>Use only audio-derived feedback.</value>
+  </data>
+  <data name="UI.Response_6e61" xml:space="preserve">
+    <value>Response</value>
+  </data>
+  <data name="UI.FrequencyFocusAndStrength_901d" xml:space="preserve">
+    <value>Frequency focus and strength</value>
+  </data>
+  <data name="UI.BassFocus_9ee1" xml:space="preserve">
+    <value>Bass Focus</value>
+  </data>
+  <data name="UI.ChooseWhichLowFrequencyRegionBecomes_a043" xml:space="preserve">
+    <value>Choose which low-frequency region becomes vibration.</value>
+  </data>
+  <data name="UI.ControlHowStronglyHapticsReactEspecially_8dd6" xml:space="preserve">
+    <value>Control how strongly haptics react, especially to peaks.</value>
+  </data>
+  <data name="UI.Subtle_6153" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="UI.Dynamic_ceb7" xml:space="preserve">
+    <value>Dynamic</value>
+  </data>
+  <data name="UI.Aggressive_b46e" xml:space="preserve">
+    <value>Aggressive</value>
+  </data>
+  <data name="UI.Ramp_96ee" xml:space="preserve">
+    <value>Ramp</value>
+  </data>
+  <data name="UI.ControlHowQuicklyHapticsRiseWithTheSound_fab6" xml:space="preserve">
+    <value>Control how quickly haptics rise with the sound.</value>
+  </data>
+  <data name="UI.SlowRamp_1ca4" xml:space="preserve">
+    <value>Slow Ramp</value>
+  </data>
+  <data name="UI.MediumRamp_5a62" xml:space="preserve">
+    <value>Medium Ramp</value>
+  </data>
+  <data name="UI.FastRamp_8446" xml:space="preserve">
+    <value>Fast Ramp</value>
+  </data>
+  <data name="UI.InstantRamp_181d" xml:space="preserve">
+    <value>Instant Ramp</value>
+  </data>
+  <data name="UI.Fade_5298" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="UI.ControlHowQuicklyHapticsFadeAfterThe_ac95" xml:space="preserve">
+    <value>Control how quickly haptics fade after the sound drops.</value>
+  </data>
+  <data name="UI.FastFade_d9b1" xml:space="preserve">
+    <value>Fast Fade</value>
+  </data>
+  <data name="UI.MediumFade_0acd" xml:space="preserve">
+    <value>Medium Fade</value>
+  </data>
+  <data name="UI.SlowFade_b90c" xml:space="preserve">
+    <value>Slow Fade</value>
+  </data>
+  <data name="UI.LongFade_4792" xml:space="preserve">
+    <value>Long Fade</value>
+  </data>
+  <data name="UI.AudioHapticsIsDisabled_2b66" xml:space="preserve">
+    <value>Audio Haptics is disabled.</value>
+  </data>
+  <data name="UI.SystemAudio_a0fa" xml:space="preserve">
+    <value>System audio</value>
+  </data>
+  <data name="UI.Duplicate_972d" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="UI.All_6a72" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="UI.None_3c6b" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="UI.Device_a5a7" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="UI.WindowTitle_40ac" xml:space="preserve">
+    <value>Window title...</value>
+  </data>
+  <data name="UI.SearchByProfileWindowTitleExecutableOr_f106" xml:space="preserve">
+    <value>Search by profile, window title, executable, or path</value>
+  </data>
+  <data name="UI.SelectAction_dba2" xml:space="preserve">
+    <value>Select action</value>
+  </data>
+  <data name="UI.ShowLivePreview_795b" xml:space="preserve">
+    <value>Show live preview</value>
+  </data>
+  <data name="UI.SeeWhatYourControllerIsSendingWhileYou_61d7" xml:space="preserve">
+    <value>See what your controller is sending while you choose an action.</value>
+  </data>
+  <data name="UI.Cross_dbfe" xml:space="preserve">
+    <value>Cross</value>
+  </data>
+  <data name="UI.Circle_1cc7" xml:space="preserve">
+    <value>Circle</value>
+  </data>
+  <data name="UI.Square_8281" xml:space="preserve">
+    <value>Square</value>
+  </data>
+  <data name="UI.Triangle_73d3" xml:space="preserve">
+    <value>Triangle</value>
+  </data>
+  <data name="UI.Options_6bf5" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="UI.Share_09ca" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="UI.Down_bf93" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="UI.Left_8ae1" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="UI.Right_954d" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UI.LeftTouch_7168" xml:space="preserve">
+    <value>Left Touch</value>
+  </data>
+  <data name="UI.UpperTouch_ed82" xml:space="preserve">
+    <value>Upper Touch</value>
+  </data>
+  <data name="UI.Multitouch_be35" xml:space="preserve">
+    <value>Multitouch</value>
+  </data>
+  <data name="UI.RightTouch_5ea5" xml:space="preserve">
+    <value>Right Touch</value>
+  </data>
+  <data name="UI.SixaxisUp_00a7" xml:space="preserve">
+    <value>Sixaxis Up</value>
+  </data>
+  <data name="UI.SixaxisDown_b609" xml:space="preserve">
+    <value>Sixaxis Down</value>
+  </data>
+  <data name="UI.SixaxisLeft_d170" xml:space="preserve">
+    <value>Sixaxis Left</value>
+  </data>
+  <data name="UI.SixaxisRight_6a5d" xml:space="preserve">
+    <value>Sixaxis Right</value>
+  </data>
+  <data name="UI.FingerOnTouchpad_c5ff" xml:space="preserve">
+    <value>Finger on Touchpad</value>
+  </data>
+  <data name="UI.Mute_0f09" xml:space="preserve">
+    <value>Mute</value>
+  </data>
+  <data name="UI.DSEFunctionLeft_f656" xml:space="preserve">
+    <value>DSE Function Left</value>
+  </data>
+  <data name="UI.DSEFunctionRight_bac8" xml:space="preserve">
+    <value>DSE Function Right</value>
+  </data>
+  <data name="UI.DSELeftPaddle_dcbf" xml:space="preserve">
+    <value>DSE Left Paddle</value>
+  </data>
+  <data name="UI.DSERightPaddle_790f" xml:space="preserve">
+    <value>DSE Right Paddle</value>
+  </data>
+  <data name="UI.Capture_772a" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="UI.SideL_6645" xml:space="preserve">
+    <value>Side L</value>
+  </data>
+  <data name="UI.SideR_3fdd" xml:space="preserve">
+    <value>Side R</value>
+  </data>
+  <data name="UI.Switch2JoyConLeftIRSensor_5064" xml:space="preserve">
+    <value>Switch 2 Joy-Con Left IR Sensor</value>
+  </data>
+  <data name="UI.Switch2JoyConRightIRSensor_e14d" xml:space="preserve">
+    <value>Switch 2 Joy-Con Right IR Sensor</value>
+  </data>
+  <data name="UI.Switch2ModeShift_e088" xml:space="preserve">
+    <value>Switch 2 Mode Shift</value>
+  </data>
+  <data name="UI.Switch2JoyConLeftSL_f657" xml:space="preserve">
+    <value>Switch 2 Joy-Con Left SL</value>
+  </data>
+  <data name="UI.Switch2JoyConLeftSR_9103" xml:space="preserve">
+    <value>Switch 2 Joy-Con Left SR</value>
+  </data>
+  <data name="UI.Switch2JoyConRightSL_09c9" xml:space="preserve">
+    <value>Switch 2 Joy-Con Right SL</value>
+  </data>
+  <data name="UI.Switch2JoyConRightSR_f50b" xml:space="preserve">
+    <value>Switch 2 Joy-Con Right SR</value>
+  </data>
+  <data name="UI.Switch2CChat_bc82" xml:space="preserve">
+    <value>Switch 2 C / Chat</value>
+  </data>
+  <data name="UI.Esc_1f7a" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="UI.Tab_fe06" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="UI.Caps_fb6a" xml:space="preserve">
+    <value>Caps</value>
+  </data>
+  <data name="UI.Enter_2b9e" xml:space="preserve">
+    <value>Enter</value>
+  </data>
+  <data name="UI.LShift_edce" xml:space="preserve">
+    <value>LShift</value>
+  </data>
+  <data name="UI.RShift_516e" xml:space="preserve">
+    <value>RShift</value>
+  </data>
+  <data name="UI.LCtrl_60c0" xml:space="preserve">
+    <value>LCtrl</value>
+  </data>
+  <data name="UI.LWin_e166" xml:space="preserve">
+    <value>LWin</value>
+  </data>
+  <data name="UI.LAlt_f06e" xml:space="preserve">
+    <value>LAlt</value>
+  </data>
+  <data name="UI.Space_6d8c" xml:space="preserve">
+    <value>Space</value>
+  </data>
+  <data name="UI.RAlt_47cf" xml:space="preserve">
+    <value>RAlt</value>
+  </data>
+  <data name="UI.RWin_34bb" xml:space="preserve">
+    <value>RWin</value>
+  </data>
+  <data name="UI.RCtrl_c26c" xml:space="preserve">
+    <value>RCtrl</value>
+  </data>
+  <data name="UI.Prt_4c65" xml:space="preserve">
+    <value>Prt</value>
+  </data>
+  <data name="UI.Scl_6173" xml:space="preserve">
+    <value>Scl</value>
+  </data>
+  <data name="UI.Brk_dd18" xml:space="preserve">
+    <value>Brk</value>
+  </data>
+  <data name="UI.Ins_dc21" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="UI.Home_70f8" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="UI.Del_717e" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="UI.End_a2bb" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="UI.Vol_d32a" xml:space="preserve">
+    <value>↑ Vol</value>
+  </data>
+  <data name="UI.Vol_f8c5" xml:space="preserve">
+    <value>↓ Vol</value>
+  </data>
+  <data name="UI.Bluetooth_c3b4" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="UI.AcceptMoonlightSunshineVirtual_0b04" xml:space="preserve">
+    <value>Accept Moonlight / Sunshine virtual controllers</value>
+  </data>
+  <data name="UI.AcceptEverySupportedVirtualController_39ca" xml:space="preserve">
+    <value>Accept every supported virtual controller created while Sunshine is running. DS4Windows' own VIIPER outputs are always excluded.</value>
+  </data>
+  <data name="UI.EnableSunshineDirectControllerBridge_e430" xml:space="preserve">
+    <value>Enable Sunshine direct controller bridge</value>
+  </data>
+  <data name="UI.LetSunshineSendControllerInputDirectlyTo_253e" xml:space="preserve">
+    <value>Let Sunshine send controller input directly to DS4Windows. DS4Windows will create the game-facing virtual controller; no Sunshine virtual input controller is created. Enable the matching option in Sunshine too.</value>
+  </data>
+  <data name="UI.Blank_276c" xml:space="preserve">
+    <value>Blank</value>
+  </data>
+  <data name="UI.SwitchPro_e91c" xml:space="preserve">
+    <value>Switch Pro</value>
+  </data>
+  <data name="UI.LightbarMacroCreator_af3c" xml:space="preserve">
+    <value>Lightbar macro creator</value>
+  </data>
+  <data name="UI.Ms_26cc" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="UI.DS4Windows_9ebf" xml:space="preserve">
+    <value>DS4Windows</value>
+  </data>
+  <data name="UI.Ping_6b68" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="UI.LiveInput_e1a1" xml:space="preserve">
+    <value>Live input</value>
+  </data>
+  <data name="UI.PhysicalControllerBeforeRemapping_8408" xml:space="preserve">
+    <value>Physical controller · before remapping</value>
+  </data>
+  <data name="UI.Waiting_33d3" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="UI.LStick_e589" xml:space="preserve">
+    <value>L stick</value>
+  </data>
+  <data name="UI.RStick_b75f" xml:space="preserve">
+    <value>R stick</value>
+  </data>
+  <data name="UI.ConnectAControllerThenReopenThisEditor_01b9" xml:space="preserve">
+    <value>Connect a controller, then reopen this editor.</value>
+  </data>
+  <data name="UI.DualShock4_aa5e" xml:space="preserve">
+    <value>DualShock 4</value>
+  </data>
+  <data name="UI.Xbox360_9897" xml:space="preserve">
+    <value>Xbox 360</value>
+  </data>
+  <data name="UI.DualSenseEdge_340c" xml:space="preserve">
+    <value>DualSense Edge</value>
+  </data>
+  <data name="UI.Switch2Pro_76bf" xml:space="preserve">
+    <value>Switch 2 Pro</value>
+  </data>
+  <data name="UI.XboxOneSeries_8a18" xml:space="preserve">
+    <value>Xbox One / Series</value>
+  </data>
+  <data name="UI.SelectPreset_33da" xml:space="preserve">
+    <value>Select Preset</value>
+  </data>
+  <data name="UI.Yes_5397" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="UI.KeepThisWindowSizeAfterClosing_e1ec" xml:space="preserve">
+    <value>Keep this window size after closing</value>
+  </data>
+  <data name="UI.KeepSize_bbd3" xml:space="preserve">
+    <value>Keep size</value>
+  </data>
+  <data name="UI.ControllerMap_a644" xml:space="preserve">
+    <value>Controller map</value>
+  </data>
+  <data name="UI.ChooseAControlDirectlyOnTheController_9e42" xml:space="preserve">
+    <value>Choose a control directly on the controller.</value>
+  </data>
+  <data name="UI.JoyConPair_dc5c" xml:space="preserve">
+    <value>Joy-Con pair</value>
+  </data>
+  <data name="UI.JoyConLUpright_63fc" xml:space="preserve">
+    <value>Joy-Con L (upright)</value>
+  </data>
+  <data name="UI.JoyConRUpright_8575" xml:space="preserve">
+    <value>Joy-Con R (upright)</value>
+  </data>
+  <data name="UI.JoyConLSideways_c71d" xml:space="preserve">
+    <value>Joy-Con L (sideways)</value>
+  </data>
+  <data name="UI.JoyConRSideways_b06b" xml:space="preserve">
+    <value>Joy-Con R (sideways)</value>
+  </data>
+  <data name="UI.Name_709a" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="UI.Default_808d" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="UI.DPad_5aad" xml:space="preserve">
+    <value>DPad</value>
+  </data>
+  <data name="UI.Normal_45e1" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="UI.Inverted_b36f" xml:space="preserve">
+    <value>Inverted</value>
+  </data>
+  <data name="UI.InvertedX_8ef3" xml:space="preserve">
+    <value>Inverted X</value>
+  </data>
+  <data name="UI.InvertedY_cc30" xml:space="preserve">
+    <value>Inverted Y</value>
+  </data>
+  <data name="UI.Rotate90_b1f6" xml:space="preserve">
+    <value>Rotate 90&#xb0;</value>
+  </data>
+  <data name="UI.Rotate90_ad79" xml:space="preserve">
+    <value>Rotate -90&#xb0;</value>
+  </data>
+  <data name="UI.LeftStick_b646" xml:space="preserve">
+    <value>Left Stick</value>
+  </data>
+  <data name="UI.RightStick_8858" xml:space="preserve">
+    <value>Right Stick</value>
+  </data>
+  <data name="UI.FaceButtons_6bc2" xml:space="preserve">
+    <value>Face Buttons</value>
+  </data>
+  <data name="UI.ArrowKeys_cd23" xml:space="preserve">
+    <value>Arrow Keys</value>
+  </data>
+  <data name="UI.Mouse_573d" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="UI.Unbound_8fbf" xml:space="preserve">
+    <value>Unbound</value>
+  </data>
+  <data name="UI.Guide_bf07" xml:space="preserve">
+    <value>Guide</value>
+  </data>
+  <data name="UI.FunctionLeft_cf06" xml:space="preserve">
+    <value>Function Left</value>
+  </data>
+  <data name="UI.FunctionRight_4f9a" xml:space="preserve">
+    <value>Function Right</value>
+  </data>
+  <data name="UI.BottomLeftPaddle_bc27" xml:space="preserve">
+    <value>Bottom Left Paddle</value>
+  </data>
+  <data name="UI.BottomRightPaddle_6f37" xml:space="preserve">
+    <value>Bottom Right Paddle</value>
+  </data>
+  <data name="UI.MultiTouch_d6b3" xml:space="preserve">
+    <value>Multi Touch</value>
+  </data>
+  <data name="UI.TopTouch_fa4d" xml:space="preserve">
+    <value>Top Touch</value>
+  </data>
+  <data name="UI.TipRightClickSupportedControlsForPresets_8d96" xml:space="preserve">
+    <value>Tip: right-click supported controls for presets.</value>
+  </data>
+  <data name="UI.ButtonMappings_db8d" xml:space="preserve">
+    <value>Button mappings</value>
+  </data>
+  <data name="UI.DoubleClickARowToChangeItsAction_dfc7" xml:space="preserve">
+    <value>Double-click a row to change its action.</value>
+  </data>
+  <data name="UI.MadeWithTriggerLab_f590" xml:space="preserve">
+    <value>Made with Trigger Lab</value>
+  </data>
+  <data name="UI.ThisProtectedProfileEffectOverrides_9b81" xml:space="preserve">
+    <value>This protected profile effect overrides incoming game adaptive-trigger output. Edit it in Trigger Lab.</value>
+  </data>
+  <data name="UI.SticksTriggersDeadZonesCurvesAndMotion_e98d" xml:space="preserve">
+    <value>Sticks, triggers, dead zones, curves, and motion axes</value>
+  </data>
+  <data name="UI.Radial_e2a1" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="UI.Force_41f3" xml:space="preserve">
+    <value>Force</value>
+  </data>
+  <data name="UI.Units_9176" xml:space="preserve">
+    <value>units</value>
+  </data>
+  <data name="UI.Invert_e844" xml:space="preserve">
+    <value>Invert</value>
+  </data>
+  <data name="UI.Settings_c7f7" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="UI.Sec_920a" xml:space="preserve">
+    <value>sec</value>
+  </data>
+  <data name="UI.Sec_4bf1" xml:space="preserve">
+    <value>sec.</value>
+  </data>
+  <data name="UI.360TestButton_822d" xml:space="preserve">
+    <value>360° test button</value>
+  </data>
+  <data name="UI.ThisButtonIsReservedForCalibrationWhile_05d0" xml:space="preserve">
+    <value>This button is reserved for calibration while the left stick uses Flick Stick.</value>
+  </data>
+  <data name="UI.SaveTheProfileThenTapTheSelectedButtonIn_b716" xml:space="preserve">
+    <value>Save the profile, then tap the selected button in-game for a 360° mouse-look turn. Active only in Flick Stick mode.</value>
+  </data>
+  <data name="UI.IncreaseRealWorldCalibrationIfTheTurn_9d83" xml:space="preserve">
+    <value>Increase Real World Calibration if the turn falls short; decrease it if the turn goes too far. Choose Not assigned to release the button.</value>
+  </data>
+  <data name="UI.Rotation_0f78" xml:space="preserve">
+    <value>Rotation:</value>
+  </data>
+  <data name="UI.ThisButtonIsReservedForCalibrationWhile_cffc" xml:space="preserve">
+    <value>This button is reserved for calibration while the right stick uses Flick Stick.</value>
+  </data>
+  <data name="UI.ColorBatteryIndicatorsFlashAnd_149c" xml:space="preserve">
+    <value>Color, battery indicators, flash, and passthrough</value>
+  </data>
+  <data name="UI.Empty_3159" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="UI.FlashAt_05b4" xml:space="preserve">
+    <value>Flash at</value>
+  </data>
+  <data name="UI.PulseAt_1619" xml:space="preserve">
+    <value>Pulse at</value>
+  </data>
+  <data name="UI.WhileCharging_e383" xml:space="preserve">
+    <value>While Charging:</value>
+  </data>
+  <data name="UI.Pulse_b3cc" xml:space="preserve">
+    <value>Pulse</value>
+  </data>
+  <data name="UI.Rainbow_b4a9" xml:space="preserve">
+    <value>Rainbow</value>
+  </data>
+  <data name="UI.Color_1d0c" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="UI.ColorByBattery_b7e8" xml:space="preserve">
+    <value>Color by Battery %</value>
+  </data>
+  <data name="UI.SecsCycle_2a0f" xml:space="preserve">
+    <value>secs/cycle</value>
+  </data>
+  <data name="UI.MouseControlsGesturesAndAbsolute_b555" xml:space="preserve">
+    <value>Mouse, controls, gestures, and absolute positioning</value>
+  </data>
+  <data name="UI.JitterCompensation_97dc" xml:space="preserve">
+    <value>Jitter Compensation</value>
+  </data>
+  <data name="UI.DoubleTap_98e2" xml:space="preserve">
+    <value>Double Tap</value>
+  </data>
+  <data name="UI.LowerRightAsRMB_2a7d" xml:space="preserve">
+    <value>Lower Right as RMB</value>
+  </data>
+  <data name="UI.PassthruClickActionDS4Mode_68cf" xml:space="preserve">
+    <value>Passthru Click Action (DS4 mode)</value>
+  </data>
+  <data name="UI.StartWithSlideScrollOff_4522" xml:space="preserve">
+    <value>Start with Slide/Scroll Off</value>
+  </data>
+  <data name="UI.Rotation_906f" xml:space="preserve">
+    <value>Rotation</value>
+  </data>
+  <data name="UI.MinThreshold_67e0" xml:space="preserve">
+    <value>Min Threshold</value>
+  </data>
+  <data name="UI.Trackball_bb32" xml:space="preserve">
+    <value>Trackball</value>
+  </data>
+  <data name="UI.Friction_83b1" xml:space="preserve">
+    <value>Friction:</value>
+  </data>
+  <data name="UI.None_6eef" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="UI.DisableInvert_4360" xml:space="preserve">
+    <value>Disable Invert</value>
+  </data>
+  <data name="UI.2FingersOnTouchpad_b8f1" xml:space="preserve">
+    <value>2 Fingers on Touchpad</value>
+  </data>
+  <data name="UI.TouchpadClick_e0b1" xml:space="preserve">
+    <value>Touchpad Click</value>
+  </data>
+  <data name="UI.SwipeUp_b0a9" xml:space="preserve">
+    <value>Swipe Up</value>
+  </data>
+  <data name="UI.SwipeDown_276d" xml:space="preserve">
+    <value>Swipe Down</value>
+  </data>
+  <data name="UI.SwipeLeft_6426" xml:space="preserve">
+    <value>Swipe Left</value>
+  </data>
+  <data name="UI.SwipeRight_2357" xml:space="preserve">
+    <value>Swipe Right</value>
+  </data>
+  <data name="UI.OutputStick_0bfc" xml:space="preserve">
+    <value>Output Stick</value>
+  </data>
+  <data name="UI.OutputAxes_6f25" xml:space="preserve">
+    <value>Output Axes</value>
+  </data>
+  <data name="UI.HorizontalAndVertical_5997" xml:space="preserve">
+    <value>Horizontal and Vertical</value>
+  </data>
+  <data name="UI.HorizontalOnly_ee95" xml:space="preserve">
+    <value>Horizontal Only</value>
+  </data>
+  <data name="UI.VerticalOnly_9a72" xml:space="preserve">
+    <value>Vertical Only</value>
+  </data>
+  <data name="UI.MinimumX_6477" xml:space="preserve">
+    <value>Minimum X</value>
+  </data>
+  <data name="UI.MinimumY_3092" xml:space="preserve">
+    <value>Minimum Y</value>
+  </data>
+  <data name="UI.InvertX_9aad" xml:space="preserve">
+    <value>Invert X</value>
+  </data>
+  <data name="UI.InvertY_02f1" xml:space="preserve">
+    <value>Invert Y</value>
+  </data>
+  <data name="UI.Smoothing_dcc4" xml:space="preserve">
+    <value>Smoothing</value>
+  </data>
+  <data name="UI.SmoothingOptions_f406" xml:space="preserve">
+    <value>Smoothing Options</value>
+  </data>
+  <data name="UI.1MinCutoff_2c4e" xml:space="preserve">
+    <value>1&#x20ac; MinCutoff</value>
+  </data>
+  <data name="UI.1Beta_d5eb" xml:space="preserve">
+    <value>1&#x20ac; Beta</value>
+  </data>
+  <data name="UI.MaxZoneX_dca3" xml:space="preserve">
+    <value>Max Zone X:</value>
+  </data>
+  <data name="UI.MaxZoneY_9b87" xml:space="preserve">
+    <value>Max Zone Y:</value>
+  </data>
+  <data name="UI.SnapToCenterOnRelease_8bd9" xml:space="preserve">
+    <value>Snap To Center on Release:</value>
+  </data>
+  <data name="UI.MotionControlsMouseSteeringAnd_b160" xml:space="preserve">
+    <value>Motion controls, mouse, steering, and directional swipes</value>
+  </data>
+  <data name="UI.TiltUp_ccb5" xml:space="preserve">
+    <value>Tilt Up</value>
+  </data>
+  <data name="UI.TiltDown_a2f9" xml:space="preserve">
+    <value>Tilt Down</value>
+  </data>
+  <data name="UI.TiltLeft_f0e1" xml:space="preserve">
+    <value>Tilt Left</value>
+  </data>
+  <data name="UI.TiltRight_e887" xml:space="preserve">
+    <value>Tilt Right</value>
+  </data>
+  <data name="UI.Triggers_0477" xml:space="preserve">
+    <value>Triggers</value>
+  </data>
+  <data name="UI.TurnBehaviorTurnsGyro_0861" xml:space="preserve">
+    <value>Turn Behavior - Turns Gyro</value>
+  </data>
+  <data name="UI.Toggle_d5e1" xml:space="preserve">
+    <value>Toggle</value>
+  </data>
+  <data name="UI.EvalCond_ab9b" xml:space="preserve">
+    <value>Eval Cond.</value>
+  </data>
+  <data name="UI.And_a01e" xml:space="preserve">
+    <value>And</value>
+  </data>
+  <data name="UI.360SteeringWheel_3025" xml:space="preserve">
+    <value>360 Steering Wheel</value>
+  </data>
+  <data name="UI.SteeringWheelAxis_3a06" xml:space="preserve">
+    <value>Steering wheel axis</value>
+  </data>
+  <data name="UI.LeftXAxis_94b5" xml:space="preserve">
+    <value>Left X-Axis</value>
+  </data>
+  <data name="UI.LeftYAxis_7600" xml:space="preserve">
+    <value>Left Y-Axis</value>
+  </data>
+  <data name="UI.RightXAxis_7ff4" xml:space="preserve">
+    <value>Right X-Axis</value>
+  </data>
+  <data name="UI.RightYAxis_1fd4" xml:space="preserve">
+    <value>Right Y-Axis</value>
+  </data>
+  <data name="UI.TriggerLRAxis_fae1" xml:space="preserve">
+    <value>Trigger L+R Axis</value>
+  </data>
+  <data name="UI.VJoy1XAxis_9fa7" xml:space="preserve">
+    <value>VJoy1 X-Axis</value>
+  </data>
+  <data name="UI.VJoy1YAxis_e40f" xml:space="preserve">
+    <value>VJoy1 Y-Axis</value>
+  </data>
+  <data name="UI.VJoy1ZAxis_9988" xml:space="preserve">
+    <value>VJoy1 Z-Axis</value>
+  </data>
+  <data name="UI.VJoy2XAxis_eba1" xml:space="preserve">
+    <value>VJoy2 X-Axis</value>
+  </data>
+  <data name="UI.VJoy2YAxis_ef9d" xml:space="preserve">
+    <value>VJoy2 Y-Axis</value>
+  </data>
+  <data name="UI.VJoy2ZAxis_addd" xml:space="preserve">
+    <value>VJoy2 Z-Axis</value>
+  </data>
+  <data name="UI.SteeringWheelRange_7d01" xml:space="preserve">
+    <value>Steering wheel range</value>
+  </data>
+  <data name="UI.Calibrate_61fe" xml:space="preserve">
+    <value>Calibrate</value>
+  </data>
+  <data name="UI.UseSmoothing_c99e" xml:space="preserve">
+    <value>Use Smoothing</value>
+  </data>
+  <data name="UI.GyroCalibration_cbe6" xml:space="preserve">
+    <value>Gyro Calibration</value>
+  </data>
+  <data name="UI.GyroSensitivity_ff54" xml:space="preserve">
+    <value>Gyro Sensitivity:</value>
+  </data>
+  <data name="UI.XAxis_465f" xml:space="preserve">
+    <value>X Axis</value>
+  </data>
+  <data name="UI.Yaw_3dfb" xml:space="preserve">
+    <value>Yaw</value>
+  </data>
+  <data name="UI.Roll_03d4" xml:space="preserve">
+    <value>Roll</value>
+  </data>
+  <data name="UI.WeightedAverage_9a41" xml:space="preserve">
+    <value>Weighted Average</value>
+  </data>
+  <data name="UI.SmoothWeight_7ebc" xml:space="preserve">
+    <value>Smooth Weight</value>
+  </data>
+  <data name="UI.XAxis_07d4" xml:space="preserve">
+    <value>X-Axis</value>
+  </data>
+  <data name="UI.Weight_69c0" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="UI.DegSec_64aa" xml:space="preserve">
+    <value>deg/sec.</value>
+  </data>
+  <data name="UI.DelayTime_b95c" xml:space="preserve">
+    <value>Delay Time</value>
+  </data>
+  <data name="UI.TurnSystemOrAppAudioIntoAdvanced_4cf5" xml:space="preserve">
+    <value>Turn system or app audio into advanced controller haptics</value>
+  </data>
+  <data name="UI.BuildPersistentAdaptiveTriggerEffectsFor_4458" xml:space="preserve">
+    <value>Build persistent adaptive-trigger effects for this profile</value>
+  </data>
+  <data name="UI.HDRumbleMotionJoyConMouseModes_75b0" xml:space="preserve">
+    <value>HD rumble, motion, Joy-Con mouse modes, calibration, and controller behavior</value>
+  </data>
+  <data name="UI.TheseSettingsAreSavedWithTheProfileAnd_7c83" xml:space="preserve">
+    <value>These settings are saved with the profile and apply to controllers that support them.</value>
+  </data>
+  <data name="UI.HowDoYouWantToPlay_c6a9" xml:space="preserve">
+    <value>How do you want to play?</value>
+  </data>
+  <data name="UI.PointAtMenusAimByTiltingFeelTheGameStart_676d" xml:space="preserve">
+    <value>Point at menus. Aim by tilting. Feel the game. Start with what you want to do; fine-tuning is tucked inside each section.</value>
+  </data>
+  <data name="UI.SavedWithThisProfileForAnyController_454f" xml:space="preserve">
+    <value>Saved with this profile for any controller. Features your controller doesn't support have no effect. Desk mouse and motion aiming are separate features.</value>
+  </data>
+  <data name="UI.MouseOnADesk_2fa7" xml:space="preserve">
+    <value>Mouse on a desk</value>
+  </data>
+  <data name="UI.SlideAJoyConToPointOrAimUseItsStickTo_a863" xml:space="preserve">
+    <value>Slide a Joy-Con to point or aim. Use its stick to scroll.</value>
+  </data>
+  <data name="UI.SlideAJoyConToMoveTheMouse_115a" xml:space="preserve">
+    <value>Slide a Joy-Con to move the mouse</value>
+  </data>
+  <data name="UI.MoveAJoyConAcrossASurfaceToControlThe_d19c" xml:space="preserve">
+    <value>Move a Joy-Con across a surface to control the mouse pointer.</value>
+  </data>
+  <data name="UI.PlaceTheSensorEdgeAgainstADeskOrMouseMat_8117" xml:space="preserve">
+    <value>Place the sensor edge against a desk or mouse mat, then slide the Joy-Con. Lifting it lets you reposition without moving the pointer.</value>
+  </data>
+  <data name="UI.SlideToAimOrPointAtMenusUseTheStickTo_95c0" xml:space="preserve">
+    <value>Slide to aim or point at menus. Use the stick to scroll while the sensor touches the surface.</value>
+  </data>
+  <data name="UI.AssignMouseClicksInButtonMappingFor_85bf" xml:space="preserve">
+    <value>Assign mouse clicks in Button Mapping. For different actions only while on the desk, use the matching IR Sensor as the Shift Modifier.</value>
+  </data>
+  <data name="UI.WhichJoyCon_2027" xml:space="preserve">
+    <value>Which Joy-Con:</value>
+  </data>
+  <data name="UI.Automatic_ac90" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="UI.Both_1f46" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="UI.StickScroll_27e5" xml:space="preserve">
+    <value>Stick scroll:</value>
+  </data>
+  <data name="UI.ChooseWhetherTheStickScrollsVertically_0d5a" xml:space="preserve">
+    <value>Choose whether the stick scrolls vertically only or in all four directions.</value>
+  </data>
+  <data name="UI.UpDown_0ff5" xml:space="preserve">
+    <value>Up / Down</value>
+  </data>
+  <data name="UI.FourWay_b3fd" xml:space="preserve">
+    <value>Four-way</value>
+  </data>
+  <data name="UI.LeftSensitivity_55e3" xml:space="preserve">
+    <value>Left sensitivity:</value>
+  </data>
+  <data name="UI.RightSensitivity_ba11" xml:space="preserve">
+    <value>Right sensitivity:</value>
+  </data>
+  <data name="UI.SurfaceDetection_7ea2" xml:space="preserve">
+    <value>Surface detection</value>
+  </data>
+  <data name="UI.TryRelaxedIfYourSurfaceIsNotDetected_92dd" xml:space="preserve">
+    <value>Try Relaxed if your surface is not detected. These settings also affect surface-triggered button actions and aiming.</value>
+  </data>
+  <data name="UI.LeftSurfaceDetection_b6d5" xml:space="preserve">
+    <value>Left surface detection:</value>
+  </data>
+  <data name="UI.Strict_47ed" xml:space="preserve">
+    <value>Strict</value>
+  </data>
+  <data name="UI.Relaxed_c3f8" xml:space="preserve">
+    <value>Relaxed</value>
+  </data>
+  <data name="UI.RightSurfaceDetection_fe5d" xml:space="preserve">
+    <value>Right surface detection:</value>
+  </data>
+  <data name="UI.AimByTilting_088c" xml:space="preserve">
+    <value>Aim by tilting</value>
+  </data>
+  <data name="UI.FineAimWithYourHandsWithOrWithoutAMouse_7de8" xml:space="preserve">
+    <value>Fine aim with your hands, with or without a mouse pointer.</value>
+  </data>
+  <data name="UI.ChooseWhatTiltingDoes_1469" xml:space="preserve">
+    <value>Choose what tilting does</value>
+  </data>
+  <data name="UI.MappedTiltButtonsNoMouse_b326" xml:space="preserve">
+    <value>Mapped tilt buttons (no mouse)</value>
+  </data>
+  <data name="UI.MousePointer_afec" xml:space="preserve">
+    <value>Mouse pointer</value>
+  </data>
+  <data name="UI.VirtualAimingStick_2b34" xml:space="preserve">
+    <value>Virtual aiming stick</value>
+  </data>
+  <data name="UI.QuickTiltActions_b106" xml:space="preserve">
+    <value>Quick-tilt actions</value>
+  </data>
+  <data name="UI.GameSOwnMotionControls_5c61" xml:space="preserve">
+    <value>Game's own motion controls</value>
+  </data>
+  <data name="UI.WhenToAim_abb7" xml:space="preserve">
+    <value>When to aim:</value>
+  </data>
+  <data name="UI.AlwaysOn_531e" xml:space="preserve">
+    <value>Always on</value>
+  </data>
+  <data name="UI.HoldZLL2_add6" xml:space="preserve">
+    <value>Hold ZL / L2</value>
+  </data>
+  <data name="UI.HoldZRR2_4bd7" xml:space="preserve">
+    <value>Hold ZR / R2</value>
+  </data>
+  <data name="UI.CustomSeeGyroSettings_e529" xml:space="preserve">
+    <value>Custom — see Gyro settings</value>
+  </data>
+  <data name="UI.TriggerChoicesFollowYourButtonLayout_bc81" xml:space="preserve">
+    <value>Trigger choices follow your button layout. Custom combinations and toggle-to-aim are available in Gyro settings.</value>
+  </data>
+  <data name="UI.MouseAimingSpeed_7773" xml:space="preserve">
+    <value>Mouse aiming speed:</value>
+  </data>
+  <data name="UI.OpenFullGyroSettings_4d59" xml:space="preserve">
+    <value>Open full Gyro settings…</value>
+  </data>
+  <data name="UI.ChooseAimButtonsStickOutputSensitivity_9642" xml:space="preserve">
+    <value>Choose aim buttons, stick output, sensitivity and smoothing.</value>
+  </data>
+  <data name="UI.FineTuneAiming_f5f8" xml:space="preserve">
+    <value>Fine-tune aiming</value>
+  </data>
+  <data name="UI.ReduceSidewaysGyroDrift_e1f8" xml:space="preserve">
+    <value>Reduce sideways gyro drift</value>
+  </data>
+  <data name="UI.HelpReduceSidewaysGyroDriftTurnThisOffIf_b07f" xml:space="preserve">
+    <value>Help reduce sideways gyro drift. Turn this off if nearby electronics affect aiming.</value>
+  </data>
+  <data name="UI.IgnoreTinyGyroMovementsToSteadyAimSetTo0_d5e9" xml:space="preserve">
+    <value>Ignore tiny gyro movements to steady aim. Set to 0 for maximum sensitivity.</value>
+  </data>
+  <data name="UI.IgnoreSmallMovements_5d21" xml:space="preserve">
+    <value>Ignore small movements:</value>
+  </data>
+  <data name="UI.UseTheStickAlongsideGyroAimingToTurn_c1a0" xml:space="preserve">
+    <value>Use the stick alongside gyro aiming to turn further. Set to 0 to turn this off.</value>
+  </data>
+  <data name="UI.StickAssistedAiming_893c" xml:space="preserve">
+    <value>Stick-assisted aiming:</value>
+  </data>
+  <data name="UI.SmootherMouseMovement_c945" xml:space="preserve">
+    <value>Smoother mouse movement</value>
+  </data>
+  <data name="UI.MakeMouseMovementSmootherBetween_c64d" xml:space="preserve">
+    <value>Make mouse movement smoother between controller updates. This does not speed up the controller itself.</value>
+  </data>
+  <data name="UI.AdjustSidewaysMotionSensitivityIn_cb6c" xml:space="preserve">
+    <value>Adjust sideways motion sensitivity in compatible emulators. 1 is the normal level.</value>
+  </data>
+  <data name="UI.EmulatorTurnSensitivity_a439" xml:space="preserve">
+    <value>Emulator turn sensitivity:</value>
+  </data>
+  <data name="UI.KeepMotionAimingLevel_a187" xml:space="preserve">
+    <value>Keep motion aiming level</value>
+  </data>
+  <data name="UI.KeepMotionAimingLevelWhenYouTiltThe_b56b" xml:space="preserve">
+    <value>Keep motion aiming level when you tilt the controller.</value>
+  </data>
+  <data name="UI.PauseAimingWithAButton_9e60" xml:space="preserve">
+    <value>Pause aiming with a button</value>
+  </data>
+  <data name="UI.PauseMotionAimingWithAButtonSoYouCan_bb25" xml:space="preserve">
+    <value>Pause motion aiming with a button so you can reposition the controller.</value>
+  </data>
+  <data name="UI.HoldToPauseAimingOrPressToToggleThePause_4931" xml:space="preserve">
+    <value>Hold to pause aiming, or press to toggle the pause. The pause clears when you stop using gyro.</value>
+  </data>
+  <data name="UI.AimingSettingsToEdit_2ce0" xml:space="preserve">
+    <value>Aiming settings to edit:</value>
+  </data>
+  <data name="UI.HoldToLockButtons_0135" xml:space="preserve">
+    <value>Hold-to-lock buttons:</value>
+  </data>
+  <data name="UI.PressToToggleLockButtons_d654" xml:space="preserve">
+    <value>Press-to-toggle lock buttons:</value>
+  </data>
+  <data name="UI.SteadyAimAroundButtonPresses_20ad" xml:space="preserve">
+    <value>Steady aim around button presses</value>
+  </data>
+  <data name="UI.ReduceAimMovementCausedByPressingOr_042a" xml:space="preserve">
+    <value>Reduce aim movement caused by pressing or releasing buttons.</value>
+  </data>
+  <data name="UI.FineTuneAModeYouHaveAlreadyEnabledAbove_a56d" xml:space="preserve">
+    <value>Fine-tune a mode you have already enabled above. These choices do not switch your aiming output.</value>
+  </data>
+  <data name="UI.ActivationSource_aac9" xml:space="preserve">
+    <value>activation source:</value>
+  </data>
+  <data name="UI.ButtonsThatSteadyAim_804c" xml:space="preserve">
+    <value>Buttons that steady aim:</value>
+  </data>
+  <data name="UI.Deadzone_d1b4" xml:space="preserve">
+    <value>Deadzone:</value>
+  </data>
+  <data name="UI.PressPause_2522" xml:space="preserve">
+    <value>press pause:</value>
+  </data>
+  <data name="UI.ReleasePause_eeaf" xml:space="preserve">
+    <value>Release pause:</value>
+  </data>
+  <data name="UI.DeadzoneAfterRelease_ab11" xml:space="preserve">
+    <value>deadzone after release:</value>
+  </data>
+  <data name="UI.ButtonsThatSlowAim_4a47" xml:space="preserve">
+    <value>Buttons that slow aim:</value>
+  </data>
+  <data name="UI.Dampening_aa99" xml:space="preserve">
+    <value>Dampening:</value>
+  </data>
+  <data name="UI.AfterRelease_9414" xml:space="preserve">
+    <value>after release:</value>
+  </data>
+  <data name="UI.SteadyAimingWhenTouchingADesk_f004" xml:space="preserve">
+    <value>Steady aiming when touching a desk</value>
+  </data>
+  <data name="UI.ChooseTheLeftOrRightIRSensorInTheGyro_9170" xml:space="preserve">
+    <value>Choose the left or right IR Sensor in the Gyro trigger menu to aim while touching a surface.</value>
+  </data>
+  <data name="UI.PauseAimingAroundButtonPressesIgnore_9cb1" xml:space="preserve">
+    <value>Pause aiming around button presses, ignore small movements, or reduce sensitivity while a button is held.</value>
+  </data>
+  <data name="UI.LeftOpticalSensor_1d69" xml:space="preserve">
+    <value>Left optical sensor</value>
+  </data>
+  <data name="UI.DeadzoneClickStabilizationButtons_2ebf" xml:space="preserve">
+    <value>Deadzone / click-stabilization buttons:</value>
+  </data>
+  <data name="UI.DampeningButtons_3e55" xml:space="preserve">
+    <value>Dampening buttons:</value>
+  </data>
+  <data name="UI.RightOpticalSensor_a88d" xml:space="preserve">
+    <value>Right optical sensor</value>
+  </data>
+  <data name="UI.DualJoyConAiming_2d03" xml:space="preserve">
+    <value>Dual Joy-Con aiming</value>
+  </data>
+  <data name="UI.LetYourTwoHandsShareTheAimOrSwitch_57b5" xml:space="preserve">
+    <value>Let your two hands share the aim, or switch between them.</value>
+  </data>
+  <data name="UI.AimWithBothJoyConsDJG_fead" xml:space="preserve">
+    <value>Aim with both Joy-Cons (DJG)</value>
+  </data>
+  <data name="UI.LetAJoinedPairShareMotionAimingTurnOffTo_7853" xml:space="preserve">
+    <value>Let a joined pair share motion aiming. Turn off to use the normal single motion source.</value>
+  </data>
+  <data name="UI.ChooseWhichHandSuppliesMotionThisDoesNot_3fb7" xml:space="preserve">
+    <value>Choose which hand supplies motion. This does not pair your Joy-Cons or turn on mouse aiming.</value>
+  </data>
+  <data name="UI.ForMouseOrStickAimingStartWithAimBy_1055" xml:space="preserve">
+    <value>For mouse or stick aiming, start with Aim by tilting → When to aim: Always on. Choosing a button there adds a separate on/off control; it does not choose a hand.</value>
+  </data>
+  <data name="UI.SetUpMotionAiming_34f6" xml:space="preserve">
+    <value>Set up motion aiming…</value>
+  </data>
+  <data name="UI.ChooseHowTheTwoHandsWorkTogether_88d5" xml:space="preserve">
+    <value>Choose how the two hands work together</value>
+  </data>
+  <data name="UI.LeadHandSideSwitchingAndPauseButtons_6e1f" xml:space="preserve">
+    <value>Lead hand, side switching and pause buttons.</value>
+  </data>
+  <data name="UI.Mode_fbb6" xml:space="preserve">
+    <value>Mode:</value>
+  </data>
+  <data name="UI.BothHandsSwitchLeadHand_6264" xml:space="preserve">
+    <value>Both hands — switch lead hand</value>
+  </data>
+  <data name="UI.OneHandAtATime_5290" xml:space="preserve">
+    <value>One hand at a time</value>
+  </data>
+  <data name="UI.BothHandsPauseEachSide_bfc2" xml:space="preserve">
+    <value>Both hands — pause each side</value>
+  </data>
+  <data name="UI.PreferredAimingHand_8eac" xml:space="preserve">
+    <value>Preferred aiming hand:</value>
+  </data>
+  <data name="UI.ChooseTheHandThatLeadsYourAimOrCombine_4894" xml:space="preserve">
+    <value>Choose the hand that leads your aim, or combine both when pausing each side separately.</value>
+  </data>
+  <data name="UI.CombineBoth_4a2e" xml:space="preserve">
+    <value>Combine both</value>
+  </data>
+  <data name="UI.ButtonBehavior_4136" xml:space="preserve">
+    <value>Button behavior:</value>
+  </data>
+  <data name="UI.WhileHeld_be4c" xml:space="preserve">
+    <value>While held</value>
+  </data>
+  <data name="UI.PressToToggle_f44e" xml:space="preserve">
+    <value>Press to toggle</value>
+  </data>
+  <data name="UI.LeftJoyConButtons_a48a" xml:space="preserve">
+    <value>Left Joy-Con buttons</value>
+  </data>
+  <data name="UI.RightJoyConButtons_d3c1" xml:space="preserve">
+    <value>Right Joy-Con buttons</value>
+  </data>
+  <data name="UI.FeelGameFeedback_4a98" xml:space="preserve">
+    <value>Feel game feedback</value>
+  </data>
+  <data name="UI.FeelImpactsTexturesAndTriggerEffectsAsHD_96f7" xml:space="preserve">
+    <value>Feel impacts, textures and trigger effects as HD rumble.</value>
+  </data>
+  <data name="UI.AdjustOverallRumbleStrength100IsThe_8903" xml:space="preserve">
+    <value>Adjust overall rumble strength. 100% is the normal level; 0% turns body rumble off.</value>
+  </data>
+  <data name="UI.BodyRumbleStrength_94f4" xml:space="preserve">
+    <value>Body rumble strength:</value>
+  </data>
+  <data name="UI.IncludeXboxTriggerRumble_fffa" xml:space="preserve">
+    <value>Include Xbox trigger rumble</value>
+  </data>
+  <data name="UI.FeelXboxTriggerVibrationsOnTheMatching_a823" xml:space="preserve">
+    <value>Feel Xbox trigger vibrations on the matching side of your controller. Shares the setting in Advanced.</value>
+  </data>
+  <data name="UI.VaryTriggerRumbleFeel_45c7" xml:space="preserve">
+    <value>Vary trigger rumble feel</value>
+  </data>
+  <data name="UI.ChangeTheFeelOfTriggerRumbleAsIts_6455" xml:space="preserve">
+    <value>Change the feel of trigger rumble as its strength changes.</value>
+  </data>
+  <data name="UI.TriggerRumbleStrength_3354" xml:space="preserve">
+    <value>Trigger rumble strength:</value>
+  </data>
+  <data name="UI.FixedRumbleFeel_f5ce" xml:space="preserve">
+    <value>Fixed rumble feel:</value>
+  </data>
+  <data name="UI.IncludeDetailedDualSenseVibrations_65b1" xml:space="preserve">
+    <value>Include detailed DualSense vibrations</value>
+  </data>
+  <data name="UI.TurnDetailedDualSenseVibrationsIntoLeft_d3cb" xml:space="preserve">
+    <value>Turn detailed DualSense vibrations into left and right HD rumble.</value>
+  </data>
+  <data name="UI.IncludeDualSenseTriggerEffects_0008" xml:space="preserve">
+    <value>Include DualSense trigger effects</value>
+  </data>
+  <data name="UI.TurnDualSenseTriggerEffectsInto_f2b5" xml:space="preserve">
+    <value>Turn DualSense trigger effects into vibrations. Switch 2 triggers cannot add physical resistance.</value>
+  </data>
+  <data name="UI.UseXboxStyleBodyRumble_611f" xml:space="preserve">
+    <value>Use Xbox-style body rumble</value>
+  </data>
+  <data name="UI.GiveBodyRumbleAConsistentXboxStyleFeel_62f7" xml:space="preserve">
+    <value>Give body rumble a consistent Xbox-style feel instead of following each game's vibration detail.</value>
+  </data>
+  <data name="UI.BodyRumbleFeel_fbb9" xml:space="preserve">
+    <value>Body rumble feel:</value>
+  </data>
+  <data name="UI.DelayRumbleToMatchDelayedGameAudioLeave_75de" xml:space="preserve">
+    <value>Delay rumble to match delayed game audio. Leave at 0 for the quickest response.</value>
+  </data>
+  <data name="UI.GameRumbleDelay_5f96" xml:space="preserve">
+    <value>Game rumble delay:</value>
+  </data>
+  <data name="UI.ListenAndChatThroughYourSwitch2ProS_b857" xml:space="preserve">
+    <value>Listen and chat through your Switch 2 Pro's headphone jack.</value>
+  </data>
+  <data name="UI.1ConnectYourSwitch2ProToThePCByUSBThen_d5f9" xml:space="preserve">
+    <value>1. Connect your Switch 2 Pro to the PC by USB, then plug in headphones or a headset.</value>
+  </data>
+  <data name="UI.2InYourGameOrWindowsSoundSettingsChoose_ea3b" xml:space="preserve">
+    <value>2. In your game or Windows Sound settings, choose Headphones (Switch 2 Pro Controller) for output.</value>
+  </data>
+  <data name="UI.3ForVoiceChatPlugInAHeadsetWithA_25ec" xml:space="preserve">
+    <value>3. For voice chat, plug in a headset with a microphone and choose Microphone (Switch 2 Pro Controller) for input.</value>
+  </data>
+  <data name="UI.AudioGoesDirectlyThroughWindowsItWorks_ab06" xml:space="preserve">
+    <value>Audio goes directly through Windows. It works independently of your chosen virtual controller; no DS4Windows audio toggle is needed.</value>
+  </data>
+  <data name="UI.USBOnlyBluetoothHeadsetAudioIsNot_1b6c" xml:space="preserve">
+    <value>USB only. Bluetooth headset audio is not supported yet. A regular AUX cable carries sound out, but cannot test the headset microphone.</value>
+  </data>
+  <data name="UI.GiveButtonsASecondJob_f705" xml:space="preserve">
+    <value>Give buttons a second job</value>
+  </data>
+  <data name="UI.HoldOrToggleAButtonToAccessAnotherSetOf_460c" xml:space="preserve">
+    <value>Hold or toggle a button to access another set of actions.</value>
+  </data>
+  <data name="UI.ExampleKeepAButtonSUsualActionThenGiveIt_6cb9" xml:space="preserve">
+    <value>Example: keep a button’s usual action, then give it a different job while you hold another button.</value>
+  </data>
+  <data name="UI.1ChooseTheActionSetStandardIsUsedUnless_30d0" xml:space="preserve">
+    <value>1. Choose the action set. Standard is used unless stick aiming or motion steering is active.</value>
+  </data>
+  <data name="UI.ActionSetToEdit_de22" xml:space="preserve">
+    <value>Action set to edit:</value>
+  </data>
+  <data name="UI.2HoldOneOfTheseButtonsForSecondActions_dbd9" xml:space="preserve">
+    <value>2. Hold one of these buttons for second actions:</value>
+  </data>
+  <data name="UI.PressAButtonToSwitchActions_30f9" xml:space="preserve">
+    <value>Press a button to switch actions:</value>
+  </data>
+  <data name="UI.3ChooseAControlAndAssignItsSecondAction_f701" xml:space="preserve">
+    <value>3. Choose a control and assign its second action</value>
+  </data>
+  <data name="UI.TheShortcutOpensShiftModifierForYouForA_9151" xml:space="preserve">
+    <value>The shortcut opens Shift Modifier for you. For a new second action, Switch 2 Mode Shift is already selected. Existing shift triggers are kept.</value>
+  </data>
+  <data name="UI.EditSecondAction_8b90" xml:space="preserve">
+    <value>Edit second action…</value>
+  </data>
+  <data name="UI.OpenButtonMapping_860f" xml:space="preserve">
+    <value>Open Button Mapping</value>
+  </data>
+  <data name="UI.ChooseTheActionInTheWindowThenSaveThis_fe4f" xml:space="preserve">
+    <value>Choose the action in the window, then save this profile. A shift button is reserved for switching actions, so its normal game action is not sent.</value>
+  </data>
+  <data name="UI.AutomaticSecondActionsOptional_29ec" xml:space="preserve">
+    <value>Automatic second actions (optional)</value>
+  </data>
+  <data name="UI.WhenEnabledBelowAimingStartsInSecond_b076" xml:space="preserve">
+    <value>When enabled below, aiming starts in second actions. Your hold or toggle buttons switch back to normal actions instead. These options do not enable aiming.</value>
+  </data>
+  <data name="UI.AutomaticallyStartInSecondActionsWhile_1396" xml:space="preserve">
+    <value>Automatically start in second actions while:</value>
+  </data>
+  <data name="UI.MouseAimingIsActive_bb18" xml:space="preserve">
+    <value>Mouse aiming is active</value>
+  </data>
+  <data name="UI.StickAimingIsActive_34ba" xml:space="preserve">
+    <value>Stick aiming is active</value>
+  </data>
+  <data name="UI.MotionSteering_9491" xml:space="preserve">
+    <value>Motion steering</value>
+  </data>
+  <data name="UI.PointScrollOrTapWithAStick_80ae" xml:space="preserve">
+    <value>Point, scroll or tap with a stick</value>
+  </data>
+  <data name="UI.FineTuneSticksYouHaveAssignedToMouseOr_a510" xml:space="preserve">
+    <value>Fine-tune sticks you have assigned to mouse or button actions.</value>
+  </data>
+  <data name="UI.StickScrolling_6952" xml:space="preserve">
+    <value>Stick scrolling</value>
+  </data>
+  <data name="UI.AssignScrollActionsInButtonMappingFirst_b2b1" xml:space="preserve">
+    <value>Assign scroll actions in Button Mapping first. Tap scrolls once; Hold keeps scrolling.</value>
+  </data>
+  <data name="UI.LeftStick_a5de" xml:space="preserve">
+    <value>Left stick:</value>
+  </data>
+  <data name="UI.Hold_3bd3" xml:space="preserve">
+    <value>Hold</value>
+  </data>
+  <data name="UI.Tap_6aeb" xml:space="preserve">
+    <value>Tap</value>
+  </data>
+  <data name="UI.RightStick_9efd" xml:space="preserve">
+    <value>Right stick:</value>
+  </data>
+  <data name="UI.StickButtonActions_43ae" xml:space="preserve">
+    <value>Stick button actions</value>
+  </data>
+  <data name="UI.HoldKeepsAnActionPressedTapTriggersIt_a588" xml:space="preserve">
+    <value>Hold keeps an action pressed. Tap triggers it once each time you move the stick into that direction.</value>
+  </data>
+  <data name="UI.LeftStick_6b67" xml:space="preserve">
+    <value>Left stick</value>
+  </data>
+  <data name="UI.RightStick_946e" xml:space="preserve">
+    <value>Right stick</value>
+  </data>
+  <data name="UI.StickMouseSpeed_87f5" xml:space="preserve">
+    <value>Stick mouse speed</value>
+  </data>
+  <data name="UI.AdjustSpeedForSticksMappedToMouse_738f" xml:space="preserve">
+    <value>Adjust speed for sticks mapped to mouse movement. 5 is the normal speed; 0 stops movement.</value>
+  </data>
+  <data name="UI.LayoutBattery_6b64" xml:space="preserve">
+    <value>Layout &amp; battery</value>
+  </data>
+  <data name="UI.MatchYourButtonLabelsHoldASingleJoyCon_12cd" xml:space="preserve">
+    <value>Match your button labels, hold a single Joy-Con sideways, or save battery.</value>
+  </data>
+  <data name="UI.XboxFollowsButtonPositionsNintendo_450a" xml:space="preserve">
+    <value>Xbox follows button positions. Nintendo follows the printed A, B, X and Y labels.</value>
+  </data>
+  <data name="UI.FaceButtonLayout_7979" xml:space="preserve">
+    <value>Face-button layout:</value>
+  </data>
+  <data name="UI.Xbox_288e" xml:space="preserve">
+    <value>Xbox</value>
+  </data>
+  <data name="UI.Nintendo_0cac" xml:space="preserve">
+    <value>Nintendo</value>
+  </data>
+  <data name="UI.JoyConHoldingStyle_1a9a" xml:space="preserve">
+    <value>Joy-Con holding style:</value>
+  </data>
+  <data name="UI.ChooseTheStartingOrientationAChoiceMade_46e9" xml:space="preserve">
+    <value>Choose the starting orientation. A choice made on the Controllers tab takes priority for that Joy-Con.</value>
+  </data>
+  <data name="UI.Upright_ba85" xml:space="preserve">
+    <value>Upright</value>
+  </data>
+  <data name="UI.Sideways_d8d3" xml:space="preserve">
+    <value>Sideways</value>
+  </data>
+  <data name="UI.AutomaticBluetoothDisconnect_ae0a" xml:space="preserve">
+    <value>Automatic Bluetooth disconnect</value>
+  </data>
+  <data name="UI.DisconnectAfterInactivityToSaveBatteryOr_e74f" xml:space="preserve">
+    <value>Disconnect after inactivity to save battery, or after a set time even while playing.</value>
+  </data>
+  <data name="UI.WhenIdle_cf34" xml:space="preserve">
+    <value>When idle</value>
+  </data>
+  <data name="UI.AfterASetTime_1ce1" xml:space="preserve">
+    <value>After a set time</value>
+  </data>
+  <data name="UI.DisconnectAfter_03aa" xml:space="preserve">
+    <value>Disconnect after:</value>
+  </data>
+  <data name="UI.Day_a262" xml:space="preserve">
+    <value>day</value>
+  </data>
+  <data name="UI.Hour_52ab" xml:space="preserve">
+    <value>hour</value>
+  </data>
+  <data name="UI.Minute_0498" xml:space="preserve">
+    <value>minute</value>
+  </data>
+  <data name="UI.SetTheDurationToZeroToDisableTheTimer_93b2" xml:space="preserve">
+    <value>Set the duration to zero to disable the timer. Until changed here, existing profiles keep their Idle Disconnect setting.</value>
+  </data>
+  <data name="UI.VibrateWhenConnected_89c7" xml:space="preserve">
+    <value>Vibrate when connected</value>
+  </data>
+  <data name="UI.PlayAShortVibrationWhenTheControllerIs_f26b" xml:space="preserve">
+    <value>Play a short vibration when the controller is ready.</value>
+  </data>
+  <data name="UI.CorrectDriftStickRange_c559" xml:space="preserve">
+    <value>Correct drift &amp; stick range</value>
+  </data>
+  <data name="UI.UseGuidedCalibrationIfAStickFeelsOffOr_94ed" xml:space="preserve">
+    <value>Use guided calibration if a stick feels off or the aim drifts.</value>
+  </data>
+  <data name="UI.StickCalibration_604a" xml:space="preserve">
+    <value>Stick calibration</value>
+  </data>
+  <data name="UI.FollowTheGuidedStepsToCorrectStick_dd3a" xml:space="preserve">
+    <value>Follow the guided steps to correct stick centers and range. Factory settings stay unchanged.</value>
+  </data>
+  <data name="UI.CalibrateSticks_6050" xml:space="preserve">
+    <value>Calibrate sticks…</value>
+  </data>
+  <data name="UI.PlaceTheControllerOnAStableSurfaceAnd_268c" xml:space="preserve">
+    <value>Place the controller on a stable surface and leave it still for at least five seconds after starting.</value>
+  </data>
+  <data name="UI.RestartGyroCalibration_d2fb" xml:space="preserve">
+    <value>Restart gyro calibration</value>
+  </data>
+  <data name="UI.CorrectGyroDriftKeepTheControllerStill_a61b" xml:space="preserve">
+    <value>Correct gyro drift. Keep the controller still for at least five seconds.</value>
+  </data>
+  <data name="UI.SlowlyRotateTheControllerInAFigureEight_f42b" xml:space="preserve">
+    <value>Slowly rotate the controller in a figure-eight. Game input pauses during calibration.</value>
+  </data>
+  <data name="UI.CalibrateDriftCorrection_5f87" xml:space="preserve">
+    <value>Calibrate drift correction</value>
+  </data>
+  <data name="UI.Cancel_77df" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="UI.UseThisIfSidewaysDriftCorrectionFeels_efa4" xml:space="preserve">
+    <value>Use this if sideways drift correction feels inaccurate.</value>
+  </data>
+  <data name="UI.OutputDeviceRumbleAudioLatency_aaf7" xml:space="preserve">
+    <value>Output device, rumble, audio, latency, compatibility, and custom hooks</value>
+  </data>
+  <data name="UI.NintendoFaceLayout_5c38" xml:space="preserve">
+    <value>Nintendo face layout</value>
+  </data>
+  <data name="UI.PlusMinusHomeCaptureLRZLZR_4ed1" xml:space="preserve">
+    <value>Plus, Minus, Home, Capture, L/R, ZL/ZR</value>
+  </data>
+  <data name="UI.Debouncing_00e5" xml:space="preserve">
+    <value>Debouncing</value>
+  </data>
+  <data name="UI.TranslateXboxImpulseTriggerVibration_0751" xml:space="preserve">
+    <value>Translate Xbox impulse-trigger vibration</value>
+  </data>
+  <data name="UI.FeelXboxTriggerVibrationsThroughYour_3106" xml:space="preserve">
+    <value>Feel Xbox trigger vibrations through your controller's triggers or rumble motors. Works independently of Trigger Lab.</value>
+  </data>
+  <data name="UI.SendImpulseVibrationToAdaptiveTriggers_b77c" xml:space="preserve">
+    <value>Send impulse vibration to adaptive triggers</value>
+  </data>
+  <data name="UI.DualSenseAndEdgeUseAdaptiveTriggersFor_bcaa" xml:space="preserve">
+    <value>DualSense and Edge: use adaptive triggers for Xbox impulse vibration. Turn off to use body rumble. Requires impulse translation above.</value>
+  </data>
+  <data name="UI.PlayStationControllerFeatures_1b37" xml:space="preserve">
+    <value>PlayStation controller features</value>
+  </data>
+  <data name="UI.DualSenseHaptics_d9f5" xml:space="preserve">
+    <value>DualSense haptics</value>
+  </data>
+  <data name="UI.MutesTheBuiltInSpeakerWhileContinuingThe_5e73" xml:space="preserve">
+    <value>Mutes the built-in speaker while continuing the same stream through a headset connected to the controller's AUX port.</value>
+  </data>
+  <data name="UI.MuteControllerSpeakerWithMuteButton_1654" xml:space="preserve">
+    <value>Mute controller speaker with mute button</value>
+  </data>
+  <data name="UI.WhenMuteButtonMutesInputOutputIsEnabledA_9481" xml:space="preserve">
+    <value>When Mute Button Mutes Input/Output is enabled, a lit mute LED turns off controller-speaker output. The setting has no effect while the master toggle is off.</value>
+  </data>
+  <data name="UI.AudioSource_08e6" xml:space="preserve">
+    <value>Audio source:</value>
+  </data>
+  <data name="UI.ForGameAudioSelectTheVirtualWireless_4a86" xml:space="preserve">
+    <value>For game audio, select the virtual Wireless Controller endpoint created by a VIIPER PlayStation output. The first stereo pair is mirrored to the physical controller speaker.</value>
+  </data>
+  <data name="UI.AudioHapticsIsCurrentlySupplyingThe_0209" xml:space="preserve">
+    <value>Audio Haptics is currently supplying the selected app to this controller. Choose another Audio source here to release that override.</value>
+  </data>
+  <data name="UI.USBDualSenseSpeaker_a624" xml:space="preserve">
+    <value>USB DualSense speaker:</value>
+  </data>
+  <data name="UI.OnlyUsedForAPhysicalUSBDualSense_4500" xml:space="preserve">
+    <value>Only used for a physical USB DualSense. Bluetooth controllers stream audio directly to the controller.</value>
+  </data>
+  <data name="UI.SpeakerVolume_7a2f" xml:space="preserve">
+    <value>Speaker volume:</value>
+  </data>
+  <data name="UI.DynamicRange_afec" xml:space="preserve">
+    <value>Dynamic range:</value>
+  </data>
+  <data name="UI.BluetoothSpeakerProcessingBalancedRaises_7568" xml:space="preserve">
+    <value>Bluetooth speaker processing. Balanced raises quieter details and restrains loud effects. Strong narrows the range further. Processing is applied before native encoding (Opus on DualSense, SBC on DualShock 4) without look-ahead latency.</value>
+  </data>
+  <data name="UI.BassBodyBoost_03ac" xml:space="preserve">
+    <value>Bass/body boost:</value>
+  </data>
+  <data name="UI.AddsUpTo6DBAround200HzWhileFiltering_a657" xml:space="preserve">
+    <value>Adds up to 6 dB around 200 Hz while filtering unusable sub-bass. Applies only to the Bluetooth controller speaker stream.</value>
+  </data>
+  <data name="UI.MuteControllerMicrophoneWithMuteButton_393a" xml:space="preserve">
+    <value>Mute controller microphone with mute button</value>
+  </data>
+  <data name="UI.WhenMuteButtonMutesInputOutputIsEnabledA_0ab9" xml:space="preserve">
+    <value>When Mute Button Mutes Input/Output is enabled, a lit mute LED turns off controller-microphone input. The setting has no effect while the master toggle is off.</value>
+  </data>
+  <data name="UI.MicrophoneLevel_ab99" xml:space="preserve">
+    <value>Microphone level:</value>
+  </data>
+  <data name="UI.AdjustsThePhysicalMicrophoneLevelAndThe_a455" xml:space="preserve">
+    <value>Adjusts the physical microphone level and the safely trimmed signal exposed to Windows.</value>
+  </data>
+  <data name="UI.NoiseSuppression_0370" xml:space="preserve">
+    <value>Noise suppression:</value>
+  </data>
+  <data name="UI.BalancedAppliesRNNoiseSpeechCleanup_8044" xml:space="preserve">
+    <value>Balanced applies RNNoise speech cleanup. Strong also reduces low-level residual noise. Off retains only gain, high-pass, and clipping protection.</value>
+  </data>
+  <data name="UI.AdvancedAudio_decb" xml:space="preserve">
+    <value>Advanced audio</value>
+  </data>
+  <data name="UI.HeadsetAUXVolume_777a" xml:space="preserve">
+    <value>Headset / AUX volume:</value>
+  </data>
+  <data name="UI.ControlsTheHeadsetJackIndependentlyFrom_5f0d" xml:space="preserve">
+    <value>Controls the headset jack independently from the controller speaker. DualShock 4 maps the full slider range to Sony's documented 0-80 headset gain.</value>
+  </data>
+  <data name="UI.USBLegacyMicrophoneRoutingCapturesThe_be4b" xml:space="preserve">
+    <value>USB/legacy microphone routing captures the physical Windows controller-mic endpoint and sends it to a virtual audio render device such as VB-CABLE Input. Bluetooth VIIPER microphone routing does not need these endpoints.</value>
+  </data>
+  <data name="UI.ControllerMic_1faf" xml:space="preserve">
+    <value>Controller mic:</value>
+  </data>
+  <data name="UI.VirtualOutput_db07" xml:space="preserve">
+    <value>Virtual output:</value>
+  </data>
+  <data name="UI.DualSenseMuteButton_8ae1" xml:space="preserve">
+    <value>DualSense mute button</value>
+  </data>
+  <data name="UI.MuteButtonMutesInputOutput_0f92" xml:space="preserve">
+    <value>Mute Button Mutes Input/Output</value>
+  </data>
+  <data name="UI.UsesTheControllerMuteButtonAsAMasterFor_17c8" xml:space="preserve">
+    <value>Uses the controller mute button as a master for the speaker and microphone targets selected above. The mute LED is on while those targets are muted and off while they are live.</value>
+  </data>
+  <data name="UI.EnableMuteButtonLight_0e01" xml:space="preserve">
+    <value>Enable mute button light</value>
+  </data>
+  <data name="UI.MirrorsThePhysicalDualSenseMuteButton_6f57" xml:space="preserve">
+    <value>Mirrors the physical DualSense mute button state to the controller mute LED while this profile is active. This only controls the light, not Windows microphone routing.</value>
+  </data>
+  <data name="UI.MuteButtonSwitchesProfiles_4e2d" xml:space="preserve">
+    <value>Mute button switches profiles</value>
+  </data>
+  <data name="UI.SwitchesBetweenTheSelectedProfilesWhen_d91f" xml:space="preserve">
+    <value>Switches between the selected profiles when mute changes. Enabling Mute Button Mutes Input/Output turns this option off and greys it out without erasing the saved profile choices.</value>
+  </data>
+  <data name="UI.MuteOnProfile_1496" xml:space="preserve">
+    <value>Mute on profile:</value>
+  </data>
+  <data name="UI.OptionalSwitchToThisProfileWhenThe_7e4d" xml:space="preserve">
+    <value>Optional. Switch to this profile when the physical DualSense mute button toggles on.</value>
+  </data>
+  <data name="UI.LeaveBlankToAvoidChangingProfilesWhen_5fb6" xml:space="preserve">
+    <value>Leave blank to avoid changing profiles when mute turns on.</value>
+  </data>
+  <data name="UI.MuteOffProfile_f9a8" xml:space="preserve">
+    <value>Mute off profile:</value>
+  </data>
+  <data name="UI.OptionalSwitchToThisProfileWhenThe_fa74" xml:space="preserve">
+    <value>Optional. Switch to this profile when the physical DualSense mute button toggles off.</value>
+  </data>
+  <data name="UI.LeaveBlankToAvoidChangingProfilesWhen_0f94" xml:space="preserve">
+    <value>Leave blank to avoid changing profiles when mute turns off.</value>
+  </data>
+  <data name="UI.ForReadout_6972" xml:space="preserve">
+    <value>for readout</value>
+  </data>
+  <data name="UI.GameBar_2c2d" xml:space="preserve">
+    <value>Game Bar</value>
+  </data>
+  <data name="UI.EnableGameBarControllerCompatibility_37e7" xml:space="preserve">
+    <value>Enable Game Bar controller compatibility</value>
+  </data>
+  <data name="UI.WhileXboxGameBarIsVisibleTemporarily_0559" xml:space="preserve">
+    <value>While Xbox Game Bar is visible, temporarily route this profile's mapped input through an Xbox-compatible controller. The selected profile and native DualSense output stay configured.</value>
+  </data>
+  <data name="UI.KeepsThisProfileAndItsNativeOutputActive_e65f" xml:space="preserve">
+    <value>Keeps this profile and its native output active. Only mapped input is temporarily sent through an Xbox-compatible companion while Game Bar is open; audio, haptics, lighting, and microphone routing stay untouched.</value>
+  </data>
+  <data name="UI.Mins_2277" xml:space="preserve">
+    <value>mins</value>
+  </data>
+  <data name="UI.Max1Ms_38d4" xml:space="preserve">
+    <value>Max (1 ms)</value>
+  </data>
+  <data name="UI.1000Hz1Ms_18c3" xml:space="preserve">
+    <value>1000 Hz (1 ms)</value>
+  </data>
+  <data name="UI.500Hz2Ms_ea71" xml:space="preserve">
+    <value>500 Hz (2 ms)</value>
+  </data>
+  <data name="UI.333Hz3Ms_c453" xml:space="preserve">
+    <value>333 Hz (3 ms)</value>
+  </data>
+  <data name="UI.250Hz4Ms_6daf" xml:space="preserve">
+    <value>250 Hz (4 ms)</value>
+  </data>
+  <data name="UI.200Hz5Ms_aeab" xml:space="preserve">
+    <value>200 Hz (5 ms)</value>
+  </data>
+  <data name="UI.166Hz6Ms_f7c6" xml:space="preserve">
+    <value>166 Hz (6 ms)</value>
+  </data>
+  <data name="UI.142Hz7Ms_93bc" xml:space="preserve">
+    <value>142 Hz (7 ms)</value>
+  </data>
+  <data name="UI.125Hz8Ms_3b47" xml:space="preserve">
+    <value>125 Hz (8 ms)</value>
+  </data>
+  <data name="UI.111Hz9Ms_6647" xml:space="preserve">
+    <value>111 Hz (9 ms)</value>
+  </data>
+  <data name="UI.100Hz10Ms_06da" xml:space="preserve">
+    <value>100 Hz (10 ms)</value>
+  </data>
+  <data name="UI.90Hz11Ms_fa55" xml:space="preserve">
+    <value>90 Hz (11 ms)</value>
+  </data>
+  <data name="UI.83Hz12Ms_3458" xml:space="preserve">
+    <value>83 Hz (12 ms)</value>
+  </data>
+  <data name="UI.76Hz13Ms_b442" xml:space="preserve">
+    <value>76 Hz (13 ms)</value>
+  </data>
+  <data name="UI.71Hz14Ms_2008" xml:space="preserve">
+    <value>71 Hz (14 ms)</value>
+  </data>
+  <data name="UI.66Hz15Ms_3e6b" xml:space="preserve">
+    <value>66 Hz (15 ms)</value>
+  </data>
+  <data name="UI.62Hz16Ms_3fcf" xml:space="preserve">
+    <value>62 Hz (16 ms)</value>
+  </data>
+  <data name="UI.CyclePrograms_8c82" xml:space="preserve">
+    <value>Cycle Programs</value>
+  </data>
+  <data name="UI.FromFile_463c" xml:space="preserve">
+    <value>From File...</value>
+  </data>
+  <data name="UI.Name_71dd" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="UI.CheckTheButtonsThatStartThisAction_aa58" xml:space="preserve">
+    <value>Check the buttons that start this action. Multiple buttons must be held together.</value>
+  </data>
+  <data name="UI.CheckTheButtonsThatEndThisActionOrReturn_4cb2" xml:space="preserve">
+    <value>Check the buttons that end this action or return to the previous profile.</value>
+  </data>
+  <data name="UI.Macro_660b" xml:space="preserve">
+    <value>Macro</value>
+  </data>
+  <data name="UI.LaunchProgram_104f" xml:space="preserve">
+    <value>Launch Program</value>
+  </data>
+  <data name="UI.Secs_6078" xml:space="preserve">
+    <value>secs</value>
+  </data>
+  <data name="UI.Arguments_cbb9" xml:space="preserve">
+    <value>Arguments</value>
+  </data>
+  <data name="UI.LoadProfile_5288" xml:space="preserve">
+    <value>Load Profile</value>
+  </data>
+  <data name="UI.PressKey_a24a" xml:space="preserve">
+    <value>Press Key</value>
+  </data>
+  <data name="UI.CheckBattery_699b" xml:space="preserve">
+    <value>Check Battery</value>
+  </data>
+  <data name="UI.SixaxisWheel_1fe8" xml:space="preserve">
+    <value>Sixaxis Wheel</value>
+  </data>
+  <data name="UI.Save_efc0" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="UI.TickTheProfilesTheTwoFingerTouchpadSwipe_4a22" xml:space="preserve">
+    <value>Tick the profiles the two-finger touchpad swipe is allowed to switch between. If nothing is ticked, the swipe cycles through every profile (default behaviour).</value>
+  </data>
+  <data name="UI.SelectAll_86a5" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="UI.ClearAll_3a88" xml:space="preserve">
+    <value>Clear All</value>
+  </data>
+  <data name="UI.Switch2StickCalibration_9a8d" xml:space="preserve">
+    <value>Switch 2 stick calibration</value>
+  </data>
+  <data name="UI.CalibrateYourSticks_6523" xml:space="preserve">
+    <value>Calibrate your sticks</value>
+  </data>
+  <data name="UI.ClosingCancelsCaptureAndLiveActivationA_c245" xml:space="preserve">
+    <value>Closing cancels capture and live activation. A save already writing to disk may still finish; closing does not undo that write.</value>
+  </data>
+  <data name="UI.Close_b66d" xml:space="preserve">
+    <value>_Close</value>
+  </data>
+  <data name="UI.StartCalibration_d1a8" xml:space="preserve">
+    <value>_Start calibration</value>
+  </data>
+  <data name="UI.SaVeCalibration_c579" xml:space="preserve">
+    <value>Sa_ve calibration</value>
+  </data>
+  <data name="UI.CancelCapture_1e2c" xml:space="preserve">
+    <value>_Cancel capture</value>
+  </data>
+  <data name="UI.CalibrationIsSavedOnThisPCForThis_e3e1" xml:space="preserve">
+    <value>Calibration is saved on this PC for this physical stick, not in a profile or the controller's memory. USB and Bluetooth records may be separate. Mapped controller input is released while calibration is active.</value>
+  </data>
+  <data name="UI.ResetThisStickSPCCalibration_fd57" xml:space="preserve">
+    <value>_Reset this stick's PC calibration…</value>
+  </data>
+  <data name="UI.ButtonActivationMode_7c05" xml:space="preserve">
+    <value>Button Activation Mode</value>
+  </data>
+  <data name="UI.EffectDesign_32f5" xml:space="preserve">
+    <value>Effect design</value>
+  </data>
+  <data name="UI.Linked_a089" xml:space="preserve">
+    <value>Linked</value>
+  </data>
+  <data name="UI.UseOneSharedEffectDesignForL2AndR2_b5bf" xml:space="preserve">
+    <value>Use one shared effect design for L2 and R2. Presets, modes, and sliders mirror between both sides; each trigger's Active switch remains independent.</value>
+  </data>
+  <data name="UI.Split_fc82" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="UI.ConfigureSeparateEffectDesignsForL2AndR2_e8d5" xml:space="preserve">
+    <value>Configure separate effect designs for L2 and R2. Returning to Split restores your last independent settings, including which trigger was active.</value>
+  </data>
+  <data name="UI.ActiveLabEffectsOverrideIncomingGame_d63d" xml:space="preserve">
+    <value>Active lab effects override incoming game adaptive-trigger output.</value>
+  </data>
+  <data name="UI.RequiredVirtualControllerBackend_3152" xml:space="preserve">
+    <value>Required virtual-controller backend. DS4Windows requests administrator access and installs VIIPER plus usbip-win2 for you.</value>
+  </data>
+  <data name="UI.Finished_355b" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="UI.SelectAController_c001" xml:space="preserve">
+    <value>Select a controller</value>
+  </data>
+  <data name="UI.NoSource_c002" xml:space="preserve">
+    <value>No source</value>
+  </data>
+  <data name="UI.Off_c003" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="UI.SavedToProfile_c004" xml:space="preserve">
+    <value>Saved to profile</value>
+  </data>
+  <data name="UI.SelectProgram_c005" xml:space="preserve">
+    <value>Select Program</value>
+  </data>
+  <data name="UI.SelectExportFile_c006" xml:space="preserve">
+    <value>Select Export File</value>
+  </data>
+  <data name="UI.UnlinkingKeepingBothJoyCons_c007" xml:space="preserve">
+    <value>Unlinking — keeping both Joy-Cons connected…</value>
+  </data>
+  <data name="UI.JoiningTheSelectedPair_c008" xml:space="preserve">
+    <value>Joining the selected pair…</value>
+  </data>
+  <data name="UI.SelectProfileToImportFile_c009" xml:space="preserve">
+    <value>Select Profile to Import File</value>
+  </data>
+  <data name="UI.SelectProfileToExportFile_c010" xml:space="preserve">
+    <value>Select Profile to Export File</value>
+  </data>
+  <data name="UI.Live_c011" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="UI.ClickTheLightbarForColorPicker_c012" xml:space="preserve">
+    <value>Click the lightbar for color picker</value>
+  </data>
+  <data name="UI.Record_c013" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="UI.Stop_c014" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="UI.ChangeLightbarColor_c015" xml:space="preserve">
+    <value>Change Lightbar Color</value>
+  </data>
+  <data name="UI.AddRumble_c016" xml:space="preserve">
+    <value>Add Rumble</value>
+  </data>
+  <data name="UI.ResetLightbarColor_c017" xml:space="preserve">
+    <value>Reset Lightbar Color</value>
+  </data>
+  <data name="UI.StopRumble_c018" xml:space="preserve">
+    <value>Stop Rumble</value>
+  </data>
+  <data name="UI.SelectPresetFile_c019" xml:space="preserve">
+    <value>Select Preset File</value>
+  </data>
+  <data name="UI.SetUnloadTrigger_c020" xml:space="preserve">
+    <value>Set Unload Trigger</value>
+  </data>
+  <data name="UI.SetRegularTrigger_c021" xml:space="preserve">
+    <value>Set Regular Trigger</value>
+  </data>
+  <data name="UI.SelectAControllerOrProfileToOpenTrigger_c022" xml:space="preserve">
+    <value>Select a controller or profile to open Trigger Lab.</value>
+  </data>
+  <data name="UI.SelectAControllerOrProfile_c023" xml:space="preserve">
+    <value>Select a controller or profile</value>
+  </data>
+  <data name="UI.VIIPERIsReady_c024" xml:space="preserve">
+    <value>VIIPER is ready</value>
+  </data>
+  <data name="UI.SourceCaps_c030" xml:space="preserve">
+    <value>SOURCE</value>
+  </data>
+  <data name="UI.ModeCaps_c031" xml:space="preserve">
+    <value>MODE</value>
+  </data>
+  <data name="UI.DeviceCaps_c032" xml:space="preserve">
+    <value>DEVICE</value>
+  </data>
+  <data name="UI.PressedCaps_c033" xml:space="preserve">
+    <value>PRESSED</value>
+  </data>
+  <data name="UI.ListOnlyCaps_c034" xml:space="preserve">
+    <value>LIST ONLY</value>
+  </data>
+  <data name="UI.ProtectedCaps_c035" xml:space="preserve">
+    <value>PROTECTED</value>
+  </data>
+  <data name="UI.PhysicalStickCaps_c036" xml:space="preserve">
+    <value>PHYSICAL STICK</value>
+  </data>
+  <data name="UI.LabOverrideCaps_c037" xml:space="preserve">
+    <value>LAB OVERRIDE</value>
+  </data>
+  <data name="UI.CouldNotFinishUnlinking_c040" xml:space="preserve">
+    <value>Could not finish unlinking: {0}</value>
+  </data>
+  <data name="UI.RecordBefore_c041" xml:space="preserve">
+    <value>Record Before {0}</value>
+  </data>
+  <data name="UI.VerifyingBundled_c042" xml:space="preserve">
+    <value>Verifying bundled {0}…</value>
+  </data>
+  <data name="UI.InstallingComponent_c043" xml:space="preserve">
+    <value>Installing {0}…</value>
+  </data>
+  <data name="UI.TLActiveOverride_c105" xml:space="preserve">
+    <value>Active lab effects override incoming game adaptive-trigger output.</value>
+  </data>
+  <data name="UI.TLActive_c064" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="UI.TLAddFullDesc_c052" xml:space="preserve">
+    <value>Keep the regular trigger action active and also run the full-pull action at the end of travel.</value>
+  </data>
+  <data name="UI.TLAddFull_c051" xml:space="preserve">
+    <value>Add at full pull</value>
+  </data>
+  <data name="UI.TLArmedSaved_c101" xml:space="preserve">
+    <value>Armed effects are saved per trigger and do not override the game while paused.</value>
+  </data>
+  <data name="UI.TLArmed_c065" xml:space="preserve">
+    <value>Armed</value>
+  </data>
+  <data name="UI.TLAssigned_c084" xml:space="preserve">
+    <value>Assigned action</value>
+  </data>
+  <data name="UI.TLBehavior_c088" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="UI.TLBoth_c106" xml:space="preserve">
+    <value>L2 and R2</value>
+  </data>
+  <data name="UI.TLCancel_c097" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="UI.TLChangeFor_c087" xml:space="preserve">
+    <value>Change {0} full-pull action</value>
+  </data>
+  <data name="UI.TLChange_c086" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="UI.TLChoiceSaved_c092" xml:space="preserve">
+    <value>This {0} choice is saved, but Trigger Lab is globally paused.</value>
+  </data>
+  <data name="UI.TLChooseWhat_c093" xml:space="preserve">
+    <value>Choose what happens when {0} reaches full travel.</value>
+  </data>
+  <data name="UI.TLCustomN_c095" xml:space="preserve">
+    <value>Custom Trigger {0}</value>
+  </data>
+  <data name="UI.TLDelay_c089" xml:space="preserve">
+    <value>Delay</value>
+  </data>
+  <data name="UI.TLDeleteQ_c096" xml:space="preserve">
+    <value>Delete {0}?</value>
+  </data>
+  <data name="UI.TLDelete_c068" xml:space="preserve">
+    <value>Delete trigger profile</value>
+  </data>
+  <data name="UI.TLEnableFor_c091" xml:space="preserve">
+    <value>Enable or disable this effect for {0} only.</value>
+  </data>
+  <data name="UI.TLEnabled_c104" xml:space="preserve">
+    <value>Trigger Lab is enabled. Arm L2 or R2 to persist an effect in this profile.</value>
+  </data>
+  <data name="UI.TLFeedback_c069" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="UI.TLForce_c074" xml:space="preserve">
+    <value>Force</value>
+  </data>
+  <data name="UI.TLFullPullAction_c082" xml:space="preserve">
+    <value>Full-pull action</value>
+  </data>
+  <data name="UI.TLGameRumble_c077" xml:space="preserve">
+    <value>Game rumble vibration</value>
+  </data>
+  <data name="UI.TLHairTriggerDesc_c056" xml:space="preserve">
+    <value>Run both actions at full pull, then release both as soon as the trigger backs away from the end stop.</value>
+  </data>
+  <data name="UI.TLHairTrigger_c055" xml:space="preserve">
+    <value>Hair trigger</value>
+  </data>
+  <data name="UI.TLHipFireDesc_c058" xml:space="preserve">
+    <value>Wait for the chosen delay, then run the regular or full-pull action based on how far the trigger was pressed.</value>
+  </data>
+  <data name="UI.TLHipFireExDesc_c060" xml:space="preserve">
+    <value>Wait for the chosen delay and run only one action: regular pull or full pull.</value>
+  </data>
+  <data name="UI.TLHipFireEx_c059" xml:space="preserve">
+    <value>Hip fire (exclusive)</value>
+  </data>
+  <data name="UI.TLHipFire_c057" xml:space="preserve">
+    <value>Hip fire</value>
+  </data>
+  <data name="UI.TLLeftTrigger_c061" xml:space="preserve">
+    <value>Left Trigger</value>
+  </data>
+  <data name="UI.TLMadeWith_c102" xml:space="preserve">
+    <value>Made with Trigger Lab - {0} overrides incoming game trigger effects.</value>
+  </data>
+  <data name="UI.TLOffDesc_c050" xml:space="preserve">
+    <value>Only the regular trigger action runs.</value>
+  </data>
+  <data name="UI.TLPausedArmed_c099" xml:space="preserve">
+    <value>Trigger Lab is paused. Armed: {0}. It will resume when Enabled is turned on.</value>
+  </data>
+  <data name="UI.TLPausedChoose_c100" xml:space="preserve">
+    <value>Trigger Lab is paused. Choose an effect and arm L2 or R2, then turn Enabled on.</value>
+  </data>
+  <data name="UI.TLPreview_c075" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="UI.TLRename_c067" xml:space="preserve">
+    <value>Rename trigger profile</value>
+  </data>
+  <data name="UI.TLReplaceFullDesc_c054" xml:space="preserve">
+    <value>Release the regular trigger action and replace it with the full-pull action at the end of travel.</value>
+  </data>
+  <data name="UI.TLReplaceFull_c053" xml:space="preserve">
+    <value>Replace at full pull</value>
+  </data>
+  <data name="UI.TLReset_c076" xml:space="preserve">
+    <value>Reset {0}</value>
+  </data>
+  <data name="UI.TLRightTrigger_c062" xml:space="preserve">
+    <value>Right Trigger</value>
+  </data>
+  <data name="UI.TLRumbleStreaming_c103" xml:space="preserve">
+    <value>Game rumble is streaming to {0} as trigger vibration.</value>
+  </data>
+  <data name="UI.TLRumbleTip_c080" xml:space="preserve">
+    <value>Independently enable game-rumble vibration for {0}. This does not link the other trigger.</value>
+  </data>
+  <data name="UI.TLSaveNew_c066" xml:space="preserve">
+    <value>Save new trigger profile</value>
+  </data>
+  <data name="UI.TLSaveProfile_c094" xml:space="preserve">
+    <value>Save trigger profile</value>
+  </data>
+  <data name="UI.TLSave_c098" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="UI.TLSavedCustom_c090" xml:space="preserve">
+    <value>Saved custom effect.</value>
+  </data>
+  <data name="UI.TLShapeFeel_c063" xml:space="preserve">
+    <value>Shape the {0} trigger feel</value>
+  </data>
+  <data name="UI.TLStart_c072" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="UI.TLStreamLeft_c078" xml:space="preserve">
+    <value>Stream the game's heavy / left HID rumble motor to L2 as a low-latency vibration effect.</value>
+  </data>
+  <data name="UI.TLStreamRight_c079" xml:space="preserve">
+    <value>Stream the game's light / right HID rumble motor to R2 as a low-latency vibration effect.</value>
+  </data>
+  <data name="UI.TLStreamTo_c081" xml:space="preserve">
+    <value>Stream game rumble to {0}</value>
+  </data>
+  <data name="UI.TLUnassigned_c085" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="UI.TLVibration_c071" xml:space="preserve">
+    <value>Vibration</value>
+  </data>
+  <data name="UI.TLWall_c073" xml:space="preserve">
+    <value>Wall</value>
+  </data>
+  <data name="UI.TLWeapon_c070" xml:space="preserve">
+    <value>Weapon</value>
+  </data>
+  <data name="UI.TLWhenPressed_c083" xml:space="preserve">
+    <value>When {0} is pressed completely, run the action below using the selected behavior.</value>
+  </data>
+  <data name="UI.TLEndOfTravelCaps_c107" xml:space="preserve">
+    <value>END OF TRAVEL</value>
+  </data>
+  <data name="UI.AboutSource_c110" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="UI.AboutContributors_c111" xml:space="preserve">
+    <value>Contributors</value>
+  </data>
+  <data name="UI.AboutStarter_c112" xml:space="preserve">
+    <value>(Starter of DS4Tool)</value>
+  </data>
+  <data name="UI.AboutBranched_c113" xml:space="preserve">
+    <value>(Branched off of)</value>
+  </data>
+  <data name="UI.HotkeysHelp_c120" xml:space="preserve">
+    <value>Use HidHide to Prevent Double Input: Hides the physical controller from games while DS4Windows continues using it, preventing duplicate inputs
+Click left side of touchpad: Left Touch
+Click right side of touchpad: Right Touch
+Click touchpad with 2 fingers: Multitouch
+Click upper part of touchpad: Upper Touch
+PS + Options or hold PS for 10 secs: Disconnect Controller (Only on Bluetooth)
+Touch Touchpad + PS: Turn off touchpad movement (clicking still works)
+Pad click on lower right: Right click (Best used when right side is used as a mouse button)
+Two fingers up/down on touchpad*: Scroll Up/Down
+Tap then hold touchpad*: Left mouse drag
+2 finger touchpad swipe left or right: Cycle through profiles
+Shift Modifier: Hold an action to use another set of controls
+When mapping keyboard and mouse:
+Toggle: The key will remain in a "held down" state until pressed again
+Macro: Assign multiple keys to one input
+Scan Code: Keys are interpreted differently. May be needed for certain games
+*If enabled
+</value>
+  </data>
+  <data name="UI.BatteryFullNotice_5a16" xml:space="preserve">
+    <value>{0}: fully charged (100%). You can unplug it.</value>
+  </data>
+  <data name="UI.Tilt3DMotorsToggle_c130" xml:space="preserve">
+    <value>Show the vibration motors</value>
+  </data>
+</root>
