@@ -381,6 +381,12 @@ namespace DS4WinWPF
             // Windows display language.
             SetUICulture(DS4Windows.Global.UseLang);
 
+            // DS4Windows BR: first-run dialogs use the app colors too.
+            if (firstRun)
+            {
+                ChangeTheme(DS4Windows.Global.UseCurrentTheme, false);
+            }
+
             // Could not find unique profile location; does not exist or multiple places.
             // Advise user to specify where DS4Windows should save its configuation files
             // and profiles
@@ -443,6 +449,13 @@ namespace DS4WinWPF
 
             // Apply the saved language before any further startup dialogs.
             SetUICulture(DS4Windows.Global.UseLang);
+
+            // DS4Windows BR: load the theme before the first-launch window so
+            // it uses the app colors instead of the plain default look.
+            if (firstRun)
+            {
+                ChangeTheme(DS4Windows.Global.UseCurrentTheme, false);
+            }
 
             // Ask user which devices the mapper should attempt to open when detected.
             // Currently only support DS4 by default to avoid extra complications from

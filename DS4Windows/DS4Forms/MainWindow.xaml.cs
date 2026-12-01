@@ -1952,10 +1952,12 @@ Suspend support not enabled.", true);
             logAutoScroller?.Dispose();
             DisposePowerLifecycle();
             CancelBoundedHotplugRecovery();
-            overviewProfileSaveTimer.Stop();
-            overviewStatusRefreshTimer.Stop();
-            hotkeysTimer.Stop();
-            autoProfilesTimer.Stop();
+            // Null-safe: after a failed startup the window closes before
+            // these timers exist.
+            overviewProfileSaveTimer?.Stop();
+            overviewStatusRefreshTimer?.Stop();
+            hotkeysTimer?.Stop();
+            autoProfilesTimer?.Stop();
             //autoProfileHolder.Save();
             Util.UnregisterNotify(regHandle);
 

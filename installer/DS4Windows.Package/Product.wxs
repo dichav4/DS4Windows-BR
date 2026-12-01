@@ -14,6 +14,11 @@
 
     <Icon Id="DS4WindowsIcon" SourceFile="$(var.PublishRoot)\DS4Windows.exe" />
     <Property Id="ARPPRODUCTICON" Value="DS4WindowsIcon" />
+    <!-- "e": also replace files of the SAME version. A leftover file from a
+         manual copy (for example the .NET stub System.Management.dll, same
+         version number as the real one) would otherwise be kept and the app
+         would fail to start. -->
+    <Property Id="REINSTALLMODE" Value="emus" />
     <Property Id="ARPHELPLINK" Value="https://github.com/dichav4/DS4Windows-BR" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/dichav4/DS4Windows-BR" />
 
