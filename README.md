@@ -101,7 +101,7 @@ O DS4Windows BR lê o controle de verdade e "cria" um controle virtual que os jo
 
 > **Por que o instalador não deixa escolher a pasta?** O VIIPER e o DS4Windows são registrados para abrir junto com o Windows com permissão de administrador. Em `Program Files`, só o administrador consegue alterar esses arquivos, então nenhum outro programa consegue trocá-los por algo malicioso. Quer usar outro disco? Use o **zip portátil**.
 
-**Desinstalar:** em *Configurações → Aplicativos → Aplicativos instalados → DS4Windows BR → Desinstalar*. Remove o programa e o VIIPER, e mantém seus perfis, configurações e os drivers compartilhados (USB-IP e HidHide, que outros programas podem usar).
+**Desinstalar:** em *Configurações → Aplicativos → Aplicativos instalados → DS4Windows BR → Desinstalar*. Remove o programa e o VIIPER. Seus perfis e configurações ficam, a não ser que você marque **Apagar também meus perfis e configurações**. Os drivers compartilhados (USB-IP e HidHide, que outros programas podem usar) continuam instalados; se quiser tirar, cada um tem a própria entrada em *Aplicativos instalados*.
 
 ## Começando a jogar
 
