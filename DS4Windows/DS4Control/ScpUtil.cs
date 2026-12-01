@@ -134,7 +134,10 @@ namespace DS4Windows
         Colored,
         White,
         Black,
-        Battery
+        Battery,
+        // DS4Windows BR logo styles (appended to keep saved values valid).
+        Neon,
+        Monogram
     }
 
     public enum AppThemeChoice : uint
@@ -1155,7 +1158,18 @@ namespace DS4Windows
             [TrayIconChoice.Colored] = $"{Global.RESOURCES_PREFIX}/DS4W.ico",
             [TrayIconChoice.White] = $"{Global.RESOURCES_PREFIX}/DS4W - White.ico",
             [TrayIconChoice.Black] = $"{Global.RESOURCES_PREFIX}/DS4W - Black.ico",
-            [TrayIconChoice.Battery] = $"{RESOURCES_PREFIX}/DS4W.ico"
+            [TrayIconChoice.Battery] = $"{RESOURCES_PREFIX}/DS4W.ico",
+            [TrayIconChoice.Neon] = $"{RESOURCES_PREFIX}/DS4W - Neon.ico",
+            [TrayIconChoice.Monogram] = $"{RESOURCES_PREFIX}/DS4W - BR.ico"
+        };
+
+        // Logo for the window, taskbar and in-app badges. White/Black/Battery
+        // are tray-only looks, so the window keeps the default logo for them.
+        public static string AppLogoResource => UseIconChoice switch
+        {
+            TrayIconChoice.Neon => iconChoiceResources[TrayIconChoice.Neon],
+            TrayIconChoice.Monogram => iconChoiceResources[TrayIconChoice.Monogram],
+            _ => $"{RESOURCES_PREFIX}/DS4W.ico"
         };
 
         public static void SaveWhere(string path)

@@ -367,9 +367,9 @@ $wixExecutable = Resolve-WixExecutable $bundleProject
     -p:ExtrasRoot=$extrasRoot
 if ($LASTEXITCODE -ne 0) { throw "DS4Windows Burn bundle build failed." }
 
-$builtInstaller = Join-Path $repoRoot "installer\DS4Windows.Bundle\bin\x64\Release\DS4Windows_${DisplayVersion}_Setup_x64.exe"
+$builtInstaller = Join-Path $repoRoot "installer\DS4Windows.Bundle\bin\x64\Release\DS4Windows-BR-Setup-x64.exe"
 New-Item -ItemType Directory -Path $outputPath -Force | Out-Null
-$finalInstaller = Join-Path $outputPath "DS4Windows_${DisplayVersion}_Setup_x64.exe"
+$finalInstaller = Join-Path $outputPath "DS4Windows-BR-Setup-x64.exe"
 $finalManifest = Join-Path $outputPath "package-manifest.json"
 $publishId = [Guid]::NewGuid().ToString("N")
 $pendingInstaller = $finalInstaller + ".pending-" + $publishId

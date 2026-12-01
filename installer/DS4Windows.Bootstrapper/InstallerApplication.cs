@@ -129,7 +129,7 @@ namespace DS4Windows.Bootstrapper
                     Environment.SpecialFolder.ApplicationData), true);
         }
 
-        internal void Begin(LaunchAction action, bool desktopShortcut, bool hidHide, bool fakerInput)
+        internal void Begin(LaunchAction action, bool desktopShortcut, bool hidHide, bool fakerInput, bool removeUserData = false)
         {
             // The incoming Burn engine owns the transaction mutex for its
             // complete package chain, including related-bundle removal. An
@@ -154,6 +154,8 @@ namespace DS4Windows.Bootstrapper
                 engine.SetVariableNumeric("CreateDesktopShortcut", desktopShortcut ? 1 : 0);
                 engine.SetVariableNumeric("InstallHidHide", hidHide ? 1 : 0);
                 engine.SetVariableNumeric("InstallFakerInput", fakerInput ? 1 : 0);
+                engine.SetVariableNumeric("RemoveUserData",
+                    action == LaunchAction.Uninstall && removeUserData ? 1 : 0);
             });
         }
 

@@ -53,6 +53,7 @@ namespace DS4Windows.SetupActions
                 switch (action)
                 {
                     case "postuninstall":
+                        RemoveUserDataIfRequested(installRoot, args);
                         exitCode = PostUninstallCleanup(installRoot);
                         break;
                     case "preflight":
@@ -408,6 +409,58 @@ namespace DS4Windows.SetupActions
             // USB-IP, HidHide, and FakerInput are shared system drivers. They are
             // deliberately not removed with DS4Windows; each has its own ARP entry.
             return 0;
+        }
+
+        // DS4Windows BR: "also delete my profiles and settings" on uninstall.
+        // Only runs when the user ticked the box on a direct uninstall
+        // (RemoveUserData=1); upgrades never pass it. Deletes exactly two
+        // places: <user>\AppData\Roaming\DS4Windows and whatever is left in
+        // the validated install root (profiles saved next to the program).
+        // A failure here is logged and never blocks the uninstall itself.
+        private static void RemoveUserDataIfRequested(string installRoot, string[] args)
+        {
+            if (ReadArgument(args, "--remove-user-data")?.Trim() != "1")
+            {
+                return;
+            }
+
+            var roaming = ReadArgument(args, "--target-roaming-appdata")?.Trim();
+            if (!string.IsNullOrEmpty(roaming) && Path.IsPathRooted(roaming))
+            {
+                var full = Path.GetFullPath(roaming).TrimEnd('\\');
+                if (full.EndsWith(@"\AppData\Roaming", StringComparison.OrdinalIgnoreCase))
+                {
+                    DeleteUserDataTree(Path.Combine(full, "DS4Windows"));
+                }
+                else
+                {
+                    WriteFallbackLog("User data removal skipped: unexpected AppData path " + full);
+                }
+            }
+
+            DeleteUserDataTree(installRoot);
+        }
+
+        private static void DeleteUserDataTree(string root)
+        {
+            try
+            {
+                if (!Directory.Exists(root))
+                {
+                    return;
+                }
+                EnsureTreeHasNoReparsePoints(root);
+                foreach (var file in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories))
+                {
+                    File.SetAttributes(file, FileAttributes.Normal);
+                }
+                Directory.Delete(root, true);
+                WriteFallbackLog("Removed user data at the user's request: " + root);
+            }
+            catch (Exception ex)
+            {
+                WriteFallbackLog("Could not remove user data at " + root + ": " + ex.Message);
+            }
         }
 
         private static int PostUninstallCleanup(string installRoot)

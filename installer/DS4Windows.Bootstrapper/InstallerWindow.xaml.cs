@@ -9,20 +9,22 @@ namespace DS4Windows.Bootstrapper
 {
     public partial class InstallerWindow : Window
     {
-        private readonly InstallerApplication application;
+        private readonly InstallerApplication? application;
+        private bool Preview => application == null;
         private InstallerMode mode;
         private bool applying;
 
-        internal InstallerWindow(InstallerApplication application)
+        internal InstallerWindow(InstallerApplication? application)
         {
             this.application = application;
             InitializeComponent();
             ApplyWindowsTheme();
+            L.Localize(this);
             Closing += (_, e) =>
             {
                 if (applying) e.Cancel = true;
             };
-            Closed += (_, __) => application.OnWindowClosed();
+            if (application != null) Closed += (_, __) => application.OnWindowClosed();
         }
 
         internal void ShowConfirmation(InstallerMode detectedMode, IReadOnlyDictionary<string, PackageState> packages, bool infrastructureHealthy)
@@ -31,44 +33,54 @@ namespace DS4Windows.Bootstrapper
             HidePages();
             ConfirmationPage.Visibility = Visibility.Visible;
             OptionsCard.Visibility = Visibility.Visible;
+            RemoveDataCard.Visibility = Visibility.Collapsed;
+            PortableNote.Visibility = Visibility.Visible;
             applying = false;
 
             switch (mode)
             {
                 case InstallerMode.Update:
-                    ModeTitle.Text = "Update DS4Windows";
-                    ModeDescription.Text = "A managed DS4Windows installation was found. Only package-owned files will be replaced.";
-                    ActionButton.Content = "Update";
+                    ModeTitle.Text = L.T("Update DS4Windows");
+                    ModeDescription.Text = L.T("A managed DS4Windows installation was found. Only package-owned files will be replaced.");
+                    ActionButton.Content = L.T("Update");
                     break;
                 case InstallerMode.Repair:
-                    ModeTitle.Text = "Repair DS4Windows";
-                    ModeDescription.Text = "This version is already installed. Setup will verify and repair its managed components.";
-                    ActionButton.Content = "Repair";
+                    ModeTitle.Text = L.T("Repair DS4Windows");
+                    ModeDescription.Text = L.T("This version is already installed. Setup will verify and repair its managed components.");
+                    ActionButton.Content = L.T("Repair");
                     break;
                 case InstallerMode.Uninstall:
-                    ModeTitle.Text = "Uninstall DS4Windows";
-                    ModeDescription.Text = "DS4Windows and its managed VIIPER installation will be removed. Profiles, settings, and shared system drivers are preserved.";
-                    ActionButton.Content = "Uninstall";
+                    ModeTitle.Text = L.T("Uninstall DS4Windows");
+                    ModeDescription.Text = L.T("DS4Windows and the VIIPER it installed will be removed. The shared USB-IP and HidHide drivers stay, because other programs may use them; each one has its own entry in Installed apps.");
+                    ActionButton.Content = L.T("Uninstall");
                     OptionsCard.Visibility = Visibility.Collapsed;
+                    RemoveDataCard.Visibility = Visibility.Visible;
+                    PortableNote.Visibility = Visibility.Collapsed;
                     break;
                 default:
-                    ModeTitle.Text = "Install DS4Windows";
-                    ModeDescription.Text = "Everything needed for a standard x64 installation is included and works offline.";
-                    ActionButton.Content = "Install";
+                    ModeTitle.Text = L.T("Install DS4Windows");
+                    ModeDescription.Text = L.T("Everything needed for a standard x64 installation is included and works offline.");
+                    ActionButton.Content = L.T("Install");
                     break;
             }
 
             Ds4Status.Text = PackageStatus(packages, "DS4WindowsMsi");
-            ViiperStatus.Text = infrastructureHealthy ? "Ready" : "Will install or repair";
-            UsbipStatus.Text = infrastructureHealthy ? "Ready" : "Will verify before changing";
+            ViiperStatus.Text = infrastructureHealthy ? L.T("Ready") : L.T("Will install or repair");
+            UsbipStatus.Text = infrastructureHealthy ? L.T("Ready") : L.T("Will verify before changing");
+            if (mode == InstallerMode.Uninstall)
+            {
+                Ds4Status.Text = L.T("Will be removed");
+                ViiperStatus.Text = L.T("Will be removed");
+                UsbipStatus.Text = L.T("Stays installed");
+            }
         }
 
         internal void ShowPlanning()
         {
             HidePages();
             ProgressPage.Visibility = Visibility.Visible;
-            ProgressTitle.Text = "Preparing installation…";
-            ProgressDetail.Text = "Building a safe installation plan";
+            ProgressTitle.Text = L.T("Preparing installation…");
+            ProgressDetail.Text = L.T("Building a safe installation plan");
             OverallProgress.IsIndeterminate = true;
             applying = true;
         }
@@ -76,27 +88,28 @@ namespace DS4Windows.Bootstrapper
         internal void ShowApplying()
         {
             OverallProgress.IsIndeterminate = false;
-            ProgressTitle.Text = mode == InstallerMode.Uninstall ? "Removing DS4Windows…" : "Installing DS4Windows…";
-            ProgressDetail.Text = "Administrator permission is requested once";
+            ProgressTitle.Text = mode == InstallerMode.Uninstall ? L.T("Removing DS4Windows…") : L.T("Installing DS4Windows…");
+            ProgressDetail.Text = L.T("Administrator permission is requested once");
         }
 
         internal void SetCurrentPackage(string packageId)
         {
             switch (packageId)
             {
-                case "CloseRunningApplications": ProgressDetail.Text = "Closing running DS4Windows and VIIPER processes"; break;
-                case "DS4WindowsMsi": ProgressDetail.Text = "Installing DS4Windows"; break;
-                case "ViiperUsbipSetup": ProgressDetail.Text = "Verifying VIIPER and USB-IP"; break;
-                case "HidHide": ProgressDetail.Text = "Installing optional HidHide"; break;
-                case "FakerInput": ProgressDetail.Text = "Installing optional FakerInput"; break;
-                default: ProgressDetail.Text = "Verifying installation"; break;
+                case "CloseRunningApplications": ProgressDetail.Text = L.T("Closing running DS4Windows and VIIPER processes"); break;
+                case "DS4WindowsMsi": ProgressDetail.Text = L.T("Installing DS4Windows"); break;
+                case "ViiperUsbipSetup": ProgressDetail.Text = L.T("Verifying VIIPER and USB-IP"); break;
+                case "HidHide": ProgressDetail.Text = L.T("Installing optional HidHide"); break;
+                case "FakerInput": ProgressDetail.Text = L.T("Installing optional FakerInput"); break;
+                default: ProgressDetail.Text = L.T("Verifying installation"); break;
             }
         }
 
         internal void ShowInstallerBusyRetry(int attempt, int maximumRetries)
         {
-            ProgressDetail.Text = "Another setup or repair is busy; " +
-                "retrying safely (" + attempt + " of " + maximumRetries + ")";
+            ProgressDetail.Text = L.Portuguese
+                ? L.T("Outra instalação está ocupada; tentando de novo (") + attempt + L.T(" de ") + maximumRetries + L.T(")")
+                : "Another setup or repair is busy; retrying safely (" + attempt + " of " + maximumRetries + ")";
         }
 
         internal void SetProgress(int percent)
@@ -111,14 +124,14 @@ namespace DS4Windows.Bootstrapper
             CompletePage.Visibility = Visibility.Visible;
             LaunchCheckBox.Visibility = Visibility.Visible;
             applying = false;
-            CompleteTitle.Text = "DS4Windows is ready";
+            CompleteTitle.Text = L.T("DS4Windows is ready");
             CompleteDescription.Text = startupWarning
-                ? "Installation completed. Automatic startup could not be configured. You can launch DS4Windows now; run Repair to retry startup setup."
-                : "Installation and verification completed successfully.";
+                ? L.T("Installation completed. Automatic startup could not be configured. You can launch DS4Windows now; run Repair to retry startup setup.")
+                : L.T("Installation and verification completed successfully.");
             if (action == LaunchAction.Uninstall)
             {
-                CompleteTitle.Text = "DS4Windows was removed";
-                CompleteDescription.Text = "Profiles, settings, and shared system drivers were preserved.";
+                CompleteTitle.Text = L.T("DS4Windows was removed");
+                CompleteDescription.Text = L.T("Profiles, settings, and shared system drivers were preserved.");
                 LaunchCheckBox.Visibility = Visibility.Collapsed;
             }
         }
@@ -127,9 +140,9 @@ namespace DS4Windows.Bootstrapper
         {
             HidePages();
             RestartPage.Visibility = Visibility.Visible;
-            RestartDescription.Text = "Windows must restart before setup can safely continue. Setup will resume after you sign in.";
+            RestartDescription.Text = L.T("Windows must restart before setup can safely continue. Setup will resume after you sign in.");
             if (startupWarning)
-                RestartDescription.Text += " Automatic startup could not be configured. Run Repair after restarting to retry it.";
+                RestartDescription.Text += L.T(" Automatic startup could not be configured. Run Repair after restarting to retry it.");
             RestartNowButton.IsEnabled = true;
             applying = false;
         }
@@ -138,7 +151,7 @@ namespace DS4Windows.Bootstrapper
         {
             HidePages();
             FailurePage.Visibility = Visibility.Visible;
-            FailureMessage.Text = message;
+            FailureMessage.Text = L.T(message);
             applying = false;
         }
 
@@ -146,39 +159,52 @@ namespace DS4Windows.Bootstrapper
         {
             var action = mode == InstallerMode.Uninstall ? LaunchAction.Uninstall :
                          mode == InstallerMode.Repair ? LaunchAction.Repair : LaunchAction.Install;
-            application.Begin(action, DesktopShortcutCheckBox.IsChecked == true,
-                HidHideCheckBox.IsChecked == true, FakerInputCheckBox.IsChecked == true);
+            if (Preview) { PreviewRun(); return; }
+            application!.Begin(action, DesktopShortcutCheckBox.IsChecked == true,
+                HidHideCheckBox.IsChecked == true, FakerInputCheckBox.IsChecked == true,
+                RemoveUserDataCheckBox.IsChecked == true);
         }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e) => application.Close(1223);
-        private void CloseFailure_Click(object sender, RoutedEventArgs e) => application.CloseWithCurrentResult();
-        private void Retry_Click(object sender, RoutedEventArgs e) { HidePages(); DetectingPage.Visibility = Visibility.Visible; application.Retry(); }
-        private void OpenLog_Click(object sender, RoutedEventArgs e) => application.OpenLog();
+        private void Cancel_Click(object sender, RoutedEventArgs e) { if (Preview) Close(); else application!.Close(1223); }
+        private void CloseFailure_Click(object sender, RoutedEventArgs e) { if (Preview) Close(); else application!.CloseWithCurrentResult(); }
+        private void Retry_Click(object sender, RoutedEventArgs e) { HidePages(); DetectingPage.Visibility = Visibility.Visible; if (Preview) PreviewDetect(); else application!.Retry(); }
+        private void OpenLog_Click(object sender, RoutedEventArgs e) { if (!Preview) application!.OpenLog(); }
         private void CopyDiagnostics_Click(object sender, RoutedEventArgs e)
         {
-            try { Clipboard.SetText(application.Diagnostics()); }
+            try { if (!Preview) Clipboard.SetText(application!.Diagnostics()); }
             catch
             {
-                FailureMessage.Text += "\r\n\r\nWindows could not access the clipboard. Use Open log instead.";
+                FailureMessage.Text += L.T("\r\n\r\nWindows could not access the clipboard. Use Open log instead.");
             }
         }
-        private void RestartLater_Click(object sender, RoutedEventArgs e) => application.Close(3010);
+        private void RestartLater_Click(object sender, RoutedEventArgs e) { if (Preview) Close(); else application!.Close(3010); }
         private void RestartNow_Click(object sender, RoutedEventArgs e)
         {
-            if (application.RestartWindows())
+            if (Preview) { Close(); return; }
+            if (application!.RestartWindows())
             {
                 application.Close(3010);
             }
             else
             {
-                RestartDescription.Text = "Windows could not start the restart automatically. Restart manually; setup will resume after you sign in.";
+                RestartDescription.Text = L.T("Windows could not start the restart automatically. Restart manually; setup will resume after you sign in.");
                 RestartNowButton.IsEnabled = false;
             }
         }
         private void Finish_Click(object sender, RoutedEventArgs e)
         {
-            if (LaunchCheckBox.Visibility == Visibility.Visible && LaunchCheckBox.IsChecked == true) application.LaunchDs4Windows();
-            application.Close();
+            if (LaunchCheckBox.Visibility == Visibility.Visible && LaunchCheckBox.IsChecked == true && !Preview) application!.LaunchDs4Windows();
+            if (Preview) Close(); else application!.Close();
+        }
+
+        private void Link_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            }
+            catch { }
+            e.Handled = true;
         }
 
         private void HidePages()
@@ -193,7 +219,65 @@ namespace DS4Windows.Bootstrapper
 
         private static string PackageStatus(IReadOnlyDictionary<string, PackageState> packages, string id)
         {
-            return packages.TryGetValue(id, out var state) && state == PackageState.Present ? "Installed" : "Will install";
+            return packages.TryGetValue(id, out var state) && state == PackageState.Present ? L.T("Installed") : L.T("Will install");
+        }
+
+        // ---- Preview mode (DS4Windows.Bootstrapper.exe --preview) ----------
+        // Shows every page with sample data so the layout and texts can be
+        // checked without Burn and without touching the PC.
+        // F1 checking, F2 confirm, F3 progress, F4 done, F5 restart, F6 error,
+        // F7 uninstall.
+        internal static InstallerWindow CreatePreview()
+        {
+            var window = new InstallerWindow(null);
+            window.Title += L.Portuguese ? " (prévia)" : " (preview)";
+            window.KeyDown += (_, e) =>
+            {
+                switch (e.Key)
+                {
+                    case System.Windows.Input.Key.F1: window.HidePages(); window.DetectingPage.Visibility = Visibility.Visible; break;
+                    case System.Windows.Input.Key.F2: window.ShowPreviewConfirmation(); break;
+                    case System.Windows.Input.Key.F3: window.ShowPlanning(); window.ShowApplying(); window.SetCurrentPackage("ViiperUsbipSetup"); window.SetProgress(62); window.applying = false; break;
+                    case System.Windows.Input.Key.F4: window.ShowComplete(LaunchAction.Install); break;
+                    case System.Windows.Input.Key.F5: window.ShowRestart(); break;
+                    case System.Windows.Input.Key.F7: window.ShowConfirmation(InstallerMode.Uninstall, new Dictionary<string, PackageState> { ["DS4WindowsMsi"] = PackageState.Present }, true); break;
+                    case System.Windows.Input.Key.F6: window.ShowFailure("Exemplo de erro: o VIIPER não respondeu na porta 3242."); break;
+                }
+            };
+            window.PreviewDetect();
+            return window;
+        }
+
+        private void ShowPreviewConfirmation()
+        {
+            ShowConfirmation(InstallerMode.Install,
+                new Dictionary<string, PackageState> { ["DS4WindowsMsi"] = PackageState.Absent }, false);
+        }
+
+        private void PreviewDetect()
+        {
+            HidePages();
+            DetectingPage.Visibility = Visibility.Visible;
+            var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1.2) };
+            timer.Tick += (_, __) => { timer.Stop(); ShowPreviewConfirmation(); };
+            timer.Start();
+        }
+
+        private void PreviewRun()
+        {
+            ShowPlanning();
+            var steps = new[] { "CloseRunningApplications", "DS4WindowsMsi", "ViiperUsbipSetup", "HidHide", "" };
+            var percent = 0;
+            var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(60) };
+            timer.Tick += (_, __) =>
+            {
+                if (percent == 0) ShowApplying();
+                percent++;
+                SetCurrentPackage(steps[Math.Min(steps.Length - 1, percent / 22)]);
+                SetProgress(percent);
+                if (percent >= 100) { timer.Stop(); ShowComplete(LaunchAction.Install); }
+            };
+            timer.Start();
         }
 
         private void ApplyWindowsTheme()
@@ -208,12 +292,14 @@ namespace DS4Windows.Bootstrapper
             }
             catch { }
 
-            Resources["WindowBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#F4F7FB" : "#08121F"));
-            Resources["CardBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#FFFFFF" : "#0E1B2A"));
-            Resources["HoverBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#EAF2FC" : "#17283B"));
-            Resources["BorderBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#D8E2EE" : "#22354A"));
-            Resources["TextBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#101D2D" : "#F4F8FC"));
-            Resources["MutedBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#56708D" : "#9FB8D3"));
+            // DS4Windows BR palette (same as the app's dark theme: teal + pink).
+            Resources["WindowBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#F2F8F7" : "#0F1618"));
+            Resources["CardBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#FFFFFF" : "#172124"));
+            Resources["HoverBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#E3F3F1" : "#1D2A2E"));
+            Resources["BorderBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#D0E2DF" : "#2A3B40"));
+            Resources["TextBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#0F1C1E" : "#E6F4F2"));
+            Resources["MutedBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#4E6B67" : "#8FB0AC"));
+            Resources["LinkBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? "#13776F" : "#5FD6CD"));
         }
     }
 }

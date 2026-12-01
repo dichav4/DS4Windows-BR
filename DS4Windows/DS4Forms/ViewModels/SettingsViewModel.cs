@@ -214,14 +214,27 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
 
+        // Order of the "Icon" combo box. "Colored" was the same picture as
+        // "Default", so it is no longer listed and shows as Default.
+        private static readonly DS4Windows.TrayIconChoice[] IconChoiceOrder =
+        {
+            DS4Windows.TrayIconChoice.Default,
+            DS4Windows.TrayIconChoice.Neon,
+            DS4Windows.TrayIconChoice.Monogram,
+            DS4Windows.TrayIconChoice.White,
+            DS4Windows.TrayIconChoice.Black,
+            DS4Windows.TrayIconChoice.Battery,
+        };
+
         public int IconChoiceIndex
         {
-            get => (int)DS4Windows.Global.UseIconChoice;
+            get => Math.Max(0, Array.IndexOf(IconChoiceOrder, DS4Windows.Global.UseIconChoice));
             set
             {
-                int temp = (int)DS4Windows.Global.UseIconChoice;
-                if (temp == value) return;
-                DS4Windows.Global.UseIconChoice = (DS4Windows.TrayIconChoice)value;
+                if (value < 0 || value >= IconChoiceOrder.Length) return;
+                var choice = IconChoiceOrder[value];
+                if (DS4Windows.Global.UseIconChoice == choice) return;
+                DS4Windows.Global.UseIconChoice = choice;
                 IconChoiceIndexChanged?.Invoke(this, EventArgs.Empty);
             }
         }

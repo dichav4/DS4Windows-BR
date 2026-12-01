@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/logo.png" alt="Logo do DS4Windows BR" width="160">
+</p>
+
 <h1 align="center">DS4Windows BR</h1>
 
 <p align="center">
@@ -20,11 +24,9 @@
   <a href="LICENSE.txt"><img alt="Licença GPL-3.0" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-E12885"></a>
 </p>
 
-<!-- Print da Visão geral: salvar em docs/images/visao-geral.png e tirar este comentário.
 <p align="center">
   <img src="docs/images/visao-geral.png" alt="DS4Windows BR com um controle conectado na Visão geral" width="860">
 </p>
--->
 
 ## O que o DS4Windows BR oferece
 
@@ -46,11 +48,18 @@ Windows 10 (build 19041 ou mais novo) ou Windows 11, **64 bits**. Não precisa i
 
 | Arquivo | Para que serve |
 | --- | --- |
-| [**DS4Windows-BR-x64.zip**](https://github.com/dichav4/DS4Windows-BR/releases/latest/download/DS4Windows-BR-x64.zip) | O programa completo. Extraia a pasta **inteira** num lugar fixo (por exemplo `Documentos\DS4Windows`) e abra o `DS4Windows.exe`. |
-| [SHA256SUMS.txt](https://github.com/dichav4/DS4Windows-BR/releases/latest/download/SHA256SUMS.txt) | Para conferir se o zip baixou certinho (veja abaixo). |
+| [**DS4Windows-BR-Setup-x64.exe**](https://github.com/dichav4/DS4Windows-BR/releases/latest/download/DS4Windows-BR-Setup-x64.exe) | **Recomendado.** O instalador: instala o programa, o VIIPER e o USB-IP de uma vez, cria o atalho e aparece em "Aplicativos instalados" para desinstalar. |
+| [DS4Windows-BR-x64.zip](https://github.com/dichav4/DS4Windows-BR/releases/latest/download/DS4Windows-BR-x64.zip) | Versão portátil. Extraia a pasta **inteira** num lugar fixo, em qualquer disco (por exemplo `D:\Jogos\DS4Windows`), e abra o `DS4Windows.exe`. |
+| [SHA256SUMS.txt](https://github.com/dichav4/DS4Windows-BR/releases/latest/download/SHA256SUMS.txt) | Para conferir se o download veio certinho (veja abaixo). |
 | Source code (zip) | Código-fonte da versão, na página da [release](https://github.com/dichav4/DS4Windows-BR/releases/latest). |
 
-**Primeira vez:**
+**Pelo instalador:**
+
+1. Abra o `DS4Windows-BR-Setup-x64.exe`, confira o que vai ser instalado e clique em **Instalar**.
+2. Se ele pedir para reiniciar, reinicie: o DS4Windows BR abre sozinho depois.
+3. Conecte o controle por cabo USB ou Bluetooth.
+
+**Pelo zip portátil:**
 
 1. Abra o `DS4Windows.exe`. Ele pede para configurar o **VIIPER** (o controle virtual): clique em **Instalar / Reparar** e aceite a permissão de administrador.
 2. Se o Windows pedir para reiniciar, reinicie e abra o app de novo.
@@ -63,12 +72,36 @@ Windows 10 (build 19041 ou mais novo) ou Windows 11, **64 bits**. Não precisa i
 **Conferir o download (opcional):** no PowerShell, dentro da pasta do download:
 
 ```powershell
-Get-FileHash .\DS4Windows-BR-x64.zip -Algorithm SHA256
+Get-FileHash .\DS4Windows-BR-Setup-x64.exe, .\DS4Windows-BR-x64.zip -Algorithm SHA256
 ```
 
 O código que aparecer tem que ser igual ao do `SHA256SUMS.txt`.
 
-**Atualizando?** O próprio app avisa quando sai versão nova. Feche o DS4Windows, faça backup dos seus perfis e extraia a versão nova por cima da mesma pasta. Os perfis e os drivers que já estão funcionando continuam valendo. Os pacotes ainda não são assinados digitalmente, então o Windows pode mostrar um aviso na primeira vez.
+**Atualizando?** O próprio app avisa quando sai versão nova. Pelo instalador, é só rodar o Setup novo por cima: perfis e configurações ficam. Pelo zip, feche o DS4Windows, faça backup dos seus perfis e extraia a versão nova por cima da mesma pasta. Os perfis e os drivers que já estão funcionando continuam valendo. Os pacotes ainda não são assinados digitalmente, então o Windows pode mostrar um aviso na primeira vez.
+
+## O que vem junto (e por quê)
+
+O DS4Windows BR lê o controle de verdade e "cria" um controle virtual que os jogos enxergam. Para isso ele usa alguns componentes de código aberto, todos incluídos no download. Nada é baixado da internet durante a instalação, e nenhum deles envia dados para fora do seu PC.
+
+| Componente | Para que serve | Projeto |
+| --- | --- | --- |
+| **VIIPER** | Cria o controle virtual (Xbox 360, DualSense, DualShock 4…) que aparece para os jogos. Roda em segundo plano e **só conversa com o próprio PC** (endereço `127.0.0.1`, portas 3241 e 3242). Por isso o Firewall do Windows pode perguntar uma vez: pode permitir em redes privadas. | [hbashton/VIIPER](https://github.com/hbashton/VIIPER), baseado no [Alia5/VIIPER](https://github.com/Alia5/VIIPER) |
+| **USB-IP** (usbip-win2) | Driver do Windows que o VIIPER usa para "plugar" o controle virtual como se fosse um dispositivo USB. Na instalação, o Windows reinicia as portas USB por alguns segundos e pode pedir para reiniciar o PC. | [vadimgrn/usbip-win2](https://github.com/vadimgrn/usbip-win2) |
+| **HidHide** *(opcional, recomendado)* | Esconde o controle físico dos jogos, para eles verem só o controle virtual. Evita a "entrada dupla" (o jogo receber o mesmo botão duas vezes). | [nefarius/HidHide](https://github.com/nefarius/HidHide) |
+| **FakerInput** *(opcional)* | Teclado e mouse virtuais, para perfis que mandam teclas ou cliques para jogos abertos como administrador. | [Ryochan7/FakerInput](https://github.com/Ryochan7/FakerInput) |
+
+**Onde fica cada coisa:**
+
+| O quê | Onde |
+| --- | --- |
+| Programa (pelo instalador) | `C:\Program Files\DS4Windows` |
+| VIIPER (pelo instalador) | `C:\Program Files\DS4Windows\VIIPER` |
+| Programa (pelo zip portátil) | Na pasta onde você extraiu, em qualquer disco |
+| Perfis e configurações | Na pasta do programa ou em `%AppData%\DS4Windows` (você escolhe na primeira vez) |
+
+> **Por que o instalador não deixa escolher a pasta?** O VIIPER e o DS4Windows são registrados para abrir junto com o Windows com permissão de administrador. Em `Program Files`, só o administrador consegue alterar esses arquivos, então nenhum outro programa consegue trocá-los por algo malicioso. Quer usar outro disco? Use o **zip portátil**.
+
+**Desinstalar:** em *Configurações → Aplicativos → Aplicativos instalados → DS4Windows BR → Desinstalar*. Remove o programa e o VIIPER, e mantém seus perfis, configurações e os drivers compartilhados (USB-IP e HidHide, que outros programas podem usar).
 
 ## Começando a jogar
 
@@ -106,6 +139,8 @@ Distribuído sob a licença [GPL-3.0](LICENSE.txt). O código-fonte completo est
 
 **Highlights:** live 3D controller view on the Overview page (gyro and touch responsive), battery history with time-left estimate and low/full charge notices, redesigned interface with settings search (**Ctrl+K**), plus everything DS4Windows already does: remapping, per-game Auto Profiles, gyro aiming, Trigger Lab and audio haptics.
 
-**Install:** download [DS4Windows-BR-x64.zip](https://github.com/dichav4/DS4Windows-BR/releases/latest/download/DS4Windows-BR-x64.zip), extract the whole folder, run `DS4Windows.exe` and accept the **VIIPER** setup (virtual controller). Windows 10/11 x64; .NET, VIIPER and USB-IP are included.
+**Install:** run [DS4Windows-BR-Setup-x64.exe](https://github.com/dichav4/DS4Windows-BR/releases/latest/download/DS4Windows-BR-Setup-x64.exe) (recommended: installs the app, VIIPER and USB-IP in one go). Portable option: download [DS4Windows-BR-x64.zip](https://github.com/dichav4/DS4Windows-BR/releases/latest/download/DS4Windows-BR-x64.zip), extract the whole folder, run `DS4Windows.exe` and accept the **VIIPER** setup (virtual controller). Windows 10/11 x64; .NET, VIIPER and USB-IP are included.
+
+**What gets installed:** [VIIPER](https://github.com/hbashton/VIIPER) creates the virtual controller games see and only listens on this PC (`127.0.0.1`); [usbip-win2](https://github.com/vadimgrn/usbip-win2) is the Windows driver VIIPER uses to attach it as a USB device; [HidHide](https://github.com/nefarius/HidHide) (optional) hides the physical controller to avoid double input; [FakerInput](https://github.com/Ryochan7/FakerInput) (optional) adds a virtual keyboard and mouse. The installer puts everything in `C:\Program Files\DS4Windows`, a folder only administrators can change, because VIIPER starts with Windows. Use the portable zip for any other drive.
 
 Based on **[hbashton/DS4Windows](https://github.com/hbashton/DS4Windows)**. Licensed under [GPL-3.0](LICENSE.txt).

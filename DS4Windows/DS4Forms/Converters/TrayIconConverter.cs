@@ -40,6 +40,17 @@ internal static class TrayIconLoader
         return Math.Max(16, GetSystemMetricsForDpi(49 /* SM_CXSMICON */, dpi));
     }
 
+    // Windows 11 draws taskbar buttons at 1.5x the small icon size (24 px at
+    // 100%). Handing it a frame of exactly that size avoids the blurry resize
+    // it does when it only gets the 32 px "big" icon.
+    internal static int GetTaskbarPixelSize() => GetPixelSize() * 3 / 2;
+
+    internal static Icon LoadResource(string resource, int pixelSize)
+    {
+        using Stream stream = Application.GetResourceStream(new Uri("pack://application:,,," + resource, UriKind.Absolute)).Stream;
+        return Load(stream, pixelSize);
+    }
+
     internal static Icon Load(Stream source, int pixelSize)
     {
         if (pixelSize <= 0) throw new ArgumentOutOfRangeException(nameof(pixelSize));

@@ -577,13 +577,16 @@ def main() -> int:
         raise SystemExit(
             "The verified manifest must publish before the installer commit point."
         )
-    release_workflow = (
+    release_workflow_path = (
         args.bundle_source.parent.parent.parent
         / ".github"
         / "workflows"
         / "release.yml"
-    ).read_text(encoding="utf-8")
-    validate_release_workflow(release_workflow)
+    )
+    # DS4Windows BR builds releases locally (utils/make-release.ps1) and has
+    # no GitHub Actions workflow; only check its policy when it exists.
+    if release_workflow_path.exists():
+        validate_release_workflow(release_workflow_path.read_text(encoding="utf-8"))
     if "Portable" in bundle or "InstallFolder" in bundle or "destination" in bundle.lower():
         raise SystemExit("The standard installer must not expose a portable or destination-selection path.")
     for contract in [

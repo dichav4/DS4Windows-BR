@@ -14,12 +14,12 @@
         xmlns:system="clr-namespace:System;assembly=mscorlib"
         xml:lang="en-US"
         mc:Ignorable="d"
-        Title="{lex:Loc DS4Windows:Strings:UI.DS4Windows_9ebf}" Height="760" Width="1180" Closing="MainDS4Window_Closing" Closed="MainDS4Window_Closed" StateChanged="MainDS4Window_StateChanged" SizeChanged="MainDS4Window_SizeChanged" LocationChanged="MainDS4Window_LocationChanged" MinWidth="940" MinHeight="620"
+        Title="DS4Windows BR" Height="760" Width="1180" Closing="MainDS4Window_Closing" Closed="MainDS4Window_Closed" StateChanged="MainDS4Window_StateChanged" SizeChanged="MainDS4Window_SizeChanged" LocationChanged="MainDS4Window_LocationChanged" MinWidth="940" MinHeight="620"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
         Style="{DynamicResource WindowStyle}">
     <!-- Custom dark title bar (Nexus style); the system caption is drawn by us. -->
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="38" ResizeBorderThickness="6" GlassFrameThickness="0"
+        <WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="0"
                       CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
     <Window.Resources>
@@ -63,7 +63,7 @@
         </tb:TaskbarIcon>
 
         <!-- Title bar -->
-        <Border DockPanel.Dock="Top" Height="38" Background="{DynamicResource SidebarBackgroundColor}"
+        <Border DockPanel.Dock="Top" Height="48" Background="{DynamicResource SidebarBackgroundColor}"
                 BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -92,7 +92,7 @@
                     </Button>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                    <Image Source="/DS4Windows;component/Resources/DS4W.ico" Width="20" Height="20"
+                    <Image Source="{DynamicResource AppLogo}" Width="40" Height="40"
                            RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,9,0" />
                     <TextBlock FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
                                Foreground="{DynamicResource ForegroundColor}"><Run Text="{lex:Loc DS4Windows:Strings:UI.DS4Windows_9ebf}" /><Run Text=" BR" Foreground="{DynamicResource AccentColor}" /></TextBlock>
@@ -111,7 +111,7 @@
                 <!-- Service status -->
                 <StackPanel x:Name="serviceStatusPanel" DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="2,0,10,0">
                     <!-- App badge: icon + version -->
-                    <Image Source="/DS4Windows;component/Resources/DS4W.ico" Width="16" Height="16"
+                    <Image Source="{DynamicResource AppLogo}" Width="32" Height="32"
                            RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" Margin="0,0,7,0" />
                     <Border Padding="6,1" CornerRadius="4" VerticalAlignment="Center" Margin="0,0,7,0"
                             Background="{DynamicResource RaisedBackgroundColor}"
@@ -860,7 +860,8 @@
                             <Label Content="{lex:Loc IconChoice}" ContentStringFormat="{}{0}:"/>
                             <ComboBox x:Name="useIconChoiceCom" SelectedIndex="{Binding IconChoiceIndex,FallbackValue='0'}" Margin="10,0,0,0">
                                 <ComboBoxItem Content="{lex:Loc Default}"/>
-                                <ComboBoxItem Content="{lex:Loc Colored}"/>
+                                <ComboBoxItem Content="Neon"/>
+                                <ComboBoxItem Content="BR"/>
                                 <ComboBoxItem Content="{lex:Loc White}"/>
                                 <ComboBoxItem Content="{lex:Loc Black}"/>
                                 <ComboBoxItem Content="{lex:Loc Battery}"/>

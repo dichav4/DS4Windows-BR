@@ -1,19 +1,25 @@
 <Window x:Class="DS4Windows.Bootstrapper.InstallerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="DS4Windows Setup" Width="760" Height="640" MinWidth="700" MinHeight="580"
+        Title="DS4Windows BR Setup" Width="760" Height="720" MinWidth="700" MinHeight="620"
         WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
         Icon="DS4W.ico" Background="{DynamicResource WindowBrush}" Foreground="{DynamicResource TextBrush}">
   <Window.Resources>
-    <SolidColorBrush x:Key="AccentBrush" Color="#2F80ED" />
-    <SolidColorBrush x:Key="AccentHoverBrush" Color="#4A94F5" />
-    <SolidColorBrush x:Key="SuccessBrush" Color="#32B67A" />
-    <SolidColorBrush x:Key="WarningBrush" Color="#E7A83E" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#39C5BB" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#5FD6CD" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#06211E" />
+    <SolidColorBrush x:Key="PinkBrush" Color="#E12885" />
+    <LinearGradientBrush x:Key="LogoGradientBrush" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#39C5BB" Offset="0" />
+      <GradientStop Color="#E12885" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SuccessBrush" Color="#41D56A" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#F2B84B" />
     <Style TargetType="TextBlock">
       <Setter Property="FontFamily" Value="Segoe UI" />
     </Style>
     <Style x:Key="PrimaryButton" TargetType="Button">
-      <Setter Property="Foreground" Value="White" />
+      <Setter Property="Foreground" Value="{StaticResource AccentForegroundBrush}" />
       <Setter Property="Background" Value="{StaticResource AccentBrush}" />
       <Setter Property="BorderThickness" Value="0" />
       <Setter Property="Padding" Value="24,11" />
@@ -76,12 +82,13 @@
     </Grid.RowDefinitions>
     <Grid Grid.Row="0" Margin="0,0,0,20">
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-      <Border Width="58" Height="58" CornerRadius="15" Background="#183E73">
+      <Border Width="58" Height="58" CornerRadius="15" Background="{StaticResource LogoGradientBrush}">
         <Image Source="DS4W.ico" Width="42" Height="42" Stretch="Uniform" />
       </Border>
       <StackPanel Grid.Column="1" Margin="16,2,0,0">
-        <TextBlock Text="DS4Windows" FontSize="25" FontWeight="SemiBold" />
+        <TextBlock Text="DS4Windows BR" FontSize="25" FontWeight="SemiBold" />
         <TextBlock x:Name="HeaderSubtitle" Text="Standard x64 setup" FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,5,0,0" />
+        <TextBlock FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0"><Run Text="by" /><Run Text=" " /><Hyperlink NavigateUri="https://github.com/dichav4" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource LinkBrush}"><Run Text="dichav4" /></Hyperlink><Run Text=" · " /><Run Text="based on DS4Windows by hbashton" /></TextBlock>
       </StackPanel>
     </Grid>
 
@@ -104,9 +111,9 @@
             <Border Style="{StaticResource Card}">
               <StackPanel>
                 <TextBlock Text="Installation status" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,11" />
-                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="DS4Windows" FontWeight="SemiBold"/><TextBlock x:Name="Ds4Status" Grid.Column="1" Foreground="{StaticResource AccentBrush}"/></Grid>
-                <Grid Margin="0,7,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="VIIPER 0.1.9-rc4.6.6" FontWeight="SemiBold"/><TextBlock x:Name="ViiperStatus" Grid.Column="1" Foreground="{StaticResource AccentBrush}"/></Grid>
-                <Grid Margin="0,7,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="USB-IP 0.9.7.7" FontWeight="SemiBold"/><TextBlock x:Name="UsbipStatus" Grid.Column="1" Foreground="{StaticResource AccentBrush}"/></Grid>
+                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Margin="0,0,16,0"><TextBlock Text="DS4Windows BR" FontWeight="SemiBold"/><TextBlock Text="The app itself: reads your controller and applies your profiles." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,2,0,0"/></StackPanel><TextBlock x:Name="Ds4Status" Grid.Column="1" Foreground="{StaticResource AccentBrush}"/></Grid>
+                <Grid Margin="0,10,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Margin="0,0,16,0"><TextBlock Text="VIIPER 0.1.9-rc4.6.6" FontWeight="SemiBold"/><TextBlock Text="Creates the virtual controller (Xbox 360, DualSense…) that games see. It only talks to this PC (127.0.0.1), so Windows Firewall may ask once." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,2,0,0"/></StackPanel><TextBlock x:Name="ViiperStatus" Grid.Column="1" Foreground="{StaticResource AccentBrush}"/></Grid>
+                <Grid Margin="0,10,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Margin="0,0,16,0"><TextBlock Text="USB-IP 0.9.7.7" FontWeight="SemiBold"/><TextBlock Text="Windows driver that VIIPER uses to plug that virtual controller in as if it were a USB device. Nothing is sent to the internet." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,2,0,0"/></StackPanel><TextBlock x:Name="UsbipStatus" Grid.Column="1" Foreground="{StaticResource AccentBrush}"/></Grid>
               </StackPanel>
             </Border>
 
@@ -121,8 +128,18 @@
               </StackPanel>
             </Border>
 
-            <TextBlock Text="Installs to C:\Program Files\DS4Windows. Profiles, settings, logs, and user-created files are preserved during updates and repairs." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" />
+            <Border x:Name="RemoveDataCard" Style="{StaticResource Card}" Visibility="Collapsed">
+              <StackPanel>
+                <TextBlock Text="Your data" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,7" />
+                <CheckBox x:Name="RemoveUserDataCheckBox" IsChecked="False" Content="Also delete my profiles and settings" />
+                <TextBlock Text="Deletes the DS4Windows folder in your AppData and anything left in C:\Program Files\DS4Windows. You will lose all your profiles, mappings, and settings, and this cannot be undone. Leave it unchecked if you plan to install DS4Windows again." TextWrapping="Wrap" Foreground="{StaticResource WarningBrush}" FontSize="12" Margin="24,2,0,0" />
+              </StackPanel>
+            </Border>
+
+            <TextBlock Text="Installs to C:\Program Files\DS4Windows (VIIPER goes in its VIIPER subfolder). Profiles, settings, logs, and user-created files are preserved during updates and repairs." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" />
             <TextBlock Text="Setup repairs the reserved RunVIIPER and RunDS4Windows startup tasks after backing up any existing definitions." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,7,0,0" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,7,0,0"><Run Text="Want to know what each part is and where it comes from?" /><Run Text=" " /><Hyperlink NavigateUri="https://github.com/dichav4/DS4Windows-BR#o-que-vem-junto-e-por-qu%C3%AA" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource LinkBrush}"><Run Text="See the details on GitHub" /></Hyperlink></TextBlock>
+            <TextBlock x:Name="PortableNote" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,7,0,0"><Run Text="Prefer not to install, or want it on another drive?" /><Run Text=" " /><Hyperlink NavigateUri="https://github.com/dichav4/DS4Windows-BR/releases/latest" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource LinkBrush}"><Run Text="Download the portable version (zip)" /></Hyperlink></TextBlock>
           </StackPanel>
         </ScrollViewer>
         <Grid Grid.Row="1" Margin="0,20,0,0">

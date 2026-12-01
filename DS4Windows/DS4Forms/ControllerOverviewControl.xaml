@@ -227,10 +227,10 @@
 
                 <Border Style="{StaticResource OverviewCardStyle}" Padding="28,26">
                     <StackPanel>
-                        <Border Width="64" Height="64" CornerRadius="14" HorizontalAlignment="Center"
+                        <Border Width="164" Height="164" CornerRadius="32" HorizontalAlignment="Center"
                                 Background="{DynamicResource RaisedBackgroundColor}"
                                 BorderBrush="{DynamicResource BorderColor}" BorderThickness="1">
-                            <Image Source="/DS4Windows;component/Resources/DS4W.ico" Width="44" Height="44"
+                            <Image Source="{DynamicResource AppLogo}" Width="140" Height="140"
                                    RenderOptions.BitmapScalingMode="HighQuality" />
                         </Border>
                         <TextBlock Text="{lex:Loc DS4Windows:Strings:UI.ConnectYourController_84d4}" Margin="0,16,0,6"

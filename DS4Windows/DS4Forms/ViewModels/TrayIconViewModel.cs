@@ -29,10 +29,10 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 {
     public sealed class TrayIconViewModel : IDisposable
     {
-        private string tooltipText = "DS4Windows";
+        private string tooltipText = "DS4Windows BR";
         private string iconSource;
-        public const string ballonTitle = "DS4Windows";
-        public const string trayTitle = "DS4Windows";
+        public const string ballonTitle = "DS4Windows BR";
+        public const string trayTitle = "DS4Windows BR";
         private ContextMenu contextMenu;
         private MenuItem changeServiceItem;
         private MenuItem openItem;

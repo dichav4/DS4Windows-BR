@@ -33,6 +33,8 @@
 		<Platform Condition=" '$(Platform)' == '' ">x64</Platform>
 		<Copyright>Copyright © Scarlet.Crush Productions 2012, 2013; InhexSTER, HecticSeptic, electrobrains 2013, 2014; Jays2Kings 2013, 2014, 2015, 2016; Ryochan7 2017-2023, schmaldeo 2024</Copyright>
 		<Description>Sony DualShock 4 to Microsoft Xinput controller mapper</Description>
+		<AssemblyTitle>DS4Windows BR</AssemblyTitle>
+		<Product>DS4Windows BR</Product>
 		<Authors>dichav4 (DS4Windows BR), hbashton</Authors>
 		<Company>DS4Windows BR</Company>
 		<PackageProjectUrl>https://github.com/dichav4/DS4Windows-BR</PackageProjectUrl>
@@ -498,6 +500,14 @@
 		<Resource Include="Resources\checked.png" />
 		<Resource Include="Resources\copy.png" />
 		<Resource Include="Resources\DS4W - White.ico" />
+		<Resource Include="Resources\DS4W - Neon.ico" />
+		<Resource Include="Resources\DS4W - BR.ico" />
+		<Resource Include="Resources\DS4W.png" />
+		<Resource Include="Resources\DS4W - Neon.png" />
+		<Resource Include="Resources\DS4W - BR.png" />
+		<Resource Include="Resources\DS4W small.png" />
+		<Resource Include="Resources\DS4W - Neon small.png" />
+		<Resource Include="Resources\DS4W - BR small.png" />
 		<Resource Include="Resources\DS4W.ico" />
 		<Resource Include="Resources\edit.png" />
 		<Resource Include="Resources\delete.png" />

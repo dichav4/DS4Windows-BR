@@ -2539,12 +2539,14 @@ namespace DS4Windows
                     useDInputOnly[index] = false;
                     StartupDiag($"PluginOutDev success index={index} slot={slotDevice.Index + 1} output={slotDevice.OutputDevice.GetDeviceType()}");
                     Interlocked.CompareExchange(ref virtualOutputAttempts[index], null, outputAttempt);
+                    ResetVirtualOutputRetry(index);
                 }
                 else
                 {
                     outputAttempt.MarkFailed();
                     LogDebug("Failed. No output device was associated");
                     StartupDiag($"PluginOutDev failed index={index} success={success} slotNull={slotDevice == null} slotOutputNull={slotDevice?.OutputDevice == null}");
+                    ScheduleVirtualOutputRetry(index, device, contType);
                 }
                 }
                 catch
@@ -2559,6 +2561,70 @@ namespace DS4Windows
             {
                 StartupDiag($"PluginOutDev skipped index={index} useDInputOnly=false");
             }
+        }
+
+        // DS4Windows BR: a virtual controller that fails to plug in (VIIPER
+        // not ready, key not readable yet, ...) is tried again a few times
+        // instead of leaving the physical controller without output until it
+        // reconnects.
+        private const int VirtualOutputRetryLimit = 3;
+        private readonly object virtualOutputRetryLock = new object();
+        private readonly int[] virtualOutputRetryCounts = new int[MAX_DS4_CONTROLLER_COUNT];
+        private readonly DS4Device[] virtualOutputRetryDevices = new DS4Device[MAX_DS4_CONTROLLER_COUNT];
+
+        private void ResetVirtualOutputRetry(int index)
+        {
+            lock (virtualOutputRetryLock)
+            {
+                virtualOutputRetryCounts[index] = 0;
+                virtualOutputRetryDevices[index] = null;
+            }
+        }
+
+        private void ScheduleVirtualOutputRetry(int index, DS4Device device, OutContType contType)
+        {
+            if (device == null) return;
+            int attempt;
+            lock (virtualOutputRetryLock)
+            {
+                if (!ReferenceEquals(virtualOutputRetryDevices[index], device))
+                {
+                    virtualOutputRetryDevices[index] = device;
+                    virtualOutputRetryCounts[index] = 0;
+                }
+                if (virtualOutputRetryCounts[index] >= VirtualOutputRetryLimit)
+                {
+                    LogDebug($"Virtual {contType.ToDisplayName()} controller still failed after {VirtualOutputRetryLimit} retries. Reconnect the controller to try again.", true);
+                    return;
+                }
+                attempt = ++virtualOutputRetryCounts[index];
+            }
+
+            int delaySeconds = attempt * 3;
+            LogDebug($"Trying the virtual {contType.ToDisplayName()} controller again in {delaySeconds} s (attempt {attempt} of {VirtualOutputRetryLimit})");
+            _ = Task.Run(async () =>
+            {
+                await Task.Delay(TimeSpan.FromSeconds(delaySeconds)).ConfigureAwait(false);
+                try
+                {
+                    // Retry only while nothing changed: same physical
+                    // controller, still connected, still without output and
+                    // still asking for the same virtual type.
+                    if (!running || !ReferenceEquals(DS4Controllers[index], device) ||
+                        device.IsRemoving || !device.isSynced() ||
+                        !useDInputOnly[index] || getDInputOnly(index) ||
+                        Global.OutContType[index].Normalize() != contType)
+                    {
+                        return;
+                    }
+
+                    PluginOutDev(index, device);
+                }
+                catch (Exception ex)
+                {
+                    LogDebug($"Virtual controller retry failed: {ex.Message}", true);
+                }
+            });
         }
 
         public void UnplugOutDev(int index, DS4Device device, bool immediate = false, bool force = false)

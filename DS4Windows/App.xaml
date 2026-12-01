@@ -16,6 +16,10 @@
 
             <converters:ShellViewportWidthConverter x:Key="ShellViewportWidth" />
 
+            <!-- App logo; MainWindow swaps it to follow the "Icon" setting. -->
+            <BitmapImage x:Key="AppLogo" UriSource="pack://application:,,,/DS4Windows;component/Resources/DS4W.png" />
+            <BitmapImage x:Key="AppLogoSmall" UriSource="pack://application:,,,/DS4Windows;component/Resources/DS4W small.png" />
+
             <Style TargetType="{x:Type Button}" x:Key="NoBGHoverBtn">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Template">

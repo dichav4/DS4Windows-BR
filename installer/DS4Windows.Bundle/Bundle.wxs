@@ -2,21 +2,24 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
   <Bundle
-      Name="DS4Windows"
-      Manufacturer="DS4Windows"
+      Name="DS4Windows BR"
+      Manufacturer="DS4Windows BR"
       Version="$(var.BundleVersion)"
       UpgradeCode="BC70CCB1-AD65-42A0-B468-8A7278A37A62"
       Tag="DS4WindowsManagedV2"
       IconSourceFile="$(var.ExtrasRoot)\..\DS4Windows\DS4W.ico"
       Compressed="yes"
-      AboutUrl="https://github.com/hbashton/DS4Windows"
-      HelpUrl="https://github.com/hbashton/DS4Windows/issues">
+      AboutUrl="https://github.com/dichav4/DS4Windows-BR"
+      HelpUrl="https://github.com/dichav4/DS4Windows-BR/issues">
 
     <BootstrapperApplication SourceFile="$(var.BootstrapperRoot)\DS4Windows.Bootstrapper.exe" />
 
     <Variable Name="CreateDesktopShortcut" Type="numeric" Value="1" />
     <Variable Name="InstallHidHide" Type="numeric" Value="1" />
     <Variable Name="InstallFakerInput" Type="numeric" Value="0" />
+    <!-- DS4Windows BR: opt-in on a direct uninstall only (never persisted,
+         so an upgrade that removes the old bundle keeps all user data). -->
+    <Variable Name="RemoveUserData" Type="numeric" Value="0" />
     <Variable Name="SetupCorrelationId" Type="string" Value="" Persisted="yes" />
     <Variable Name="TargetUserSid" Type="string" Value="" Persisted="yes" />
     <Variable Name="TargetUserName" Type="string" Value="" Persisted="yes" />
@@ -71,7 +74,7 @@
           Permanent="yes"
           Vital="yes"
           DetectCondition="0"
-          InstallArguments="postuninstall --correlation-id &quot;[SetupCorrelationId]&quot; --install-root &quot;[ProgramFiles64Folder]DS4Windows&quot;">
+          InstallArguments="postuninstall --correlation-id &quot;[SetupCorrelationId]&quot; --install-root &quot;[ProgramFiles64Folder]DS4Windows&quot; --remove-user-data &quot;[RemoveUserData]&quot; --target-roaming-appdata &quot;[TargetRoamingAppData]&quot;">
         <ExitCode Value="0" Behavior="success" />
         <ExitCode Behavior="error" />
       </ExePackage>

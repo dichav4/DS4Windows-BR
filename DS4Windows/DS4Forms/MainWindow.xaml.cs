@@ -476,6 +476,8 @@ namespace DS4WinWPF.DS4Forms
             trayIconVM.RequestOpen += TrayIconVM_RequestOpen;
             trayIconVM.RequestServiceChange += TrayIconVM_RequestServiceChange;
             settingsWrapVM.IconChoiceIndexChanged += SettingsWrapVM_IconChoiceIndexChanged;
+            ApplyAppLogo();
+            SourceInitialized += (s, e) => ApplyTaskbarIcon();
             settingsWrapVM.AppChoiceIndexChanged += SettingsWrapVM_AppChoiceIndexChanged;
 
             autoProfControl.AutoDebugChanged += AutoProfControl_AutoDebugChanged;
@@ -527,6 +529,59 @@ Suspend support not enabled.", true);
         private void SettingsWrapVM_IconChoiceIndexChanged(object sender, EventArgs e)
         {
             trayIconVM.IconSource = Global.iconChoiceResources[Global.UseIconChoice];
+            ApplyAppLogo();
+        }
+
+        // DS4Windows BR: the window/taskbar icon and the in-app logo follow
+        // the "Icon" setting (Default, Neon or BR).
+        private void ApplyAppLogo()
+        {
+            try
+            {
+                // .ico for the window/taskbar (Windows picks the right size),
+                // sharp 256 px .png for the logos drawn inside the app.
+                var ico = new Uri("pack://application:,,," + Global.AppLogoResource, UriKind.Absolute);
+                var png = new Uri("pack://application:,,," + System.IO.Path.ChangeExtension(Global.AppLogoResource, ".png"), UriKind.Absolute);
+                Icon = System.Windows.Media.Imaging.BitmapFrame.Create(ico);
+                Application.Current.Resources["AppLogo"] = System.Windows.Media.Imaging.BitmapFrame.Create(png);
+                var small = new Uri("pack://application:,,," + Global.AppLogoResource.Replace(".ico", " small.png"), UriKind.Absolute);
+                Application.Current.Resources["AppLogoSmall"] = System.Windows.Media.Imaging.BitmapFrame.Create(small);
+                ApplyTaskbarIcon();
+            }
+            catch (Exception ex)
+            {
+                AppLogger.LogToGui("Could not load the app logo: " + ex.Message, false);
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+        private System.Drawing.Icon taskbarBigIcon, taskbarSmallIcon;
+
+        // Give the taskbar icon frames at the exact pixel size it draws, so it
+        // stays sharp instead of being shrunk from the 32 px frame.
+        private void ApplyTaskbarIcon()
+        {
+            IntPtr hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            if (hwnd == IntPtr.Zero) return;
+            try
+            {
+                var big = DS4WinWPF.DS4Forms.Converters.TrayIconLoader.LoadResource(Global.AppLogoResource,
+                    DS4WinWPF.DS4Forms.Converters.TrayIconLoader.GetTaskbarPixelSize());
+                var smallIcon = DS4WinWPF.DS4Forms.Converters.TrayIconLoader.LoadResource(Global.AppLogoResource,
+                    DS4WinWPF.DS4Forms.Converters.TrayIconLoader.GetPixelSize());
+                const int WM_SETICON = 0x0080;
+                SendMessage(hwnd, WM_SETICON, (IntPtr)1 /* ICON_BIG */, big.Handle);
+                SendMessage(hwnd, WM_SETICON, (IntPtr)0 /* ICON_SMALL */, smallIcon.Handle);
+                taskbarBigIcon?.Dispose();
+                taskbarSmallIcon?.Dispose();
+                taskbarBigIcon = big;
+                taskbarSmallIcon = smallIcon;
+            }
+            catch (Exception ex)
+            {
+                AppLogger.LogToGui("Could not set the taskbar icon: " + ex.Message, false);
+            }
         }
 
         private void MainWinVM_FullTabsEnabledChanged(object sender, EventArgs e)
