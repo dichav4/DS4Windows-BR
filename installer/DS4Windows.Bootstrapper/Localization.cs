@@ -22,6 +22,8 @@ namespace DS4Windows.Bootstrapper
             // Window
             ["DS4Windows BR Setup"] = "Instalação do DS4Windows BR",
             ["Standard x64 setup"] = "Instalação padrão x64",
+            ["DS4Windows BR Uninstall"] = "Desinstalação do DS4Windows BR",
+            ["Standard x64 uninstall"] = "Desinstalação padrão x64",
             ["Checking this PC…"] = "Verificando este PC…",
             ["DS4Windows, VIIPER, and USB-IP are being inspected."] = "Conferindo o DS4Windows, o VIIPER e o USB-IP.",
             ["Ready to install"] = "Pronto para instalar",
@@ -47,6 +49,14 @@ namespace DS4Windows.Bootstrapper
             ["Building a safe installation plan"] = "Montando um plano de instalação seguro",
             ["DS4Windows Setup requests administrator permission once, closes only recognized DS4Windows and VIIPER processes, and will not replace a live USB driver across an unsafe reboot boundary."] =
                 "A instalação pede permissão de administrador uma vez só, fecha apenas o DS4Windows e o VIIPER e nunca troca um driver USB em uso sem reiniciar com segurança.",
+            ["Preparing removal…"] = "Preparando a desinstalação…",
+            ["Building a safe removal plan"] = "Montando um plano de desinstalação seguro",
+            ["Uninstall requests administrator permission once and closes only recognized DS4Windows and VIIPER processes. The shared USB-IP and HidHide drivers stay installed."] =
+                "A desinstalação pede permissão de administrador uma vez só e fecha apenas o DS4Windows e o VIIPER. Os drivers compartilhados USB-IP e HidHide continuam instalados.",
+            ["Removing DS4Windows BR"] = "Removendo o DS4Windows BR",
+            ["Removing VIIPER"] = "Removendo o VIIPER",
+            ["Cleaning up leftover files"] = "Limpando os arquivos que sobraram",
+            ["Finishing removal"] = "Finalizando a desinstalação",
             ["DS4Windows is ready"] = "O DS4Windows BR está pronto",
             ["Installation and verification completed successfully."] = "Instalação concluída e verificada com sucesso.",
             ["Launch DS4Windows"] = "Abrir o DS4Windows BR",
@@ -109,6 +119,10 @@ namespace DS4Windows.Bootstrapper
                 "Instalação concluída, mas não deu para configurar a inicialização automática. Você já pode abrir o DS4Windows; rode o Reparar para tentar de novo.",
             ["DS4Windows was removed"] = "O DS4Windows BR foi removido",
             ["Profiles, settings, and shared system drivers were preserved."] = "Perfis, configurações e drivers compartilhados do sistema foram mantidos.",
+            ["If you want, you can uninstall USB-IP and HidHide in Settings > Apps > Installed apps, just like DS4Windows BR."] =
+                "Se quiser, dá para desinstalar o USB-IP e o HidHide em Configurações > Aplicativos > Aplicativos instalados, igual ao DS4Windows BR.",
+            ["Your profiles and settings were deleted. The shared system drivers (USB-IP and HidHide) were kept."] =
+                "Seus perfis e configurações foram apagados. Os drivers compartilhados do sistema (USB-IP e HidHide) foram mantidos.",
             ["Windows must restart before setup can safely continue. Setup will resume after you sign in."] =
                 "O Windows precisa reiniciar para a instalação continuar com segurança. Ela continua sozinha depois que você entrar.",
             [" Automatic startup could not be configured. Run Repair after restarting to retry it."] =

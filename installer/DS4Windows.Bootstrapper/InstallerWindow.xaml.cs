@@ -35,6 +35,10 @@ namespace DS4Windows.Bootstrapper
             OptionsCard.Visibility = Visibility.Visible;
             RemoveDataCard.Visibility = Visibility.Collapsed;
             PortableNote.Visibility = Visibility.Visible;
+            InstallLocationNote.Visibility = Visibility.Visible;
+            StartupTasksNote.Visibility = Visibility.Visible;
+            Title = L.T("DS4Windows BR Setup");
+            HeaderSubtitle.Text = L.T("Standard x64 setup");
             applying = false;
 
             switch (mode)
@@ -56,6 +60,11 @@ namespace DS4Windows.Bootstrapper
                     OptionsCard.Visibility = Visibility.Collapsed;
                     RemoveDataCard.Visibility = Visibility.Visible;
                     PortableNote.Visibility = Visibility.Collapsed;
+                    // Install-only notes would read wrong on the uninstall screen.
+                    InstallLocationNote.Visibility = Visibility.Collapsed;
+                    StartupTasksNote.Visibility = Visibility.Collapsed;
+                    Title = L.T("DS4Windows BR Uninstall");
+                    HeaderSubtitle.Text = L.T("Standard x64 uninstall");
                     break;
                 default:
                     ModeTitle.Text = L.T("Install DS4Windows");
@@ -79,8 +88,12 @@ namespace DS4Windows.Bootstrapper
         {
             HidePages();
             ProgressPage.Visibility = Visibility.Visible;
-            ProgressTitle.Text = L.T("Preparing installation…");
-            ProgressDetail.Text = L.T("Building a safe installation plan");
+            bool removing = mode == InstallerMode.Uninstall;
+            ProgressTitle.Text = removing ? L.T("Preparing removal…") : L.T("Preparing installation…");
+            ProgressDetail.Text = removing ? L.T("Building a safe removal plan") : L.T("Building a safe installation plan");
+            ProgressNote.Text = removing
+                ? L.T("Uninstall requests administrator permission once and closes only recognized DS4Windows and VIIPER processes. The shared USB-IP and HidHide drivers stay installed.")
+                : L.T("DS4Windows Setup requests administrator permission once, closes only recognized DS4Windows and VIIPER processes, and will not replace a live USB driver across an unsafe reboot boundary.");
             OverallProgress.IsIndeterminate = true;
             applying = true;
         }
@@ -94,6 +107,21 @@ namespace DS4Windows.Bootstrapper
 
         internal void SetCurrentPackage(string packageId)
         {
+            if (mode == InstallerMode.Uninstall)
+            {
+                switch (packageId)
+                {
+                    case "CloseRunningApplications":
+                    case "CloseRunningApplicationsForUninstall": ProgressDetail.Text = L.T("Closing running DS4Windows and VIIPER processes"); break;
+                    case "DS4WindowsMsi": ProgressDetail.Text = L.T("Removing DS4Windows BR"); break;
+                    case "ViiperUsbipSetup":
+                    case "ViiperUsbipUninstall": ProgressDetail.Text = L.T("Removing VIIPER"); break;
+                    case "PostUninstallCleanup": ProgressDetail.Text = L.T("Cleaning up leftover files"); break;
+                    default: ProgressDetail.Text = L.T("Finishing removal"); break;
+                }
+                return;
+            }
+
             switch (packageId)
             {
                 case "CloseRunningApplications": ProgressDetail.Text = L.T("Closing running DS4Windows and VIIPER processes"); break;
@@ -131,7 +159,9 @@ namespace DS4Windows.Bootstrapper
             if (action == LaunchAction.Uninstall)
             {
                 CompleteTitle.Text = L.T("DS4Windows was removed");
-                CompleteDescription.Text = L.T("Profiles, settings, and shared system drivers were preserved.");
+                CompleteDescription.Text = RemoveUserDataCheckBox.IsChecked == true
+                    ? L.T("Your profiles and settings were deleted. The shared system drivers (USB-IP and HidHide) were kept.") + " " + L.T("If you want, you can uninstall USB-IP and HidHide in Settings > Apps > Installed apps, just like DS4Windows BR.")
+                    : L.T("Profiles, settings, and shared system drivers were preserved.") + " " + L.T("If you want, you can uninstall USB-IP and HidHide in Settings > Apps > Installed apps, just like DS4Windows BR.");
                 LaunchCheckBox.Visibility = Visibility.Collapsed;
             }
         }

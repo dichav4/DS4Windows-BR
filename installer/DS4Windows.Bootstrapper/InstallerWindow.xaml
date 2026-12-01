@@ -136,8 +136,8 @@
               </StackPanel>
             </Border>
 
-            <TextBlock Text="Installs to C:\Program Files\DS4Windows (VIIPER goes in its VIIPER subfolder). Profiles, settings, logs, and user-created files are preserved during updates and repairs." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" />
-            <TextBlock Text="Setup repairs the reserved RunVIIPER and RunDS4Windows startup tasks after backing up any existing definitions." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,7,0,0" />
+            <TextBlock x:Name="InstallLocationNote" Text="Installs to C:\Program Files\DS4Windows (VIIPER goes in its VIIPER subfolder). Profiles, settings, logs, and user-created files are preserved during updates and repairs." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" />
+            <TextBlock x:Name="StartupTasksNote" Text="Setup repairs the reserved RunVIIPER and RunDS4Windows startup tasks after backing up any existing definitions." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,7,0,0" />
             <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,7,0,0"><Run Text="Want to know what each part is and where it comes from?" /><Run Text=" " /><Hyperlink NavigateUri="https://github.com/dichav4/DS4Windows-BR#o-que-vem-junto-e-por-qu%C3%AA" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource LinkBrush}"><Run Text="See the details on GitHub" /></Hyperlink></TextBlock>
             <TextBlock x:Name="PortableNote" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,7,0,0"><Run Text="Prefer not to install, or want it on another drive?" /><Run Text=" " /><Hyperlink NavigateUri="https://github.com/dichav4/DS4Windows-BR/releases/latest" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource LinkBrush}"><Run Text="Download the portable version (zip)" /></Hyperlink></TextBlock>
           </StackPanel>
@@ -156,7 +156,7 @@
           <ProgressBar x:Name="OverallProgress" Height="8" Minimum="0" Maximum="100" Foreground="{StaticResource AccentBrush}" Background="{DynamicResource BorderBrush}" />
           <TextBlock x:Name="ProgressPercent" Text="0%" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Right" Margin="0,7,0,0" />
           <Border Style="{StaticResource Card}" Margin="0,26,0,0">
-            <TextBlock Text="DS4Windows Setup requests administrator permission once, closes only recognized DS4Windows and VIIPER processes, and will not replace a live USB driver across an unsafe reboot boundary." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" />
+            <TextBlock x:Name="ProgressNote" Text="DS4Windows Setup requests administrator permission once, closes only recognized DS4Windows and VIIPER processes, and will not replace a live USB driver across an unsafe reboot boundary." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" />
           </Border>
         </StackPanel>
       </Grid>
