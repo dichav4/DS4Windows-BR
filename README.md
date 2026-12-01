@@ -69,13 +69,13 @@ Windows 10 (build 19041 ou mais novo) ou Windows 11, **64 bits**. Não precisa i
 > (LEDs RGB da placa-mãe podem apagar até reiniciar o PC). O Firewall também pode pedir
 > permissão: o VIIPER só conversa com o próprio computador.
 
-**Conferir o download (opcional):** no PowerShell, dentro da pasta do download:
+**Conferir o download (opcional):** abra o PowerShell e cole (vale para os arquivos baixados na pasta **Downloads**):
 
 ```powershell
-Get-FileHash .\DS4Windows-BR-Setup-x64.exe, .\DS4Windows-BR-x64.zip -Algorithm SHA256
+Get-FileHash "$env:USERPROFILE\Downloads\DS4Windows-BR-Setup-x64.exe", "$env:USERPROFILE\Downloads\DS4Windows-BR-x64.zip" -Algorithm SHA256
 ```
 
-O código que aparecer tem que ser igual ao do `SHA256SUMS.txt`.
+O código que aparecer tem que ser igual ao do `SHA256SUMS.txt`. Se baixou só um dos dois, o outro aparece como "não encontrado": é normal.
 
 **Atualizando?** O próprio app avisa quando sai versão nova. Pelo instalador, é só rodar o Setup novo por cima: perfis e configurações ficam. Pelo zip, feche o DS4Windows, faça backup dos seus perfis e extraia a versão nova por cima da mesma pasta. Os perfis e os drivers que já estão funcionando continuam valendo. Os pacotes ainda não são assinados digitalmente, então o Windows pode mostrar um aviso na primeira vez.
 
