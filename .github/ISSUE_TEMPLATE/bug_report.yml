@@ -1,0 +1,98 @@
+name: Reportar um bug
+description: Algo não funciona como deveria no DS4Windows BR
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Valeu por reportar! Quanto mais detalhe, mais rápido dá pra achar e corrigir o problema.
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: Explique o problema com suas palavras.
+      placeholder: "Ex.: o controle conecta, mas o jogo não reconhece nenhum botão."
+    validations:
+      required: true
+
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passo a passo para repetir o erro
+      placeholder: |
+        1. Abri o DS4Windows BR
+        2. Conectei o controle por Bluetooth
+        3. Cliquei em Iniciar
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: controle
+    attributes:
+      label: Modelo do controle
+      options:
+        - DualShock 4
+        - DualSense
+        - DualSense Edge
+        - DualShock 3
+        - Switch Pro
+        - Joy-Con
+        - Switch 2 Pro
+        - Joy-Con 2
+        - Clone / compatível
+        - Outro (diga na descrição)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: conexao
+    attributes:
+      label: Como o controle está conectado?
+      options:
+        - Cabo USB
+        - Bluetooth
+        - Adaptador sem fio
+    validations:
+      required: true
+
+  - type: input
+    id: versao-app
+    attributes:
+      label: Versão do DS4Windows BR
+      placeholder: "Ex.: v5.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: versao-windows
+    attributes:
+      label: Versão do Windows
+      placeholder: "Ex.: Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: input
+    id: jogo
+    attributes:
+      label: Jogo ou programa onde acontece (se for o caso)
+      placeholder: "Ex.: Forza Horizon 5 pela Steam"
+    validations:
+      required: false
+
+  - type: textarea
+    id: extras
+    attributes:
+      label: Prints, vídeo ou log
+      description: Se tiver, arraste aqui. Ajuda muito.
+    validations:
+      required: false
